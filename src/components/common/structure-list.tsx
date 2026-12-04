@@ -24,7 +24,7 @@ export function StructureList({
 }: StructureListProps) {
   return (
     <div className={className}>
-      {items.map((item) => (
+      {items.map((item: StructureItem) => (
         <div
           key={item.id}
           className="flex items-center justify-between gap-4 border-b border-gray-200 py-3 last:border-b-0"
@@ -38,6 +38,7 @@ export function StructureList({
               <p className="truncate text-base font-semibold text-gray-900">
                 {item.name}
               </p>
+
               <p className="truncate text-base text-gray-500">
                 {item.description}
               </p>
@@ -45,11 +46,11 @@ export function StructureList({
           </div>
 
           <AppButton
-  variant="outline-blue"
-  label={buttonLabel}
-  onClick={() => onView?.(item)}
-  className="h-[54px] min-w-[157px] rounded-lg px-5 text-[18px]"
-/>
+            variant="outline-blue"
+            label={buttonLabel}
+            onClick={() => onView?.(item)}
+            className="h-[54px] min-w-[157px] rounded-lg px-5 text-[18px]"
+          />
         </div>
       ))}
     </div>

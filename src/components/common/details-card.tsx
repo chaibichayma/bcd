@@ -7,12 +7,13 @@ import { StatusBadge } from "@/components/common/status-badge";
 import type { StatusType } from "@/components/common/status-badge";
 
 interface DetailsCardProps {
-  title: string;
+  title?: string;
   description?: string;
   icon?: ReactNode;
   status?: StatusType;
   statusLabel?: string;
 
+  header?: ReactNode;
   children: ReactNode;
   footer?: ReactNode;
 
@@ -28,6 +29,7 @@ export function DetailsCard({
   icon,
   status,
   statusLabel,
+  header,
   children,
   footer,
   className,
@@ -36,49 +38,45 @@ export function DetailsCard({
   footerClassName,
 }: DetailsCardProps) {
   return (
-    <WhiteCard
-      className={cn("!overflow-hidden !p-0", className)}
-    >
-      {/* Header */}
-      <div
-        className={cn(
-          "flex flex-wrap items-center gap-3 px-7 pb-5 pt-6",
-          headerClassName
-        )}
-      >
-        {icon && (
-          <div className="shrink-0 text-[#303A75]">
-            {icon}
+    <WhiteCard className={cn("!overflow-hidden !p-0", className)}>
+      {/* Header personnalisé ou standard */}
+      {header ? (
+        <div className={headerClassName}>
+          {header}
+        </div>
+      ) : title ? (
+        <div
+          className={cn(
+            "flex flex-wrap items-center gap-3 px-7 pb-5 pt-6",
+            headerClassName
+          )}
+        >
+          {icon && (
+            <div className="shrink-0 text-[#303A75]">
+              {icon}
+            </div>
+          )}
+
+          <div className="min-w-0 flex-1">
+            <h2 className="text-2xl font-bold text-[#202A44]">
+              {title}
+            </h2>
+
+            {description && (
+              <p className="mt-1 text-base leading-relaxed text-muted-foreground">
+                {description}
+              </p>
+            )}
           </div>
-        )}
 
-        <div className="min-w-0 flex-1">
-          <h2 className="text-2xl font-bold text-[#202A44]">
-            {title}
-          </h2>
-
-          {description && (
-            <p className="mt-1 text-base leading-relaxed text-muted-foreground">
-              {description}
-            </p>
+          {status && (
+            <StatusBadge status={status} label={statusLabel} />
           )}
         </div>
-
-        {status && (
-          <StatusBadge
-            status={status}
-            label={statusLabel}
-          />
-        )}
-      </div>
+      ) : null}
 
       {/* Content */}
-      <div
-        className={cn(
-          "px-7 pb-7",
-          contentClassName
-        )}
-      >
+      <div className={cn("px-7 pb-7", contentClassName)}>
         {children}
       </div>
 
