@@ -1,8 +1,9 @@
 
+import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 interface InfoNoteProps {
-  message: string;
+  message: ReactNode;
   variant?: "default" | "muted";
   className?: string;
 }
@@ -13,7 +14,7 @@ export function InfoNote({
   className,
 }: InfoNoteProps) {
   return (
-    <p
+    <div
       className={cn(
         "text-base leading-7",
         variant === "default" && "text-[#667085]",
@@ -22,6 +23,6 @@ export function InfoNote({
       )}
     >
       {message}
-    </p>
+    </div>
   );
 }

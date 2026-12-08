@@ -18,7 +18,7 @@ export function PageHeader({
   return (
     <div
       className={cn(
-        'flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6',
+        'flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between mb-6',
         className,
       )}
     >
@@ -29,7 +29,7 @@ export function PageHeader({
         </h1>
 
         {description && (
-          <p className="text-[18px] font-semibold text-muted-foreground leading-relaxed">
+          <p className="whitespace-pre-line text-[18px] font-semibold leading-relaxed text-muted-foreground">
             {description}
           </p>
         )}
@@ -37,7 +37,7 @@ export function PageHeader({
 
       {/* Optional Actions */}
       {actions && (
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex shrink-0 items-center gap-2">
           {actions}
         </div>
       )}

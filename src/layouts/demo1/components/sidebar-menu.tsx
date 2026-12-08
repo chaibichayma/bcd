@@ -65,7 +65,11 @@ const MENU_GROUPS = [
     items: [
       { title: 'Contenus des membres', path: '/content/members', icon: FileText, badge: 11 },
       { title: 'Actualités et ressources', path: '/content/news', icon: Newspaper },
-      { title: "Carrousel de l’accueil", path: '/content/carousel', icon: Image },
+      {
+  title: "Carrousel de l’accueil",
+  path: "/bcd/content/carousel",
+  icon: Image,
+},
       { title: 'Pages fixes', path: '/content/pages', icon: FileText },
       { title: 'Médias', path: '/content/media', icon: Image },
     ],

@@ -25,11 +25,17 @@ export interface PendingAction {
 
 export interface ChartData {
   month: string;
-  accounts: number;
-  emails: number;
+  accounts?: number;
+  emails?: number;
+  accepted?: number;
+  requests?: number;
 }
 
-export type ChartSeriesKey = "accounts" | "emails";
+export type ChartSeriesKey =
+  | "accounts"
+  | "emails"
+  | "accepted"
+  | "requests";
 
 export interface VerificationData {
   name: string;

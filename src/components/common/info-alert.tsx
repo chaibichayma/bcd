@@ -6,62 +6,55 @@ import {
   AlertTriangle,
   XCircle,
 } from "lucide-react";
+
 import { cn } from "@/lib/utils";
 
-export type InfoAlertVariant = "info" | "success" | "warning" | "error";
+export type AlertType = "info" | "success" | "warning" | "danger";
 
 interface InfoAlertProps {
-  variant?: InfoAlertVariant;
-  title?: string;
-  children: ReactNode;
-  className?: string;
+  type?: AlertType;
   icon?: ReactNode;
+  description: ReactNode;
+  className?: string;
 }
 
-const variantStyles: Record<InfoAlertVariant, string> = {
+const alertStyles: Record<AlertType, string> = {
   info: "bg-[#EAF2FC] text-[#30416F]",
-  success: "bg-green-50 text-green-800",
-  warning: "bg-amber-50 text-amber-800",
-  error: "bg-red-50 text-red-800",
+  success: "bg-[#E8F5EF] text-[#087443]",
+  warning: "bg-[#FFF7E6] text-[#946200]",
+  danger: "bg-[#FDEBEC] text-[#B42332]",
 };
 
-const variantIcons: Record<InfoAlertVariant, ReactNode> = {
-  info: <Info className="h-5 w-5" />,
-  success: <CheckCircle2 className="h-5 w-5" />,
-  warning: <AlertTriangle className="h-5 w-5" />,
-  error: <XCircle className="h-5 w-5" />,
+const defaultIcons: Record<AlertType, ReactNode> = {
+  info: <Info size={21} />,
+  success: <CheckCircle2 size={21} />,
+  warning: <AlertTriangle size={21} />,
+  danger: <XCircle size={21} />,
 };
 
 export function InfoAlert({
-  variant = "info",
-  title,
-  children,
-  className,
+  type = "info",
   icon,
+  description,
+  className,
 }: InfoAlertProps) {
   return (
     <div
       role="alert"
       className={cn(
         "flex items-center gap-3 rounded-xl px-5 py-4",
-        variantStyles[variant],
+        alertStyles[type],
         className
       )}
     >
-      {icon !== null && (
-  <span className="shrink-0 self-center">
-    {icon ?? variantIcons[variant]}
-  </span>
-)}
+      <span className="shrink-0">
+        {icon ?? defaultIcons[type]}
+      </span>
 
-      <div className="min-w-0">
-        {title && (
-          <p className="mb-1 font-semibold">{title}</p>
-        )}
-        <div className="text-base leading-relaxed">
-          {children}
-        </div>
-      </div>
+      <p className="text-base leading-relaxed">
+        {description}
+      </p>
     </div>
   );
 }
+

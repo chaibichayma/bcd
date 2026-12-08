@@ -103,11 +103,6 @@ export const BCD_NAVIGATION: NavigationGroup[] = [
         path: "/bcd/events/networking",
         icon: Handshake,
       },
-      {
-        title: "Cockpit du jour J",
-        path: "/bcd/events/cockpit",
-        icon: CircleDot,
-      },
     ],
   },
   {

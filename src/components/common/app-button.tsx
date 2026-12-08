@@ -10,7 +10,8 @@ export type AppButtonVariant =
   | "secondary"
   | "tertiary"
   | "outline-blue"
-  | "danger";
+  | "danger"
+  | "burgundy";
 
 interface AppButtonProps
   extends Omit<React.ComponentProps<typeof Button>, "variant" | "children"> {
@@ -24,16 +25,16 @@ interface AppButtonProps
 
 const buttonVariants: Record<AppButtonVariant, string> = {
   primary: [
-    "h-[62px] rounded-lg border border-[#303A75]",
-    "bg-[#303A75] px-7 text-xl font-bold text-white",
+    "h-[55px] rounded-lg border border-[#303A75]",
+    "bg-[#303A75] px-3 text-xl font-semibold text-white",
     "hover:bg-[#252E65] hover:text-white",
   ].join(" "),
 
   secondary: [
-    "h-[62px] min-w-[200px] rounded-lg border border-[#D0D5DD]",
-    "bg-[#F1F4FA] px-7 text-xl font-semibold text-[#48566A]",
-    "hover:bg-[#E8EDF5]",
-  ].join(" "),
+  "h-[50px] min-w-[150px] rounded-lg border border-[#D0D5DD]",
+  "bg-[#F1F4FA] px-4 text-xl font-semibold text-[#48566A]",
+  "hover:bg-[#E8EDF5]",
+].join(" "),
 
   tertiary: [
     "h-auto rounded-lg border-0 bg-transparent px-2 py-2",
@@ -53,6 +54,13 @@ const buttonVariants: Record<AppButtonVariant, string> = {
     "hover:bg-[#C90010] hover:text-white",
     "focus-visible:ring-2 focus-visible:ring-red-500",
   ].join(" "),
+
+ burgundy: [
+  "h-[48px] rounded-lg border border-[#781C1C]",
+  "bg-[#781C1C] px-6 text-lg font-bold text-white",
+  "hover:bg-[#641616] hover:text-white",
+  "focus-visible:ring-2 focus-visible:ring-[#781C1C]",
+].join(" "),
 };
 
 export function AppButton({

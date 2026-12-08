@@ -24,6 +24,13 @@ export type StatusType =
   | "success"
   | "warning"
   | "confirmed"
+  | "published"
+  | "draft"
+  | "withdrawn"
+  | "closed"
+  | "connection-error"
+  | "participant-absent"
+  | "poor-quality"
   | "neutral";
 
 interface StatusBadgeProps {
@@ -77,6 +84,25 @@ const statusStyles: Record<
     className: "bg-transparent text-gray-500",
   },
 
+  // Incidents des rendez-vous
+"connection-error": {
+  label: "Connexion impossible",
+  icon: X,
+  className: "bg-red-50 text-red-800",
+},
+
+"participant-absent": {
+  label: "Interlocuteur absent",
+  icon: Hourglass,
+  className: "bg-amber-50 text-amber-800",
+},
+
+"poor-quality": {
+  label: "Qualité dégradée",
+  icon: Info,
+  className: "bg-orange-50 text-orange-800",
+},
+
   // Demandes
   pending: {
     label: "À instruire",
@@ -110,6 +136,29 @@ const statusStyles: Record<
     icon: Hourglass,
     className: "bg-amber-50 text-amber-800",
   },
+    published: {
+    label: "Publié",
+    icon: CircleCheck,
+    className: "bg-[#E8F5EF] text-[#087443]",
+  },
+
+  draft: {
+    label: "Brouillon",
+    icon: Pencil,
+    className: "bg-[#EEF1F6] text-[#48566A]",
+  },
+
+  withdrawn: {
+    label: "Retiré",
+    icon: X,
+    className: "bg-[#FDEBEC] text-[#B42332]",
+  },
+
+  closed: {
+    label: "Clos",
+    icon: Info,
+    className: "bg-[#EAF1FB] text-[#34456B]",
+  },
   neutral: {
     label: "Expiré",
     icon: Pencil,
@@ -123,7 +172,7 @@ export function StatusBadge({
   children,
   className,
 }: StatusBadgeProps) {
-  const config = statusStyles[status];
+  const config = statusStyles[status] ?? statusStyles.neutral;
   const Icon = config.icon;
 
   return (

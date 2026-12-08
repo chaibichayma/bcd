@@ -30,9 +30,14 @@ export function SummaryHeader({
             </span>
           )}
 
-          <div className={cn("min-w-0", titleClassName)}>
-            {title}
-          </div>
+          <div
+  className={cn(
+    "min-w-0 text-2xl font-bold leading-tight text-[#202A44]",
+    titleClassName
+  )}
+>
+  {title}
+</div>
         </div>
 
         {actions && (
@@ -45,7 +50,7 @@ export function SummaryHeader({
       {description && (
         <p
           className={cn(
-            "text-lg text-[#667085]",
+            "text-lg text-[#667085] whitespace-pre-line",
             descriptionClassName
           )}
         >

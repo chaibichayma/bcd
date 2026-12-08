@@ -29,7 +29,7 @@ export function SelectField({
   return (
     <div className={cn("flex w-full flex-col gap-2", className)}>
       {label && (
-        <label className="text-lg font-bold text-[#202A44]">
+        <label className="text-lg font-semibold text-[#202A44]">
           {label}
         </label>
       )}
