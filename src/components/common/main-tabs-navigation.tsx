@@ -26,7 +26,7 @@ export function MainTabsNavigation({
     <nav
       aria-label="Navigation principale"
       className={cn(
-        "flex items-center gap-1 border-b border-[#DDE3ED]",
+        "grid w-full min-w-0 max-w-full grid-cols-2 gap-2 border-b border-[#DDE3ED] px-2 sm:px-3 xl:flex xl:items-center xl:gap-1 xl:px-0",
         className
       )}
     >
@@ -40,16 +40,14 @@ export function MainTabsNavigation({
             type="button"
             onClick={() => onTabChange(tab.value)}
             className={cn(
-              "relative flex items-center gap-2 whitespace-nowrap",
-              "px-5 py-4 text-lg font-semibold transition-colors",
-              "border-b-2 -mb-px",
+              "relative flex w-full min-w-0 max-w-full items-center justify-center gap-2 rounded-t-lg border-b-2 px-2 py-3 text-center text-sm font-semibold transition-colors sm:px-3 sm:text-base xl:mb-[-1px] xl:w-auto xl:justify-start xl:rounded-none xl:px-5 xl:py-4 xl:text-lg",
               isActive
                 ? "border-[#781C1C] text-[#781C1C]"
                 : "border-transparent text-[#596579] hover:text-[#781C1C]"
             )}
           >
-            <Icon size={19} />
-            <span>{tab.label}</span>
+            <Icon size={18} className="shrink-0 sm:size-5" />
+            <span className="min-w-0 break-words">{tab.label}</span>
           </button>
         );
       })}

@@ -1,6 +1,6 @@
 
-import type { ReactNode } from 'react';
-import { cn } from '@/lib/utils';
+import type { ReactNode } from "react";
+import { cn } from "@/lib/utils";
 
 interface PageHeaderProps {
   title: string;
@@ -18,26 +18,25 @@ export function PageHeader({
   return (
     <div
       className={cn(
-        'flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between mb-6',
-        className,
+        "mb-6 flex w-full min-w-0 flex-col gap-3",
+        "sm:flex-row sm:items-end sm:justify-between sm:gap-4",
+        className
       )}
     >
-      {/* Title and Description */}
-      <div className="flex flex-col gap-1.5">
-        <h1 className="text-[32px] font-bold tracking-tight text-foreground">
+      <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+        <h1 className="break-words text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
           {title}
         </h1>
 
         {description && (
-          <p className="whitespace-pre-line text-[18px] font-semibold leading-relaxed text-muted-foreground">
+          <p className="whitespace-pre-line break-words text-sm font-semibold leading-relaxed text-muted-foreground sm:text-base lg:text-lg">
             {description}
           </p>
         )}
       </div>
 
-      {/* Optional Actions */}
       {actions && (
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex w-full min-w-0 flex-wrap items-center gap-2 sm:w-auto sm:shrink-0">
           {actions}
         </div>
       )}

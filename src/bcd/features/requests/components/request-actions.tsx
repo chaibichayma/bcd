@@ -24,22 +24,10 @@ export function RequestActions({
   const [isContactDialogOpen, setIsContactDialogOpen] = useState(false);
 
   const rejectionReasons = [
-    {
-      label: "Justificatif non transmis",
-      value: "missing_document",
-    },
-    {
-      label: "Document non conforme",
-      value: "invalid_document",
-    },
-    {
-      label: "Informations incorrectes",
-      value: "incorrect_information",
-    },
-    {
-      label: "Autre",
-      value: "other",
-    },
+    { label: "Justificatif non transmis", value: "missing_document" },
+    { label: "Document non conforme", value: "invalid_document" },
+    { label: "Informations incorrectes", value: "incorrect_information" },
+    { label: "Autre", value: "other" },
   ];
 
   const handleReject = () => {
@@ -57,27 +45,23 @@ export function RequestActions({
 
   return (
     <>
-      {/* Barre d'actions fixe */}
-      <div className="fixed bottom-0 left-0 right-0 z-30 bg-[#F0F3FA]/95 px-6 py-3 backdrop-blur">
-        <WhiteCard className="mx-auto max-w-[1800px] !rounded-xl !border !border-[#DCE1EA] !px-5 !py-4 shadow-[0_4px_16px_rgba(32,42,68,0.08)]">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-
-            {/* Information */}
+      {/* BARRE D'ACTIONS FIXE */}
+      <div className="fixed inset-x-0 bottom-0 z-30 bg-[#F0F3FA]/95 px-2 py-2 backdrop-blur sm:px-4 sm:py-3">
+        <WhiteCard className="mx-auto w-full max-w-[1800px] !rounded-xl !border !border-[#DCE1EA] !px-3 !py-3 shadow-[0_4px_16px_rgba(32,42,68,0.08)] sm:!px-5 sm:!py-4">
+          <div className="grid w-full min-w-0 grid-cols-1 items-center gap-3 xl:grid-cols-[minmax(0,1fr)_auto]">
             <InfoNote
               message="Le demandeur est prévenu par email de votre décision."
-              className="text-base text-[#667085]"
+              className="min-w-0 text-sm text-[#667085] sm:text-base"
             />
 
-            {/* Boutons d'action */}
-            <div className="flex flex-wrap items-center gap-3">
-
+            <div className="grid w-full min-w-0 grid-cols-1 gap-2 sm:grid-cols-2 xl:flex xl:flex-wrap xl:justify-end">
               <AppButton
                 type="button"
                 variant="outline-blue"
                 label="Contacter le demandeur"
                 icon={<Mail size={19} />}
                 onClick={() => setIsContactDialogOpen(true)}
-                className="h-[58px] rounded-lg px-6 text-base"
+                className="h-11 w-full rounded-lg px-3 text-sm sm:h-[58px] sm:px-4 sm:text-base xl:w-auto xl:px-6"
                 disabled={isSubmitting}
               />
 
@@ -87,7 +71,7 @@ export function RequestActions({
                 label="Refuser"
                 icon={<X size={19} />}
                 onClick={() => setIsRejectDialogOpen(true)}
-                className="h-[58px] rounded-lg border-[#DCA5AA] px-6 text-base text-[#A61B29]"
+                className="h-11 w-full rounded-lg border-[#DCA5AA] px-3 text-sm text-[#A61B29] sm:h-[58px] sm:px-4 sm:text-base xl:w-auto xl:px-6"
                 disabled={isSubmitting}
               />
 
@@ -97,16 +81,15 @@ export function RequestActions({
                 label="Accorder la vérification"
                 icon={<Check size={19} />}
                 onClick={onApprove}
-                className="h-[58px] rounded-lg bg-[#218477] px-6 text-base font-bold hover:bg-[#196E64]"
+                className="h-11 w-full rounded-lg bg-[#218477] px-3 text-sm font-bold hover:bg-[#196E64] sm:col-span-2 sm:h-[58px] sm:px-4 sm:text-base xl:col-span-1 xl:w-auto xl:px-6"
                 disabled={isSubmitting}
               />
-
             </div>
           </div>
         </WhiteCard>
       </div>
 
-      {/* Dialogue de contact */}
+      {/* DIALOGUE DE CONTACT */}
       <ConfirmationDialog
         open={isContactDialogOpen}
         onClose={() => setIsContactDialogOpen(false)}
@@ -123,7 +106,7 @@ export function RequestActions({
         reasonPlaceholder="Ex. : la preuve que Sam Coque représente légalement la structure"
       />
 
-      {/* Dialogue de refus */}
+      {/* DIALOGUE DE REFUS */}
       <ConfirmationDialog
         open={isRejectDialogOpen}
         onClose={() => setIsRejectDialogOpen(false)}

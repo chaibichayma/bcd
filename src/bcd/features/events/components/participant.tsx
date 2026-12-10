@@ -54,21 +54,16 @@ export function Participant({
 
   const [currentPage, setCurrentPage] = useState(1);
 
-  // États des filtres
   const [searchValue, setSearchValue] = useState("");
 
-  const [selectedCountry, setSelectedCountry] =
-    useState("all");
+  const [selectedCountry, setSelectedCountry] = useState("all");
 
-  const [selectedPreference, setSelectedPreference] =
-    useState("all");
+  const [selectedPreference, setSelectedPreference] = useState("all");
 
-  const [selectedProfile, setSelectedProfile] =
-    useState("all");
+  const [selectedProfile, setSelectedProfile] = useState("all");
 
   const pageSize = 3;
 
-  // Options des pays
   const countryOptions = useMemo(
     () => [
       { label: "Tous les pays", value: "all" },
@@ -82,7 +77,6 @@ export function Participant({
     [participants]
   );
 
-  // Options des préférences
   const preferenceOptions = [
     { label: "Toutes les présences", value: "all" },
     { label: "En salle", value: "En salle" },
@@ -90,7 +84,6 @@ export function Participant({
     { label: "Les deux", value: "Les deux" },
   ];
 
-  // Options des profils
   const profileOptions = useMemo(
     () => [
       { label: "Tous les profils", value: "all" },
@@ -104,7 +97,6 @@ export function Participant({
     [participants]
   );
 
-  // Configuration des filtres
   const filters: FilterConfig[] = [
     {
       id: "country",
@@ -144,7 +136,6 @@ export function Participant({
     },
   ];
 
-  // Filtrage des participants selon le statut
   const statusParticipants = useMemo(
     () =>
       participants.filter(
@@ -154,7 +145,6 @@ export function Participant({
     [participants, activeFilter]
   );
 
-  // Filtrage par recherche, pays, préférence et profil
   const filteredParticipants = useMemo(() => {
     return statusParticipants.filter(
       (participant: ParticipantData) => {
@@ -193,7 +183,6 @@ export function Participant({
     selectedProfile,
   ]);
 
-  // Pagination
   const totalItems = filteredParticipants.length;
   const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
 
@@ -202,7 +191,6 @@ export function Participant({
     currentPage * pageSize
   );
 
-  // Participant sélectionné
   const selectedParticipant =
     filteredParticipants.find(
       (participant: ParticipantData) =>
@@ -211,7 +199,6 @@ export function Participant({
     currentParticipants[0] ??
     filteredParticipants[0];
 
-  // Onglets
   const tabs: ParticipantTab[] = [
     {
       label: `En attente  ${pending}`,
@@ -227,7 +214,6 @@ export function Participant({
     },
   ];
 
-  // Sélection multiple
   const currentPageIds = currentParticipants.map(
     (participant: ParticipantData) => participant.id
   );
@@ -254,7 +240,6 @@ export function Participant({
     );
   };
 
-  // Changement de catégorie
   const handleFilterChange = (value: ParticipantFilter) => {
     setActiveFilter(value);
     setCurrentPage(1);
@@ -264,7 +249,6 @@ export function Participant({
     onFilterChange?.(value);
   };
 
-  // Actions individuelles
   const handleAccept = (participant: ParticipantData) => {
     onAccept?.(participant);
 
@@ -281,7 +265,6 @@ export function Participant({
     );
   };
 
-  // Actions groupées
   const handleBulkAccept = () => {
     onBulkAccept?.(selectedIds);
     setSelectedIds([]);
@@ -292,7 +275,6 @@ export function Participant({
     setSelectedIds([]);
   };
 
-  // Colonnes du tableau
   const columns: DataTableColumn<ParticipantData>[] = [
     {
       key: "selection",
@@ -321,17 +303,17 @@ export function Participant({
       header: "Participant",
       className: "min-w-[260px]",
       render: (row: ParticipantData) => (
-        <div className="flex items-center gap-3">
+        <div className="flex min-w-0 items-center gap-3">
           <div className="flex size-11 shrink-0 items-center justify-center rounded-full bg-[#E8EFF8] text-[#9CB4CF]">
             <UserRound size={25} />
           </div>
 
           <div className="min-w-0">
-            <p className="text-lg font-bold text-[#252D45]">
+            <p className="break-words text-base font-bold text-[#252D45] sm:text-lg">
               {row.name}
             </p>
 
-            <p className="text-sm font-medium text-[#788397]">
+            <p className="break-words text-sm font-medium text-[#788397]">
               {row.organization} · {row.country}
             </p>
           </div>
@@ -343,7 +325,7 @@ export function Participant({
       header: "Préférence",
       className: "whitespace-nowrap",
       render: (row: ParticipantData) => (
-        <span className="text-base font-medium text-[#596579]">
+        <span className="text-sm font-medium text-[#596579] sm:text-base">
           {row.preference}
         </span>
       ),
@@ -354,7 +336,7 @@ export function Participant({
       showSortIcon: true,
       className: "whitespace-nowrap",
       render: (row: ParticipantData) => (
-        <span className="text-base font-medium text-[#596579]">
+        <span className="text-sm font-medium text-[#596579] sm:text-base">
           {row.requestDate.split(",")[0]}
         </span>
       ),
@@ -400,21 +382,21 @@ export function Participant({
   ];
 
   return (
-    <div className="space-y-4">
+    <div className="w-full min-w-0 max-w-full space-y-4">
 
       {/* Progression des inscriptions */}
-      <WhiteCard className="flex items-center justify-between gap-8 px-6 py-5">
+      <WhiteCard className="flex w-full min-w-0 flex-col gap-4 px-4 py-4 sm:px-6 sm:py-5 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
         <div className="min-w-0 flex-1 space-y-1">
-          <p className="text-xl font-bold text-[#26334D]">
+          <p className="text-lg font-bold text-[#26334D] sm:text-xl">
             {accepted} acceptés sur {total}
           </p>
 
-          <p className="text-lg font-medium text-[#697586]">
+          <p className="break-words text-sm font-medium text-[#697586] sm:text-base lg:text-lg">
             {pending} demandes à valider · date limite le {deadline}
           </p>
         </div>
 
-        <div className="w-[55%] shrink-0">
+        <div className="w-full min-w-0 lg:w-[55%] lg:shrink-0">
           <ProgressBar
             value={accepted}
             max={total}
@@ -425,32 +407,37 @@ export function Participant({
       </WhiteCard>
 
       {/* Onglets des participants */}
-      <FilterTabs
-        tabs={tabs}
-        value={activeFilter}
-        onChange={handleFilterChange}
-        size="compact"
-      />
+      <div className="w-full min-w-0 overflow-x-auto">
+        <div className="min-w-0">
+          <FilterTabs
+            tabs={tabs}
+            value={activeFilter}
+            onChange={handleFilterChange}
+            size="compact"
+          />
+        </div>
+      </div>
 
       {/* Filtres de recherche */}
-      <Filters
-  searchValue={searchValue}
-  onSearchChange={(value: string) => {
-    setSearchValue(value);
-    setCurrentPage(1);
-    setSelectedIds([]);
-  }}
-  searchPlaceholder="Nom, structure..."
-  filters={filters}
-  className="w-full"
-/>
+      <div className="w-full min-w-0">
+        <Filters
+          searchValue={searchValue}
+          onSearchChange={(value: string) => {
+            setSearchValue(value);
+            setCurrentPage(1);
+            setSelectedIds([]);
+          }}
+          searchPlaceholder="Nom, structure..."
+          filters={filters}
+          className="w-full min-w-0"
+        />
+      </div>
 
       {/* Tableau et fiche participant */}
-      <div className="grid grid-cols-1 items-start gap-5 xl:grid-cols-[minmax(0,1fr)_440px]">
+      <div className="grid w-full min-w-0 grid-cols-1 items-start gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(0,440px)] xl:gap-5">
 
         {/* Tableau */}
-        <WhiteCard className="min-w-0 !overflow-hidden !p-0">
-
+        <WhiteCard className="w-full min-w-0 !overflow-hidden !p-0">
           <SelectionToolbar
             selectedCount={selectedIds.length}
             actions={[
@@ -469,19 +456,21 @@ export function Participant({
             onDeselect={() => setSelectedIds([])}
           />
 
-          <DataTable<ParticipantData>
-            columns={columns}
-            data={currentParticipants}
-            getRowKey={(row: ParticipantData) => row.id}
-            emptyMessage="Aucun participant ne correspond à votre recherche."
-            className="w-full"
-            onRowClick={(row: ParticipantData) =>
-              setSelectedParticipantId(row.id)
-            }
-          />
+          <div className="w-full min-w-0 overflow-x-auto">
+            <DataTable<ParticipantData>
+              columns={columns}
+              data={currentParticipants}
+              getRowKey={(row: ParticipantData) => row.id}
+              emptyMessage="Aucun participant ne correspond à votre recherche."
+              className="w-full"
+              onRowClick={(row: ParticipantData) =>
+                setSelectedParticipantId(row.id)
+              }
+            />
+          </div>
 
           {/* Pagination */}
-          <div className="border-t border-[#E1E5EB] px-4 py-3">
+          <div className="border-t border-[#E1E5EB] px-3 py-3 sm:px-4">
             <Pagination
               currentPage={currentPage}
               totalItems={totalItems}
@@ -498,110 +487,112 @@ export function Participant({
 
         {/* Fiche détaillée */}
         {selectedParticipant && (
-          <DetailsCard
-            className="w-full"
-            headerClassName="px-7 pb-5 pt-6"
-            contentClassName="px-7 pb-7"
-            footerClassName="flex-col items-stretch gap-3 px-7 py-5"
-            header={
-              <div className="flex items-center gap-4">
-                <div className="flex size-14 shrink-0 items-center justify-center rounded-full bg-[#E8EFF8] text-[#9CB4CF]">
-                  <UserRound size={32} />
+          <div className="w-full min-w-0">
+            <DetailsCard
+              className="w-full min-w-0"
+              headerClassName="!px-4 !pb-4 !pt-4 sm:!px-5 md:!px-7 md:!pt-6"
+              contentClassName="!min-w-0 !px-4 !pb-5 sm:!px-5 md:!px-7 md:!pb-7"
+              footerClassName="!flex-col !items-stretch !gap-3 !px-4 !py-4 sm:!px-5 md:!px-7 md:!py-5"
+              header={
+                <div className="flex min-w-0 items-center gap-3 sm:gap-4">
+                  <div className="flex size-12 shrink-0 items-center justify-center rounded-full bg-[#E8EFF8] text-[#9CB4CF] sm:size-14">
+                    <UserRound size={28} />
+                  </div>
+
+                  <div className="min-w-0">
+                    <h2 className="break-words text-xl font-bold text-[#202A44] sm:text-2xl">
+                      {selectedParticipant.name}
+                    </h2>
+
+                    <p className="break-words text-sm font-medium text-[#667085] sm:text-base md:text-lg">
+                      {selectedParticipant.role}
+                    </p>
+                  </div>
                 </div>
-
-                <div className="min-w-0">
-                  <h2 className="text-2xl font-bold text-[#202A44]">
-                    {selectedParticipant.name}
-                  </h2>
-
-                  <p className="text-lg font-medium text-[#667085]">
-                    {selectedParticipant.role}
-                  </p>
-                </div>
-              </div>
-            }
-            footer={
-              <>
-                <AppButton
-                  type="button"
-                  variant="outline-blue"
-                  label="Fiche du compte"
-                  onClick={() =>
-                    onAccountClick?.(selectedParticipant)
-                  }
-                  className="h-14 w-full justify-start px-5 text-base"
-                />
-
-                <div className="flex flex-wrap gap-2">
+              }
+              footer={
+                <>
                   <AppButton
                     type="button"
                     variant="outline-blue"
-                    label="Refuser"
-                    icon={<X size={20} />}
+                    label="Fiche du compte"
                     onClick={() =>
-                      handleReject(selectedParticipant)
+                      onAccountClick?.(selectedParticipant)
                     }
-                    className="h-14 flex-1 border-[#D9A5A5] bg-transparent text-[#A52A32] hover:bg-red-50 hover:text-[#A52A32]"
+                    className="h-12 w-full justify-start px-4 text-sm sm:h-14 sm:px-5 sm:text-base"
                   />
 
-                  <AppButton
-                    type="button"
-                    variant="burgundy"
-                    label="Accepter"
-                    icon={<Check size={20} />}
-                    onClick={() =>
-                      handleAccept(selectedParticipant)
-                    }
-                    className="h-14 flex-1"
-                  />
-                </div>
-              </>
-            }
-          >
-            <div className="space-y-0">
-              <ProfileField
-                label="Structure"
-                value={`${selectedParticipant.organization}, ${selectedParticipant.country}`}
-                visibility="public"
-                showVisibility={false}
-              />
+                  <div className="flex w-full min-w-0 flex-col gap-2 sm:flex-row">
+                    <AppButton
+                      type="button"
+                      variant="outline-blue"
+                      label="Refuser"
+                      icon={<X size={20} />}
+                      onClick={() =>
+                        handleReject(selectedParticipant)
+                      }
+                      className="h-12 w-full min-w-0 border-[#D9A5A5] bg-transparent text-sm text-[#A52A32] hover:bg-red-50 hover:text-[#A52A32] sm:h-14 sm:flex-1 sm:text-base"
+                    />
 
-              <ProfileField
-                label="Profil"
-                value={selectedParticipant.profileStatus}
-                visibility="private"
-                showVisibility={false}
-              />
+                    <AppButton
+                      type="button"
+                      variant="burgundy"
+                      label="Accepter"
+                      icon={<Check size={20} />}
+                      onClick={() =>
+                        handleAccept(selectedParticipant)
+                      }
+                      className="h-12 w-full min-w-0 sm:h-14 sm:flex-1"
+                    />
+                  </div>
+                </>
+              }
+            >
+              <div className="w-full min-w-0 space-y-0">
+                <ProfileField
+                  label="Structure"
+                  value={`${selectedParticipant.organization}, ${selectedParticipant.country}`}
+                  visibility="public"
+                  showVisibility={false}
+                />
 
-              <ProfileField
-                label="Préférence"
-                value={selectedParticipant.preference}
-                visibility="members"
-                showVisibility={false}
-              />
+                <ProfileField
+                  label="Profil"
+                  value={selectedParticipant.profileStatus}
+                  visibility="private"
+                  showVisibility={false}
+                />
 
-              <ProfileField
-                label="Objectifs cochés"
-                value={selectedParticipant.objectives}
-                visibility="private"
-                showVisibility={false}
-              />
+                <ProfileField
+                  label="Préférence"
+                  value={selectedParticipant.preference}
+                  visibility="members"
+                  showVisibility={false}
+                />
 
-              <ProfileField
-                label="Message"
-                value={selectedParticipant.message}
-                visibility="private"
-                showVisibility={false}
-              />
+                <ProfileField
+                  label="Objectifs cochés"
+                  value={selectedParticipant.objectives}
+                  visibility="private"
+                  showVisibility={false}
+                />
 
-              <ProfileField
-                label="Demande"
-                value={selectedParticipant.requestDate}
-                visibility="private"
-                showVisibility={false}
-              />
-            </div>
-          </DetailsCard>
+                <ProfileField
+                  label="Message"
+                  value={selectedParticipant.message}
+                  visibility="private"
+                  showVisibility={false}
+                />
+
+                <ProfileField
+                  label="Demande"
+                  value={selectedParticipant.requestDate}
+                  visibility="private"
+                  showVisibility={false}
+                />
+              </div>
+            </DetailsCard>
+          </div>
         )}
       </div>
     </div>

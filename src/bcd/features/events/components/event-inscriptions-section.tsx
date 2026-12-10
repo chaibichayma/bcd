@@ -1,6 +1,4 @@
 
-import type { ComponentProps } from "react";
-
 import { EventCapacityDeadlineSection } from "./event-capacity-deadline-section";
 import { EventValidationSection } from "./event-validation-section";
 import { EventRegistrationQuestionsSection } from "./event-registration-questions-section";
@@ -12,7 +10,10 @@ import {
 } from "@/components/common/checklist-card";
 import { InfoNote } from "@/components/common/info-note";
 
-import type { NetworkingEvent, EventRegistrationQuestion } from "../types/events.types";
+import type {
+  NetworkingEvent,
+  EventRegistrationQuestion,
+} from "../types/events.types";
 
 // Critères de publication pour l'onglet Inscriptions
 const publicationChecklist: ChecklistItem[] = [
@@ -67,12 +68,12 @@ export function EventInscriptionsSection({
   onEditQuestion,
 }: EventInscriptionsSectionProps) {
   return (
-    <div className="space-y-6">
+    <div className="w-full min-w-0 space-y-5 sm:space-y-6">
       {/* Contenu principal */}
-      <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_375px]">
+      <div className="grid w-full min-w-0 grid-cols-1 items-start gap-5 sm:gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(280px,375px)]">
 
         {/* Colonne gauche */}
-        <div className="min-w-0 space-y-6">
+        <div className="w-full min-w-0 space-y-5 sm:space-y-6">
           <EventCapacityDeadlineSection />
 
           <EventValidationSection />
@@ -83,7 +84,7 @@ export function EventInscriptionsSection({
         </div>
 
         {/* Colonne droite : Checklist */}
-        <div className="min-w-0">
+        <div className="w-full min-w-0">
           <ChecklistCard
             title="Prêt à publier"
             items={publicationChecklist}
@@ -106,10 +107,12 @@ export function EventInscriptionsSection({
       </div>
 
       {/* Barre de sauvegarde */}
-      <EventSaveBar
-        onCancel={onCancel ?? (() => {})}
-        onSave={onSave ?? (() => {})}
-      />
+      <div className="w-full min-w-0">
+        <EventSaveBar
+          onCancel={onCancel ?? (() => {})}
+          onSave={onSave ?? (() => {})}
+        />
+      </div>
     </div>
   );
 }

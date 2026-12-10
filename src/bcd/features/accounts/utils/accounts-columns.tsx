@@ -91,19 +91,6 @@ export function getAccountsColumns({
         <span className="whitespace-nowrap">{account.registeredAt}</span>
       ),
     },
-    {
-      key: "actions",
-      header: "",
-      align: "center",
-      render: () => (
-        <button
-          type="button"
-          aria-label="Actions du compte"
-          className="rounded-lg p-2 text-gray-500 transition hover:bg-gray-100 hover:text-[#303A75]"
-        >
-          <List size={19} />
-        </button>
-      ),
-    },
+    
   ];
 }

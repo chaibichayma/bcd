@@ -1,3 +1,4 @@
+
 import { Building2, Plus } from "lucide-react";
 import type { ReactNode } from "react";
 
@@ -28,32 +29,39 @@ export function OrganizersSection({
     id: organizer.id,
     title: organizer.name,
     description: organizer.role,
-    icon: organizer.icon ?? (
-      <Building2 size={21} />
-    ),
+    icon: organizer.icon ?? <Building2 size={21} />,
   }));
 
   return (
-    <DetailsCard
-      title="Organisateurs"
-      icon={<Building2 size={23} />}
-      contentClassName="!pb-5"
-      footer={
-        <AppButton
-          variant="outline-blue"
-          label="Ajouter une structure inscrite"
-          icon={<Plus size={20} />}
-          onClick={onAdd}
-        />
-      }
-      footerClassName="justify-start"
-    >
-      <HistorySection
-  history={history}
-  showHeader={false}
-  onRemoveItem={(item: HistoryItem) => onRemove(item.id)}
-  className="!rounded-none !border-0 !p-0 !shadow-none"
-/>
-    </DetailsCard>
+    <div className="w-full min-w-0 max-w-full">
+      <DetailsCard
+        title="Organisateurs"
+        icon={<Building2 size={23} />}
+        className="w-full min-w-0 max-w-full"
+        headerClassName="!px-4 !pt-4 !pb-4 sm:!px-5 md:!px-7 md:!pt-6"
+        contentClassName="!min-w-0 !px-4 !pb-5 sm:!px-5 md:!px-7"
+        footer={
+          <div className="w-full min-w-0 sm:w-auto">
+            <AppButton
+              variant="outline-blue"
+              label="Ajouter une structure inscrite"
+              icon={<Plus size={20} />}
+              onClick={onAdd}
+              className="h-12 max-w-full px-4 text-sm sm:h-14 sm:px-5 sm:text-base"
+            />
+          </div>
+        }
+        footerClassName="!justify-start !px-4 !py-4 sm:!px-5 md:!px-7"
+      >
+        <div className="w-full min-w-0">
+          <HistorySection
+            history={history}
+            showHeader={false}
+            onRemoveItem={(item: HistoryItem) => onRemove(item.id)}
+            className="!w-full !min-w-0 !rounded-none !border-0 !p-0 !shadow-none"
+          />
+        </div>
+      </DetailsCard>
+    </div>
   );
 }

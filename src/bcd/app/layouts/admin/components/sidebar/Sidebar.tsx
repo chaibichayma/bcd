@@ -1,35 +1,49 @@
+
 import { useState } from "react";
+import { Menu, X } from "lucide-react";
 
 import { SidebarBrand } from "./SidebarBrand";
-import { SidebarSearch } from "./SidebarSearch";
 import { SidebarNavigation } from "./SidebarNavigation";
 import { SidebarUser } from "./SidebarUser";
 
 import "./Sidebar.css";
 
 export function Sidebar() {
-  const [search, setSearch] = useState("");
+  const [isOpen, setIsOpen] = useState(false);
+
+  const closeSidebar = () => setIsOpen(false);
 
   return (
-    <aside className="bcd-sidebar">
-      {/* Brand */}
-      <SidebarBrand />
+    <>
+      {/* Hamburger button */}
+      <button
+        type="button"
+        className="bcd-sidebar-toggle"
+        onClick={() => setIsOpen((prev) => !prev)}
+        aria-label={isOpen ? "Fermer le menu" : "Ouvrir le menu"}
+        aria-expanded={isOpen}
+      >
+        {isOpen ? <X size={24} /> : <Menu size={24} />}
+      </button>
 
-      {/* Search */}
-      <div className="bcd-sidebar-search-wrapper">
-        <SidebarSearch
-          value={search}
-          onChange={setSearch}
+      {/* Overlay */}
+      {isOpen && (
+        <div
+          className="bcd-sidebar-overlay"
+          onClick={closeSidebar}
         />
-      </div>
+      )}
 
-      {/* Scrollable navigation */}
-      <div className="bcd-sidebar-scroll">
-        <SidebarNavigation search={search} />
-      </div>
+      {/* Sidebar */}
+      <aside className={`bcd-sidebar ${isOpen ? "is-open" : ""}`}>
+        <SidebarBrand />
 
-      {/* User profile */}
-      <SidebarUser />
-    </aside>
+        <div className="bcd-sidebar-scroll">
+          <SidebarNavigation search="" />
+        </div>
+
+        <SidebarUser />
+      </aside>
+    </>
   );
 }

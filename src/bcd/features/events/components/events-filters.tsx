@@ -64,12 +64,14 @@ export function EventsFilters({
   ];
 
   return (
-    <Filters
-      searchValue={search}
-      onSearchChange={onSearchChange}
-      searchPlaceholder="Titre, organisateur..."
-      filters={filters}
-      className="mb-4 rounded-2xl"
-    />
+    <div className="w-full min-w-0 max-w-full">
+      <Filters
+        searchValue={search}
+        onSearchChange={onSearchChange}
+        searchPlaceholder="Titre, organisateur..."
+        filters={filters}
+        className="mb-4 w-full min-w-0 max-w-full rounded-xl sm:rounded-2xl"
+      />
+    </div>
   );
 }

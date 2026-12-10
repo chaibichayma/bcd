@@ -121,42 +121,53 @@ export function Statistiques() {
   ];
 
   return (
-    <div className="space-y-6">
+    <div className="w-full min-w-0 max-w-full space-y-4 sm:space-y-5 lg:space-y-6">
 
       {/* Note informative */}
-      <div className="flex items-start gap-3 px-5">
+      <div className="flex w-full min-w-0 items-start gap-2 px-2 sm:gap-3 sm:px-4 md:px-5">
         <Info
           size={21}
           className="mt-0.5 shrink-0 text-[#39759B]"
         />
 
-        <InfoNote
-          message="Chiffres provisoires, mis à jour en continu. Présence, absences et incidents s'afficheront à partir du 14 novembre ; tout sera figé à la clôture de l'événement."
-          className="text-lg leading-7"
-        />
+        <div className="min-w-0 flex-1">
+          <InfoNote
+            message="Chiffres provisoires, mis à jour en continu. Présence, absences et incidents s'afficheront à partir du 14 novembre ; tout sera figé à la clôture de l'événement."
+            className="text-sm leading-6 sm:text-base lg:text-lg lg:leading-7"
+          />
+        </div>
       </div>
 
       {/* Vue d'ensemble des statistiques */}
-      <StatsOverview
-        stats={stats}
-        className="grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6"
-      />
+      <div className="w-full min-w-0">
+        <StatsOverview
+          stats={stats}
+          className="grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6"
+        />
+      </div>
 
       {/* Filtres */}
-      <Filters
-        searchValue={searchValue}
-        onSearchChange={(value: string) => {
-          setSearchValue(value);
-        }}
-        searchPlaceholder="Structure, pays..."
-        filters={filters}
-        className="w-full"
-      />
+      <div className="w-full min-w-0">
+        <Filters
+          searchValue={searchValue}
+          onSearchChange={(value: string) => {
+            setSearchValue(value);
+          }}
+          searchPlaceholder="Structure, pays..."
+          filters={filters}
+          className="w-full min-w-0"
+        />
+      </div>
 
       {/* Graphiques et répartition géographique */}
-<StatistiquesChartsSection />
-{/* Répartition des rendez-vous et des secteurs */}
-<StatistiquesDistributionSection />
+      <div className="w-full min-w-0">
+        <StatistiquesChartsSection />
+      </div>
+
+      {/* Répartition des rendez-vous et des secteurs */}
+      <div className="w-full min-w-0">
+        <StatistiquesDistributionSection />
+      </div>
 
     </div>
   );

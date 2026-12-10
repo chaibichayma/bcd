@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import { Pencil } from "lucide-react";
 
@@ -18,7 +19,6 @@ import {
 } from "@/components/common/checklist-card";
 import { EventMediaSection } from "../../../../components/common/event-media-section";
 
-// Critères de publication
 const publicationChecklist: ChecklistItem[] = [
   {
     id: "french-content",
@@ -74,7 +74,6 @@ export function EventInformationSection({
     event.timezone ?? "Africa/Tunis"
   );
 
-  // Synchroniser les sélections lorsque l'événement change
   useEffect(() => {
     setFormat(event.format);
     setTimezone(event.timezone ?? "Africa/Tunis");
@@ -94,165 +93,172 @@ export function EventInformationSection({
     { label: "Afrique/Casablanca", value: "Africa/Casablanca" },
   ];
 
-  const description =
-    event.description ?? "";
+  const description = event.description ?? "";
 
   return (
-  <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_375px]">
+    <div className="grid w-full min-w-0 grid-cols-1 items-start gap-5 sm:gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(280px,375px)]">
 
-    {/* Colonne gauche : Général + Journées */}
-    <div className="min-w-0 space-y-6">
+      {/* Colonne gauche : Général + Journées */}
+      <div className="w-full min-w-0 space-y-5 sm:space-y-6">
 
-      {/* Formulaire Général */}
-      <FormSection
-        title="Général"
-        icon={<Pencil size={22} />}
-        actions={
-          <LanguageSwitcher
-            value={language}
-            onChange={setLanguage}
-          />
-        }
-        className="p-7"
-      >
-        {/* Titre */}
-        <InputField
-          id="event-title"
-          name="title"
-          label="Titre"
-          required
-          type="text"
-          defaultValue={event.title}
-          placeholder="Saisir le titre de l'événement"
-        />
-
-        {/* Description */}
-        <FormField
-          label="Description"
-          required
-          htmlFor="event-description"
-          description={`${description.length} / 480 caractères`}
-        >
-          <textarea
-            id="event-description"
-            name="description"
-            defaultValue={description}
-            maxLength={480}
-            rows={4}
-            placeholder="Décrire l'événement..."
-            className={`${inputClassName} min-h-[130px] resize-y leading-7`}
-          />
-        </FormField>
-
-        {/* Format et fuseau horaire */}
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-          <FormField
-            label="Format"
-            required
-            description="Fixe les modes possibles ; chaque session peut les restreindre."
+        {/* Formulaire Général */}
+        <div className="w-full min-w-0">
+          <FormSection
+            title="Général"
+            icon={<Pencil size={22} />}
+            actions={
+              <LanguageSwitcher
+                value={language}
+                onChange={setLanguage}
+              />
+            }
+            className="!p-4 sm:!p-5 md:!p-7"
           >
-            <SelectField
-              value={format}
-              onChange={setFormat}
-              options={formatOptions}
+            {/* Titre */}
+            <InputField
+              id="event-title"
+              name="title"
+              label="Titre"
+              required
+              type="text"
+              defaultValue={event.title}
+              placeholder="Saisir le titre de l'événement"
             />
-          </FormField>
 
-          <FormField
-            label="Fuseau de l'événement"
-            required
-            description="Les participants voient les heures dans leur propre fuseau."
-          >
-            <SelectField
-              value={timezone}
-              onChange={setTimezone}
-              options={timezoneOptions}
+            {/* Description */}
+            <FormField
+              label="Description"
+              required
+              htmlFor="event-description"
+              description={`${description.length} / 480 caractères`}
+            >
+              <textarea
+                id="event-description"
+                name="description"
+                defaultValue={description}
+                maxLength={480}
+                rows={4}
+                placeholder="Décrire l'événement..."
+                className={`${inputClassName} min-h-[130px] resize-y leading-7`}
+              />
+            </FormField>
+
+            {/* Format et fuseau horaire */}
+            <div className="grid min-w-0 grid-cols-1 gap-5 lg:grid-cols-2">
+              <FormField
+                label="Format"
+                required
+                description="Fixe les modes possibles ; chaque session peut les restreindre."
+              >
+                <SelectField
+                  value={format}
+                  onChange={setFormat}
+                  options={formatOptions}
+                />
+              </FormField>
+
+              <FormField
+                label="Fuseau de l'événement"
+                required
+                description="Les participants voient les heures dans leur propre fuseau."
+              >
+                <SelectField
+                  value={timezone}
+                  onChange={setTimezone}
+                  options={timezoneOptions}
+                />
+              </FormField>
+            </div>
+
+            {/* Pays et lieu */}
+            <div className="grid min-w-0 grid-cols-1 gap-5 lg:grid-cols-2">
+              <InputField
+                id="event-country"
+                name="country"
+                label="Pays"
+                type="text"
+                defaultValue={event.country ?? ""}
+                placeholder="Pays"
+              />
+
+              <InputField
+                id="event-location"
+                name="location"
+                label="Lieu"
+                type="text"
+                defaultValue={event.location}
+                placeholder="Lieu de l'événement"
+              />
+            </div>
+
+            {/* Secteurs ciblés et public visé */}
+            <div className="grid min-w-0 grid-cols-1 gap-5 lg:grid-cols-2">
+              <InputField
+                id="event-sectors"
+                name="sectors"
+                label="Secteurs ciblés"
+                type="text"
+                defaultValue={event.sectors ?? ""}
+                placeholder="Secteurs ciblés"
+              />
+
+              <InputField
+                id="event-audience"
+                name="audience"
+                label="Public visé"
+                type="text"
+                defaultValue={event.audience ?? ""}
+                placeholder="Public visé"
+              />
+            </div>
+          </FormSection>
+        </div>
+
+        {/* Journées */}
+        <div className="w-full min-w-0">
+          <EventDaysSection
+            onEditDay={(day) => {
+              console.log("Modifier la journée :", day);
+            }}
+            onAddDay={() => {
+              console.log("Ajouter une journée");
+            }}
+          />
+        </div>
+
+        {/* Média */}
+        {event.media && (
+          <div className="w-full min-w-0">
+            <EventMediaSection
+              media={event.media}
+              onReplaceBanner={() =>
+                console.log("Remplacer la bannière")
+              }
+              onRemovePhoto={() =>
+                console.log("Retirer la photo")
+              }
             />
-          </FormField>
-        </div>
+          </div>
+        )}
+      </div>
 
-        {/* Pays et lieu */}
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-          <InputField
-            id="event-country"
-            name="country"
-            label="Pays"
-            type="text"
-            defaultValue={event.country ?? ""}
-            placeholder="Pays"
-          />
-
-          <InputField
-            id="event-location"
-            name="location"
-            label="Lieu"
-            type="text"
-            defaultValue={event.location}
-            placeholder="Lieu de l'événement"
-          />
-        </div>
-
-        {/* Secteurs ciblés et public visé */}
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-          <InputField
-            id="event-sectors"
-            name="sectors"
-            label="Secteurs ciblés"
-            type="text"
-            defaultValue={event.sectors ?? ""}
-            placeholder="Secteurs ciblés"
-          />
-
-          <InputField
-            id="event-audience"
-            name="audience"
-            label="Public visé"
-            type="text"
-            defaultValue={event.audience ?? ""}
-            placeholder="Public visé"
-          />
-        </div>
-      </FormSection>
-
-      {/* Journées : même largeur que Général */}
-      <EventDaysSection
-        onEditDay={(day) => {
-          console.log("Modifier la journée :", day);
-        }}
-        onAddDay={() => {
-          console.log("Ajouter une journée");
-        }}
-      />
-      
-      {event.media && (
-  <EventMediaSection
-    media={event.media}
-    onReplaceBanner={() =>
-      console.log("Remplacer la bannière")
-    }
-    onRemovePhoto={() =>
-      console.log("Retirer la photo")
-    }
-  />
-)}
-    </div>
-
-    {/* Colonne droite : Checklist */}
-    <ChecklistCard
-      title="Prêt à publier"
-      items={publicationChecklist}
-      footer={
-        <InfoNote
-          message={
-            event.status === "published"
-              ? `Publié le 1er octobre 2026${event.organizer ? ` par ${event.organizer}` : ""}. Chaque modification est en ligne dès l’enregistrement.`
-              : "Cet événement n'est pas encore publié."
+      {/* Colonne droite : Checklist */}
+      <div className="w-full min-w-0">
+        <ChecklistCard
+          title="Prêt à publier"
+          items={publicationChecklist}
+          footer={
+            <InfoNote
+              message={
+                event.status === "published"
+                  ? `Publié le 1er octobre 2026${event.organizer ? ` par ${event.organizer}` : ""}. Chaque modification est en ligne dès l’enregistrement.`
+                  : "Cet événement n'est pas encore publié."
+              }
+              variant="default"
+            />
           }
-          variant="default"
         />
-      }
-    />
-
-  </div>
-);
+      </div>
+    </div>
+  );
 }

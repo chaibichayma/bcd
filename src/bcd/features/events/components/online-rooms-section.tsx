@@ -37,63 +37,66 @@ export function OnlineRoomsSection({
   className,
 }: OnlineRoomsSectionProps) {
   return (
-    <DetailsCard
-      className={cn("w-full", className)}
-      headerClassName="px-7 pt-6 pb-4"
-      contentClassName="space-y-4 px-7 pb-6"
-      footerClassName="border-t border-[#DCE1EA] bg-[#F7F8FC] px-7 py-5"
-      header={
-        <SummaryHeader
-          title="En ligne"
-          description="Rooms qui demandent votre attention"
-          icon={<Video className="h-6 w-6 text-[#303A75]" />}
-          titleClassName="text-2xl font-bold text-[#202A44]"
-        />
-      }
-      footer={
-        <InfoNote
-          message="Votre entrée dans une room est annoncée aux deux participants."
-          className="border-0 bg-transparent p-0 text-base"
-          icon={<Eye size={17} className="text-[#667085]" />}
-        />
-      }
-    >
-      {/* Statistiques des rooms */}
-      <div className="flex flex-wrap items-center gap-x-6 gap-y-2 rounded-xl bg-[#F1F4FA] px-4 py-3">
-        <p className="text-base text-[#48566A]">
-          <span className="font-bold text-[#202A44]">
-            {establishedStreams}
-          </span>{" "}
-          flux établis
-        </p>
-
-        <p className="text-base text-[#48566A]">
-          <span className="font-bold text-[#202A44]">
-            {degradedConnections}
-          </span>{" "}
-          qualité dégradée
-        </p>
-
-        <p className="text-base text-[#48566A]">
-          <span className="font-bold text-[#202A44]">
-            {connectionFailures}
-          </span>{" "}
-          échec de connexion
-        </p>
-      </div>
-
-      {/* Liste des incidents */}
-      <div>
-        {incidents.map((incident) => (
-          <MeetingIncidentCard
-            key={incident.id}
-            incident={incident}
-            onContact={onContact}
-            onJoinRoom={onJoinRoom}
-            onResolve={onResolve}
+    <div className="w-full min-w-0 max-w-full">
+      <DetailsCard
+        className={cn("w-full min-w-0 max-w-full", className)}
+        headerClassName="!px-4 !pt-4 !pb-3 sm:!px-5 sm:!pt-5 sm:!pb-4 md:!px-7 md:!pt-6"
+        contentClassName="!space-y-4 !px-4 !pb-4 sm:!px-5 sm:!pb-5 md:!px-7 md:!pb-6"
+        footerClassName="border-t border-[#DCE1EA] bg-[#F7F8FC] !px-4 !py-4 sm:!px-5 md:!px-7 md:!py-5"
+        header={
+          <SummaryHeader
+            title="En ligne"
+            description="Rooms qui demandent votre attention"
+            icon={<Video className="h-6 w-6 text-[#303A75]" />}
+            titleClassName="text-xl font-bold text-[#202A44] sm:text-2xl"
           />
-        ))}
-      </div>
-    </DetailsCard>
+        }
+        footer={
+          <InfoNote
+            message="Votre entrée dans une room est annoncée aux deux participants."
+            className="border-0 bg-transparent p-0 text-sm sm:text-base"
+            icon={<Eye size={17} className="shrink-0 text-[#667085]" />}
+          />
+        }
+      >
+        {/* Statistiques des rooms */}
+        <div className="grid w-full min-w-0 grid-cols-1 gap-2 rounded-xl bg-[#F1F4FA] px-3 py-3 sm:grid-cols-2 sm:gap-3 sm:px-4 lg:grid-cols-1 xl:grid-cols-2">
+          <p className="min-w-0 break-words text-sm text-[#48566A] sm:text-base">
+            <span className="font-bold text-[#202A44]">
+              {establishedStreams}
+            </span>{" "}
+            flux établis
+          </p>
+
+          <p className="min-w-0 break-words text-sm text-[#48566A] sm:text-base">
+            <span className="font-bold text-[#202A44]">
+              {degradedConnections}
+            </span>{" "}
+            qualité dégradée
+          </p>
+
+          <p className="min-w-0 break-words text-sm text-[#48566A] sm:text-base">
+            <span className="font-bold text-[#202A44]">
+              {connectionFailures}
+            </span>{" "}
+            échec de connexion
+          </p>
+        </div>
+
+        {/* Liste des incidents */}
+        <div className="w-full min-w-0 space-y-3">
+          {incidents.map((incident) => (
+            <div key={incident.id} className="w-full min-w-0">
+              <MeetingIncidentCard
+                incident={incident}
+                onContact={onContact}
+                onJoinRoom={onJoinRoom}
+                onResolve={onResolve}
+              />
+            </div>
+          ))}
+        </div>
+      </DetailsCard>
+    </div>
   );
 }

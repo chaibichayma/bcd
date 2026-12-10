@@ -38,33 +38,40 @@ function DistributionCard({
   const maxValue = Math.max(...data.map((item) => item.value));
 
   return (
-    <WhiteCard className="min-w-0 px-7 py-6">
-      <SummaryHeader
-        title={title}
-        icon={icon}
-      />
+    <WhiteCard className="w-full min-w-0 max-w-full space-y-5 p-4 sm:space-y-6 sm:p-5 md:p-6">
+      <div className="w-full min-w-0">
+        <SummaryHeader
+          title={title}
+          icon={icon}
+        />
+      </div>
 
-      <div className="mt-6 space-y-5">
+      <div className="w-full min-w-0 space-y-4 sm:space-y-5">
         {data.map((item) => (
           <div
             key={item.id}
-            className="grid grid-cols-[minmax(100px,1fr)_minmax(100px,2.5fr)_52px] items-center gap-4"
+            className="grid w-full min-w-0 grid-cols-[minmax(0,85px)_minmax(0,1fr)_36px] items-center gap-2 sm:grid-cols-[minmax(100px,1fr)_minmax(100px,2.5fr)_52px] sm:gap-4"
           >
+            {/* Libellé */}
             <span
-              className="truncate text-lg font-medium text-[#596579]"
+              className="truncate text-sm font-medium text-[#596579] sm:text-base md:text-lg"
               title={item.label}
             >
               {item.label}
             </span>
 
-            <ProgressBar
-              value={item.value}
-              max={maxValue}
-              trackClassName="h-3 bg-[#E5EAF1]"
-              barClassName="bg-[#761C20]"
-            />
+            {/* Barre de progression */}
+            <div className="min-w-0">
+              <ProgressBar
+                value={item.value}
+                max={maxValue}
+                trackClassName="h-2.5 bg-[#E5EAF1] sm:h-3"
+                barClassName="bg-[#761C20]"
+              />
+            </div>
 
-            <span className="text-right text-lg font-bold text-[#202A44]">
+            {/* Valeur */}
+            <span className="text-right text-base font-bold text-[#202A44] sm:text-lg">
               {item.value}
             </span>
           </div>
@@ -76,7 +83,7 @@ function DistributionCard({
 
 export function StatistiquesDistributionSection() {
   return (
-    <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[1.55fr_1fr]">
+    <div className="grid w-full min-w-0 max-w-full grid-cols-1 items-start gap-4 sm:gap-5 xl:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] xl:gap-6">
 
       {/* Rendez-vous par mode */}
       <DistributionCard

@@ -26,37 +26,48 @@ export function EventAttendanceCard({
   onTableClick,
 }: EventAttendanceCardProps) {
   return (
-    <DetailsCard
-      className="w-full"
-      headerClassName="px-7 pt-6 pb-4"
-      contentClassName="space-y-5 px-7 pb-6"
-      footerClassName="border-t border-[#DCE1EA] bg-[#F7F8FC] px-7 py-5"
-      header={
-        <SummaryHeader
-          title="En salle"
-          description={`${slotDescription} · ${tableDescription}`}
-          icon={<MapPin className="h-6 w-6 text-[#303A75]" />}
-          actions={
-            <AppButton
-              variant="tertiary"
-              label={roomName}
-              rightIcon={<ChevronRight size={19} />}
-              onClick={onRoomClick}
+    <div className="w-full min-w-0 max-w-full">
+      <DetailsCard
+        className="w-full min-w-0 max-w-full"
+        headerClassName="!px-4 !pt-4 !pb-3 sm:!px-5 sm:!pt-5 md:!px-7 md:!pt-6 md:!pb-4"
+        contentClassName="!w-full !min-w-0 !space-y-4 !px-4 !pb-4 sm:!px-5 sm:!pb-5 md:!space-y-5 md:!px-7 md:!pb-6"
+        footerClassName="!flex-wrap !border-t !border-[#DCE1EA] !bg-[#F7F8FC] !px-4 !py-4 sm:!px-5 md:!px-7 md:!py-5"
+        header={
+          <div className="w-full min-w-0">
+            <SummaryHeader
+              title="En salle"
+              description={`${slotDescription} · ${tableDescription}`}
+              icon={<MapPin className="h-6 w-6 shrink-0 text-[#303A75]" />}
+              actions={
+                <div className="w-fit max-w-full">
+                  <AppButton
+                    variant="tertiary"
+                    label={roomName}
+                    rightIcon={<ChevronRight size={19} />}
+                    onClick={onRoomClick}
+                    className="max-w-full"
+                  />
+                </div>
+              }
             />
-          }
-        />
-      }
-      footer={
-        <InfoNote
-          message="Touchez une table pour pointer la présence. Toute correction est tracée."
-          className="border-0 bg-transparent p-0 text-base"
-        />
-      }
-    >
-      <AttendanceStatusGrid
-        items={attendanceItems}
-        onItemClick={onTableClick}
-      />
-    </DetailsCard>
+          </div>
+        }
+        footer={
+          <div className="w-full min-w-0">
+            <InfoNote
+              message="Touchez une table pour pointer la présence. Toute correction est tracée."
+              className="!border-0 !bg-transparent !p-0 text-sm sm:text-base"
+            />
+          </div>
+        }
+      >
+        <div className="w-full min-w-0 max-w-full">
+          <AttendanceStatusGrid
+            items={attendanceItems}
+            onItemClick={onTableClick}
+          />
+        </div>
+      </DetailsCard>
+    </div>
   );
 }

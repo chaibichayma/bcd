@@ -26,31 +26,29 @@ export function RequestMessageSection({
   onContact,
 }: RequestMessageSectionProps) {
   return (
-    <WhiteCard>
+    <WhiteCard className="w-full min-w-0">
       <SummaryHeader
-  title="Message du demandeur"
-  icon={<MessageSquare size={23} />}
-  className="mb-7"
-  titleClassName="text-2xl font-bold text-[#202A44]"
-/>
+        title="Message du demandeur"
+        icon={<MessageSquare size={23} />}
+        className="mb-5 min-w-0 sm:mb-7"
+        titleClassName="text-xl font-bold text-[#202A44] sm:text-2xl"
+      />
 
       <InfoAlert
-  variant="info"
-  icon={null}
-  className="!block rounded-xl !bg-[#F0F3FA] px-5 py-4 !text-[#596579]"
->
-  <p className="text-lg italic leading-[1.7]">
-    « Delta Foods SARL, immatriculée à Tunis depuis 2019. Je peux
-    vous transmettre l'extrait du registre et l'attestation fiscale.
-    Joignable au +216 74 22 18 40, du lundi au vendredi. »
-  </p>
-</InfoAlert>
+        variant="info"
+        icon={null}
+        className="!block max-w-full rounded-xl !bg-[#F0F3FA] px-3 py-3 !text-[#596579] sm:px-5 sm:py-4"
+      >
+        <p className="break-words text-base italic leading-relaxed sm:text-lg sm:leading-[1.7]">
+          « {message} »
+        </p>
+      </InfoAlert>
 
-      {/* Pièces justificatives */}
-      <div className="mb-6 flex items-start gap-4 text-[#475467]">
+      {/* PIÈCES JUSTIFICATIVES */}
+      <div className="my-5 flex min-w-0 items-start gap-3 text-[#475467] sm:gap-4">
         <Lock size={21} className="mt-1 shrink-0 text-[#303A75]" />
 
-        <p className="text-lg leading-8">
+        <p className="min-w-0 break-words text-base leading-7 sm:text-lg sm:leading-8">
           <strong className="font-bold">
             Aucune pièce n’est déposée sur la plateforme.
           </strong>{" "}
@@ -59,34 +57,38 @@ export function RequestMessageSection({
         </p>
       </div>
 
-
-      {/* Note interne */}
-<InternalNote
-  value={internalNote}
-  onChange={onInternalNoteChange}
-  rows={4}
-  placeholder="Saisissez votre note de vérification..."
-/>
+      {/* NOTE INTERNE */}
+      <div className="w-full min-w-0">
+        <InternalNote
+          value={internalNote}
+          onChange={onInternalNoteChange}
+          rows={4}
+          placeholder="Saisissez votre note de vérification..."
+        />
+      </div>
 
       <InfoNote
-  message="Visible des administrateurs BCD seulement."
-  className="mt-2 text-base text-[#667085]"
-/>
+        message="Visible des administrateurs BCD seulement."
+        className="mt-2 text-sm text-[#667085] sm:text-base"
+      />
 
-      {/* Coordonnées */}
-      <div className="mt-7 border-t border-[#DCE1EA] pt-5">
+      {/* COORDONNÉES */}
+      <div className="mt-6 grid w-full min-w-0 grid-cols-1 gap-3 border-t border-[#DCE1EA] pt-5 sm:mt-7 sm:gap-4">
         <InfoNote
-  message={`Coordonnées du demandeur : ${email} · ${phone}`}
-  className="mb-4 text-base leading-7 text-[#667085]"
-/>
+          message={`Coordonnées du demandeur : ${email} · ${phone}`}
+          className="min-w-0 break-words text-sm leading-6 text-[#667085] sm:text-base sm:leading-7"
+        />
 
-        <AppButton
-  type="button"
-  variant="tertiary"
-  onClick={onContact}
-  icon={<Mail size={20} />}
-  label="Écrire au demandeur"
-/>
+        <div>
+          <AppButton
+            type="button"
+            variant="tertiary"
+            onClick={onContact}
+            icon={<Mail size={20} />}
+            label="Écrire au demandeur"
+            className="max-w-full"
+          />
+        </div>
       </div>
     </WhiteCard>
   );

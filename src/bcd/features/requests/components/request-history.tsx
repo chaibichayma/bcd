@@ -13,11 +13,13 @@ export function RequestHistorySection({
   history,
 }: RequestHistoryProps) {
   return (
-    <HistorySection
-      history={history}
-      title="Historique des décisions"
-      icon={<History size={23} />}
-      emptyMessage="Aucune décision enregistrée pour cette demande."
-    />
+    <div className="w-full min-w-0">
+      <HistorySection
+        history={history}
+        title="Historique des décisions"
+        icon={<History size={23} />}
+        emptyMessage="Aucune décision enregistrée pour cette demande."
+      />
+    </div>
   );
 }

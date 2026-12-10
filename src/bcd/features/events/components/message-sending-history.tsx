@@ -33,12 +33,14 @@ export function MessageSendingHistory({
   history = sendingHistory,
 }: MessageSendingHistoryProps) {
   return (
-    <HistorySection
-      history={history}
-      title="Historique des envois"
-      icon={<List size={23} />}
-      emptyMessage="Aucun message envoyé pour le moment."
-      className="w-full"
-    />
+    <div className="w-full min-w-0 max-w-full">
+      <HistorySection
+        history={history}
+        title="Historique des envois"
+        icon={<List size={23} />}
+        emptyMessage="Aucun message envoyé pour le moment."
+        className="w-full min-w-0 max-w-full"
+      />
+    </div>
   );
 }

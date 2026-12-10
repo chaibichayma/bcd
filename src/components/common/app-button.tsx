@@ -25,7 +25,7 @@ interface AppButtonProps
 
 const buttonVariants: Record<AppButtonVariant, string> = {
   primary: [
-    "h-[55px] rounded-lg border border-[#303A75]",
+    "h-[50px] rounded-lg border border-[#303A75]",
     "bg-[#303A75] px-3 text-xl font-semibold text-white",
     "hover:bg-[#252E65] hover:text-white",
   ].join(" "),
@@ -43,20 +43,20 @@ const buttonVariants: Record<AppButtonVariant, string> = {
   ].join(" "),
 
   "outline-blue": [
-    "h-[54px] rounded-lg border border-[#D0D5DD]",
+    "h-[50px] rounded-lg border border-[#D0D5DD]",
     "bg-white px-5 text-lg font-semibold text-[#303A75]",
     "hover:bg-[#F7F8FC] hover:text-[#303A75]",
   ].join(" "),
 
   danger: [
-    "h-[62px] rounded-lg border border-[#E00012]",
+    "h-[50px] rounded-lg border border-[#E00012]",
     "bg-[#E00012] px-7 text-xl font-bold text-white",
     "hover:bg-[#C90010] hover:text-white",
     "focus-visible:ring-2 focus-visible:ring-red-500",
   ].join(" "),
 
  burgundy: [
-  "h-[48px] rounded-lg border border-[#781C1C]",
+  "h-[50px] rounded-lg border border-[#781C1C]",
   "bg-[#781C1C] px-6 text-lg font-bold text-white",
   "hover:bg-[#641616] hover:text-white",
   "focus-visible:ring-2 focus-visible:ring-[#781C1C]",

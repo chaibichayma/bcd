@@ -6,13 +6,16 @@ import {
   FileText,
   Newspaper,
   CalendarClock,
-  Pencil,
   AlertTriangle,
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import { SummaryHeader } from "@/components/common/summary-header";
+
+import { PageHeader } from "@/components/common/page-header";
 import { AppButton } from "@/components/common/app-button";
-import { Filters, type FilterConfig } from "@/components/common/filters";
+import {
+  Filters,
+  type FilterConfig,
+} from "@/components/common/filters";
 import {
   DataTable,
   type DataTableColumn,
@@ -25,12 +28,10 @@ import {
   newsCategoryOptions,
   newsStatusOptions,
   newsLanguageOptions,
-  newsTotalCount,
   newsStatusStyles,
 } from "../data/news.data";
 
 import type { NewsItem, NewsStatus } from "../types/news.types";
-import { Navigate } from "react-router";
 
 const pageSize = 4;
 
@@ -50,12 +51,6 @@ function NewsStatusBadge({ item }: { item: NewsItem }) {
     draft: "draft",
   };
 
-  const iconMap: Record<NewsStatus, React.ReactNode> = {
-    published: <Newspaper size={15} />,
-    scheduled: <CalendarClock size={15} />,
-    draft: <Pencil size={15} />,
-  };
-
   return (
     <StatusBadge
       status={statusMap[item.status]}
@@ -68,15 +63,15 @@ function NewsStatusBadge({ item }: { item: NewsItem }) {
 function NewsLanguageBadge({ language }: { language: string }) {
   if (language === "FR + EN") {
     return (
-      <span className="text-base font-medium text-[#596579]">
+      <span className="whitespace-nowrap text-sm font-medium text-[#596579] sm:text-base">
         FR + EN
       </span>
     );
   }
 
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-md bg-[#FFF5DF] px-2.5 py-1.5 text-sm font-semibold text-[#856315]">
-      <AlertTriangle size={14} />
+    <span className="inline-flex max-w-full items-center gap-1.5 rounded-md bg-[#FFF5DF] px-2.5 py-1.5 text-sm font-semibold text-[#856315]">
+      <AlertTriangle size={14} className="shrink-0" />
       {language}
     </span>
   );
@@ -87,15 +82,17 @@ export function NewsPage({
   onCreateNews,
   onOpenNews,
 }: NewsPageProps) {
-  const [news, setNews] = useState<NewsItem[]>(initialNews);
+  const [news] = useState<NewsItem[]>(initialNews);
 
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("all");
   const [status, setStatus] = useState("all");
   const [language, setLanguage] = useState("all");
   const [currentPage, setCurrentPage] = useState(1);
+
   const navigate = useNavigate();
 
+  // FILTRAGE DES ACTUALITÉS
   const filteredNews = useMemo(() => {
     return news.filter((item: NewsItem) => {
       const searchText = search.toLowerCase();
@@ -122,6 +119,7 @@ export function NewsPage({
     });
   }, [news, search, category, status, language]);
 
+  // PAGINATION
   const totalPages = Math.max(
     1,
     Math.ceil(filteredNews.length / pageSize)
@@ -134,6 +132,7 @@ export function NewsPage({
 
   const resetPage = () => setCurrentPage(1);
 
+  // FILTRES
   const filters: FilterConfig[] = [
     {
       id: "category",
@@ -144,7 +143,7 @@ export function NewsPage({
         setCategory(value);
         resetPage();
       },
-      className: "min-w-[240px]",
+      className: "w-full min-w-0 sm:min-w-[240px]",
     },
     {
       id: "status",
@@ -155,7 +154,7 @@ export function NewsPage({
         setStatus(value);
         resetPage();
       },
-      className: "min-w-[190px]",
+      className: "w-full min-w-0 sm:min-w-[190px]",
     },
     {
       id: "language",
@@ -166,10 +165,11 @@ export function NewsPage({
         setLanguage(value);
         resetPage();
       },
-      className: "min-w-[220px]",
+      className: "w-full min-w-0 sm:min-w-[220px]",
     },
   ];
 
+  // OUVRIR UNE ACTUALITÉ
   const handleOpenNews = (item: NewsItem) => {
     if (onOpenNews) {
       onOpenNews(item);
@@ -178,14 +178,15 @@ export function NewsPage({
     }
   };
 
+  // COLONNES DU TABLEAU
   const columns: DataTableColumn<NewsItem>[] = [
     {
       key: "title",
       header: "Titre",
-      className: "min-w-[480px]",
+      className: "min-w-[320px] sm:min-w-[480px]",
       render: (item: NewsItem) => (
-        <div className="flex items-center gap-3">
-          <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#E8ECF4] text-[#303A75]">
+        <div className="flex min-w-0 items-center gap-3">
+          <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#E8ECF4] text-[#303A75] sm:size-11">
             {item.category === "news" ? (
               <Newspaper size={21} />
             ) : (
@@ -194,11 +195,11 @@ export function NewsPage({
           </div>
 
           <div className="flex min-w-0 flex-col gap-1">
-            <span className="text-lg font-bold text-[#202A44]">
+            <span className="break-words text-base font-bold text-[#202A44] sm:text-lg">
               {item.title}
             </span>
 
-            <span className="text-sm text-[#667085]">
+            <span className="break-words text-sm text-[#667085]">
               {item.categoryLabel}
               {item.resourceType && ` · ${item.resourceType}`}
               {" · "}
@@ -211,7 +212,7 @@ export function NewsPage({
     {
       key: "languages",
       header: "Langues",
-      className: "min-w-[130px]",
+      className: "min-w-[110px] sm:min-w-[130px]",
       render: (item: NewsItem) => (
         <NewsLanguageBadge language={item.languages} />
       ),
@@ -219,7 +220,7 @@ export function NewsPage({
     {
       key: "status",
       header: "État",
-      className: "min-w-[160px]",
+      className: "min-w-[140px] sm:min-w-[160px]",
       render: (item: NewsItem) => (
         <NewsStatusBadge item={item} />
       ),
@@ -229,9 +230,9 @@ export function NewsPage({
       header: "Publication",
       align: "center",
       showSortIcon: true,
-      className: "min-w-[190px]",
+      className: "min-w-[150px] sm:min-w-[190px]",
       render: (item: NewsItem) => (
-        <span className="whitespace-nowrap text-base text-[#596579]">
+        <span className="whitespace-nowrap text-sm text-[#596579] sm:text-base">
           {item.publicationDate ?? "—"}
         </span>
       ),
@@ -255,62 +256,108 @@ export function NewsPage({
   ];
 
   return (
-    <div className="w-full space-y-5">
-      <SummaryHeader
-        title="Actualités et ressources"
-        description="Publiées par l’administration seule, en français et en anglais."
-        titleClassName="text-[34px]"
-        descriptionClassName="text-lg"
-        actions={
-          <div className="flex flex-wrap items-center gap-3">
-            <AppButton
-              variant="secondary"
-              label="Nouvelle ressource"
-              icon={<Plus size={20} />}
-              onClick={onCreateResource ?? (() => console.log("Nouvelle ressource"))}
-              className="h-[60px] px-6 text-lg"
-            />
+    <div className="w-full min-w-0 space-y-5 p-3 sm:space-y-6 sm:p-4 md:p-6">
 
-            <AppButton
-  variant="primary"
-  label="Nouvelle actualité"
-  icon={<Plus size={20} />}
-  onClick={() => navigate("/bcd/news/new")}
-  className="h-[60px] px-6 text-lg"
-/>
-          </div>
-        }
-      />
+      {/* EN-TÊTE */}
+      <div className="w-full min-w-0">
+        <PageHeader
+          title="Actualités et ressources"
+          description="Publiées par l’administration seule, en français et en anglais."
+          actions={
+            <div className="flex w-full min-w-0 flex-wrap items-center gap-2 sm:w-auto sm:gap-3">
+              <AppButton
+                variant="secondary"
+                label="Nouvelle ressource"
+                icon={<Plus size={20} />}
+                onClick={
+                  onCreateResource ??
+                  (() => console.log("Nouvelle ressource"))
+                }
+                className="h-10 w-full px-3 text-sm sm:h-12 sm:w-auto sm:px-4 sm:text-base lg:h-[60px] lg:px-6 lg:text-lg"
+              />
 
-      <Filters
-        searchValue={search}
-        onSearchChange={(value: string) => {
-          setSearch(value);
-          resetPage();
-        }}
-        searchPlaceholder="Titre..."
-        filters={filters}
-        className="rounded-2xl"
-      />
-
-      <div className="overflow-hidden rounded-2xl border border-[#DCE1EA] bg-white">
-        <DataTable<NewsItem>
-          columns={columns}
-          data={currentNews}
-          getRowKey={(item: NewsItem) => item.id}
-          emptyMessage="Aucune actualité ou ressource trouvée."
+              <AppButton
+                variant="primary"
+                label="Nouvelle actualité"
+                icon={<Plus size={20} />}
+                onClick={() => {
+                  if (onCreateNews) {
+                    onCreateNews();
+                  } else {
+                    navigate("/bcd/news/new");
+                  }
+                }}
+                className="h-10 w-full px-3 text-sm sm:h-12 sm:w-auto sm:px-4 sm:text-base lg:h-[60px] lg:px-6 lg:text-lg"
+              />
+            </div>
+          }
         />
-
-        <div className="border-t border-[#E1E5EB] px-4 py-3">
-          <Pagination
-            currentPage={currentPage}
-            totalItems={filteredNews.length}
-            pageSize={pageSize}
-            totalPages={totalPages}
-            onPageChange={(page: number) => setCurrentPage(page)}
-          />
-        </div>
       </div>
+
+      {/* RECHERCHE ET FILTRES */}
+      <div className="w-full min-w-0">
+        <Filters
+          searchValue={search}
+          onSearchChange={(value: string) => {
+            setSearch(value);
+            resetPage();
+          }}
+          searchPlaceholder="Titre..."
+          filters={filters}
+          className="w-full min-w-0 rounded-2xl"
+        />
+      </div>
+
+      {/* RÉSULTATS */}
+      {filteredNews.length > 0 ? (
+        <div className="grid w-full min-w-0 grid-cols-1 gap-4">
+
+          {/* NOMBRE DE RÉSULTATS */}
+          <div className="flex min-w-0 flex-wrap items-center justify-between gap-3">
+            <p className="text-sm text-gray-500">
+              <span className="font-bold text-gray-700">
+                {filteredNews.length} actualités et ressources
+              </span>{" "}
+              correspondent à vos critères.
+            </p>
+          </div>
+
+          {/* TABLEAU */}
+          <section className="w-full min-w-0 overflow-hidden rounded-2xl border border-[#DCE1EA] bg-white shadow-sm">
+
+            <div className="w-full min-w-0 overflow-x-auto">
+              <DataTable<NewsItem>
+                columns={columns}
+                data={currentNews}
+                getRowKey={(item: NewsItem) => item.id}
+                emptyMessage="Aucune actualité ou ressource trouvée."
+              />
+            </div>
+
+            {/* PAGINATION */}
+            <div className="w-full min-w-0 border-t border-[#E1E5EB] p-3 sm:p-4">
+              <Pagination
+                currentPage={currentPage}
+                totalItems={filteredNews.length}
+                pageSize={pageSize}
+                totalPages={totalPages}
+                onPageChange={setCurrentPage}
+              />
+            </div>
+          </section>
+        </div>
+      ) : (
+        /* AUCUN RÉSULTAT */
+        <div className="w-full min-w-0 rounded-2xl border border-[#DCE1EA] bg-white p-6 text-center">
+          <p className="font-semibold text-[#202A44]">
+            Aucune actualité ou ressource trouvée.
+          </p>
+
+          <p className="mt-2 text-sm text-[#667085]">
+            Modifiez votre recherche ou retirez un ou plusieurs filtres.
+          </p>
+        </div>
+      )}
     </div>
   );
 }

@@ -59,37 +59,48 @@ export function EventProgramSection({
   };
 
   return (
-    <DetailsCard
-      title={currentDay?.title ?? "Programme"}
-      icon={<CalendarDays size={23} />}
-      contentClassName="!pb-5"
-      footer={
-        <AppButton
-          variant="outline-blue"
-          label="Ajouter une ligne"
-          icon={<Plus size={20} />}
-          onClick={() => currentDay && onAddLine(currentDay.id)}
-        />
-      }
-      footerClassName="justify-start"
-    >
-      <div className="space-y-5">
-        <FilterTabs
-          tabs={tabs}
-          value={activeDay}
-          onChange={setActiveDay}
-          size="large"
-        />
+    <div className="w-full min-w-0 max-w-full">
+      <DetailsCard
+        title={currentDay?.title ?? "Programme"}
+        icon={<CalendarDays size={23} />}
+        contentClassName="!pb-4 sm:!pb-5"
+        footer={
+          <AppButton
+            variant="outline-blue"
+            label="Ajouter une ligne"
+            icon={<Plus size={20} />}
+            onClick={() => currentDay && onAddLine(currentDay.id)}
+            className="max-w-full whitespace-normal"
+          />
+        }
+        footerClassName="justify-start"
+      >
+        <div className="w-full min-w-0 space-y-4 sm:space-y-5">
+          {/* Onglets des journées */}
+          <div className="w-full min-w-0 max-w-full overflow-x-auto">
+            <div className="min-w-0">
+              <FilterTabs
+                tabs={tabs}
+                value={activeDay}
+                onChange={setActiveDay}
+                size="large"
+              />
+            </div>
+          </div>
 
-        <HistorySection
-          history={history}
-          showHeader={false}
-          variant="schedule"
-          onEditItem={onEditLine ? handleEdit : undefined}
-          emptyMessage="Aucune ligne dans le programme."
-          className="!rounded-none !border-0 !p-0 !shadow-none"
-        />
-      </div>
-    </DetailsCard>
+          {/* Programme de la journée */}
+          <div className="w-full min-w-0">
+            <HistorySection
+              history={history}
+              showHeader={false}
+              variant="schedule"
+              onEditItem={onEditLine ? handleEdit : undefined}
+              emptyMessage="Aucune ligne dans le programme."
+              className="!rounded-none !border-0 !p-0 !shadow-none"
+            />
+          </div>
+        </div>
+      </DetailsCard>
+    </div>
   );
 }

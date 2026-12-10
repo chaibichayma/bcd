@@ -1,5 +1,5 @@
 
-import { FileText, FileType2, Pencil, Upload } from "lucide-react";
+import { FileText, FileType2, Upload } from "lucide-react";
 
 import { DetailsCard } from "@/components/common/details-card";
 import { HistorySection } from "@/components/common/history-section";
@@ -49,28 +49,35 @@ export function DocumentsSection({
   };
 
   return (
-    <DetailsCard
-      title="Documents"
-      description="Trois PDF au plus, libellé au choix."
-      icon={<FileText size={23} />}
-      contentClassName="!pb-5"
-      footer={
-        <AppButton
-          variant="outline-blue"
-          label={`Ajouter un document (${remainingDocuments} restant${remainingDocuments > 1 ? "s" : ""})`}
-          icon={<Upload size={20} />}
-          onClick={onAdd}
-          disabled={remainingDocuments === 0}
-        />
-      }
-      footerClassName="justify-start"
-    >
-      <HistorySection
-        history={history}
-        showHeader={false}
-        onEditItem={handleEdit}
-        className="!rounded-none !border-0 !p-0 !shadow-none"
-      />
-    </DetailsCard>
+    <div className="w-full min-w-0 max-w-full">
+      <DetailsCard
+        title="Documents"
+        description="Trois PDF au plus, libellé au choix."
+        icon={<FileText size={23} />}
+        contentClassName="!pb-4 sm:!pb-5"
+        footer={
+          <div className="w-full min-w-0 max-w-full">
+            <AppButton
+              variant="outline-blue"
+              label={`Ajouter un document (${remainingDocuments} restant${remainingDocuments > 1 ? "s" : ""})`}
+              icon={<Upload size={20} />}
+              onClick={onAdd}
+              disabled={remainingDocuments === 0}
+              className="w-fit max-w-full whitespace-normal"
+            />
+          </div>
+        }
+        footerClassName="!justify-start !flex-wrap"
+      >
+        <div className="w-full min-w-0 max-w-full">
+          <HistorySection
+            history={history}
+            showHeader={false}
+            onEditItem={handleEdit}
+            className="!w-full !min-w-0 !rounded-none !border-0 !p-0 !shadow-none"
+          />
+        </div>
+      </DetailsCard>
+    </div>
   );
 }

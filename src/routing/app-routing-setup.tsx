@@ -1,159 +1,191 @@
 
 import { Navigate, Route, Routes } from 'react-router';
 
-import { AuthRouting } from '@/auth/auth-routing';
 import { RequireAuth } from '@/auth/require-auth';
 import { AdminLayout } from '@/bcd/app/layouts/admin/AdminLayout';
 import { ErrorRouting } from '@/errors/error-routing';
 
+// Authentication pages
+import { SignInPage } from '../bcd/features/auth/pages/SignInPage';
+import { ForgotPasswordPage } from '../bcd/features/auth/pages/ForgotPasswordPage';
+import { EmailSentPage } from '../bcd/features/auth/pages/EmailSentPage';
+import { ResetPasswordPage } from '../bcd/features/auth/pages/ResetPasswordPage';
+import { PasswordUpdatedPage } from '../bcd/features/auth/pages/PasswordUpdatedPage';
+
+// Dashboard
 import BCDDashboardPage from '@/bcd/features/dashboard/pages/DashboardPage';
 import DashboardAudiencePage from '@/bcd/features/dashboard/pages/dashboard-audience-page';
 
+// Accounts
+import AccountsPage from '@/bcd/features/accounts/pages/AccountsPage';
+import AccountDetailsPage from '@/bcd/features/accounts/pages/account-details-page';
+
+// Requests
 import RequestsPage from '@/bcd/features/requests/RequestsPage';
+import RequestDetailsPage from '@/bcd/features/requests/RequestDetailsPage';
+import { OrganizationRequestsPage } from '../bcd/features/organization/organization-requests-page';
+
+// Structures
 import StructuresPage from '@/bcd/features/structures/StructuresPage';
+
+// Duplicates / Import / Export
 import DuplicatesPage from '@/bcd/features/duplicates/DuplicatesPage';
 import ImportPage from '@/bcd/features/import/ImportPage';
 import ExportsPage from '@/bcd/features/exports/ExportsPage';
-import AccountsPage from '@/bcd/features/accounts/pages/AccountsPage';
-import AccountDetailsPage from '@/bcd/features/accounts/pages/account-details-page';
-import RequestDetailsPage from '@/bcd/features/requests/RequestDetailsPage';
-import { OrganizationRequestsPage } from '../bcd/features/organization/organization-requests-page';
+
+// Events
 import { NetworkingEventsPage } from '../bcd/features/events/pages/networking-events-page';
 import { NetworkingEventDetailsPage } from '../bcd/features/events/pages/networking-event-details-page';
+
+// Member content
 import { MemberContentPage } from '../bcd/features/member-content/pages/member-content-page';
+
+// News
 import { NewsPage } from '../bcd/features/news/pages/news-page';
 import { NewNewsPage } from '../bcd/features/news/pages/new-news-page';
+
+// Carousel
 import { CarouselPage } from '../bcd/features/carousel/pages/carousel-page';
 import { NewCarouselSlidePage } from '../bcd/features/carousel/pages/new-carousel-slide-page';
+
+// Media
 import { MediaPage } from '../bcd/features/media/pages/media-page';
+
+// Messages
 import { MessageModerationPage } from '../bcd/features/messages/pages/message-moderation-page';
 import { ContactMessagesPage } from '../bcd/features/messages-contact/pages/contact-messages-page';
 import { DiffusionGeneralePage } from '../bcd/features/Diffusion_generale/pages/diffusion-generale-page';
+
+// Settings
 import { ReferentialsPage } from '../bcd/features/referentiels/pages/referentials-page';
 import { EmailTemplateEditPage } from '../bcd/features/Modeles_email/pages/email-template-edit-page';
 import { EmailTemplatesPage } from '../bcd/features/Modeles_email/pages/email-templates-page';
 import { SeoPage } from '../bcd/features/referencement/pages/seo-page';
 import { SeoEditPage } from '../bcd/features/referencement/pages/seo-edit-page';
+import { AdministratorsPage } from '../bcd/features/administrateurs/pages/administrators-page';
+import AjouterModifierCompte from '../bcd/features/accounts/pages/ajouter-modifier-compte';
+import AjouterModifierDemande from '../bcd/features/requests/types/AjouterModifierDemande';
+import AjouterModifierEvent from '../bcd/features/events/pages/AjouterModifierEvent';
 
 export function AppRoutingSetup() {
   return (
     <Routes>
 
+      {/* Default route: Sign In */}
+      <Route
+        path="/"
+        element={<Navigate to="/auth/sign-in" replace />}
+      />
+
       {/* Authentication */}
-      <Route path="/auth/*" element={<AuthRouting />} />
+      <Route path="/auth/sign-in" element={<SignInPage />} />
+      <Route path="/auth/forgot-password" element={<ForgotPasswordPage />} />
+      <Route path="/auth/email-sent" element={<EmailSentPage />} />
+      <Route path="/auth/reset-password" element={<ResetPasswordPage />} />
+      <Route path="/auth/password-updated" element={<PasswordUpdatedPage />} />
 
       {/* Error pages */}
       <Route path="/error/*" element={<ErrorRouting />} />
 
       {/* Protected BCD application */}
       <Route element={<RequireAuth />}>
-
         <Route path="/bcd" element={<AdminLayout />}>
 
-          {/* Default page */}
+          {/* Default BCD page */}
           <Route
             index
             element={<Navigate to="dashboard" replace />}
           />
 
-          {/* Business dashboard */}
-          <Route
-            path="dashboard"
-            element={<BCDDashboardPage />}
-          />
+          {/* Dashboard */}
+          <Route path="dashboard" element={<BCDDashboardPage />} />
+          <Route path="dashboard/audience" element={<DashboardAudiencePage />} />
 
-          {/* Audience dashboard */}
-          <Route
-            path="dashboard/audience"
-            element={<DashboardAudiencePage />}
-          />
-
+          {/* Accounts */}
           <Route path="accounts" element={<AccountsPage />} />
+          <Route path="accounts/:id" element={<AccountDetailsPage />} />
 
+          {/* Requests */}
+          <Route path="requests" element={<RequestsPage />} />
+          <Route path="requests/:id" element={<RequestDetailsPage />} />
+          <Route path="events/requests" element={<OrganizationRequestsPage />} />
+
+          {/* Structures */}
           <Route path="structures" element={<StructuresPage />} />
+
+          {/* Duplicates */}
           <Route path="duplicates" element={<DuplicatesPage />} />
+
+          {/* Import / Export */}
           <Route path="import" element={<ImportPage />} />
           <Route path="exports" element={<ExportsPage />} />
+
+          {/* Events */}
+          <Route path="events/networking" element={<NetworkingEventsPage />} />
+          <Route path="events/networking/:id" element={<NetworkingEventDetailsPage />} />
+
+          {/* Member content */}
+          <Route path="member-content" element={<MemberContentPage />} />
+
+          {/* News */}
+          <Route path="news" element={<NewsPage />} />
+          <Route path="news/new" element={<NewNewsPage />} />
+
+          {/* Carousel */}
+          <Route path="carousel" element={<CarouselPage />} />
+          <Route path="carousel/new" element={<NewCarouselSlidePage />} />
+
+          {/* Media */}
+          <Route path="media" element={<MediaPage />} />
+
+          {/* Messages */}
+          <Route path="messages/moderation" element={<MessageModerationPage />} />
+          <Route path="messages/contact" element={<ContactMessagesPage />} />
+          <Route path="messages/broadcast" element={<DiffusionGeneralePage />} />
+
+          {/* Settings */}
+          <Route path="settings/referentials" element={<ReferentialsPage />} />
+
+          <Route path="settings/email-templates" element={<EmailTemplatesPage />} />
+          <Route path="settings/email-templates/:templateId" element={<EmailTemplateEditPage />} />
+
+          <Route path="settings/seo" element={<SeoPage />} />
+          <Route path="settings/seo/:seoId/edit" element={<SeoEditPage />} />
+
+          <Route path="settings/administrators" element={<AdministratorsPage />} />
+
           <Route
-  path="accounts/:id"
-  element={<AccountDetailsPage />}
-/>
-
-<Route path="requests" element={<RequestsPage />} />
-<Route path="requests/:id" element={<RequestDetailsPage />} />
-<Route
-  path="events/requests"
-  element={<OrganizationRequestsPage />}
-/>
-<Route
-  path="/bcd/events/networking"
-  element={<NetworkingEventsPage />}
+  path="/bcd/accounts/create"
+  element={<AjouterModifierCompte />}
 />
 
 <Route
-  path="/bcd/events/networking/:id"
-  element={<NetworkingEventDetailsPage />}
+  path="/bcd/accounts/:id/edit"
+  element={<AjouterModifierCompte />}
 />
 
 <Route
-  path="/bcd/member-content"
-  element={<MemberContentPage />}
+  path="/bcd/requests/create"
+  element={<AjouterModifierDemande />}
 />
 
 <Route
-  path="/bcd/news"
-  element={<NewsPage />}
+  path="/bcd/requests/:id/edit"
+  element={<AjouterModifierDemande />}
 />
 
 <Route
-  path="/bcd/news/new"
-  element={<NewNewsPage />}
-/>
-<Route path="carousel" element={<CarouselPage />} />
-<Route path="carousel/new" element={<NewCarouselSlidePage />} />
-<Route path="media" element={<MediaPage />} />
-<Route
-  path="messages/moderation"
-  element={<MessageModerationPage />}
+  path="/bcd/events/networking/create"
+  element={<AjouterModifierEvent />}
 />
 
 <Route
-  path="/bcd/messages/contact"
-  element={<ContactMessagesPage />}
+  path="/bcd/events/networking/:id/edit"
+  element={<AjouterModifierEvent />}
 />
-
-<Route
-  path="/bcd/messages/broadcast"
-  element={<DiffusionGeneralePage />}
-/>
-
-<Route
-  path="/bcd/settings/referentials"
-  element={<ReferentialsPage />}
-/>
-
-<Route
-  path="/bcd/settings/email-templates"
-  element={<EmailTemplatesPage />}
-/>
-
-<Route
-  path="/bcd/settings/email-templates/:templateId"
-  element={<EmailTemplateEditPage />}
-/>
-
-<Route path="/bcd/settings/seo" element={<SeoPage />} />
-<Route path="/bcd/settings/seo/:seoId/edit" element={<SeoEditPage />} />
 
         </Route>
-
       </Route>
-
-      {/* Root redirect */}
-      <Route
-        path="/"
-        element={<Navigate to="/bcd/dashboard" replace />}
-      />
 
       {/* 404 */}
       <Route

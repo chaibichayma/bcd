@@ -3,7 +3,11 @@ import { StatsOverview } from "@/components/common/stats-overview";
 
 import { EventAttendanceCard } from "./event-attendance-card";
 import { OnlineRoomsSection } from "./online-rooms-section";
-import { attendanceItems, jourJStats, onlineIncidents } from "../data/jour-j.data";
+import {
+  attendanceItems,
+  jourJStats,
+  onlineIncidents,
+} from "../data/jour-j.data";
 
 interface JourJProps {
   className?: string;
@@ -11,15 +15,17 @@ interface JourJProps {
 
 export function JourJ({ className }: JourJProps) {
   return (
-    <div className={`w-full space-y-6 ${className ?? ""}`}>
+    <div className={`w-full min-w-0 max-w-full space-y-5 sm:space-y-6 ${className ?? ""}`}>
       {/* Statistiques du jour J */}
-      <StatsOverview
-        className="w-full xl:grid-cols-5"
-        stats={jourJStats}
-      />
+      <div className="w-full min-w-0">
+        <StatsOverview
+          className="w-full min-w-0 xl:grid-cols-5"
+          stats={jourJStats}
+        />
+      </div>
 
       {/* Présences et rooms en ligne */}
-      <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-2">
+      <div className="grid w-full min-w-0 grid-cols-1 items-start gap-5 sm:gap-6 xl:grid-cols-2">
         {/* Suivi des présences */}
         <div className="w-full min-w-0">
           <EventAttendanceCard

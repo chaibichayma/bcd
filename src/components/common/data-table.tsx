@@ -1,6 +1,6 @@
 
 import type { ReactNode } from "react";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Pencil, Trash2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export interface DataTableColumn<T> {
@@ -19,6 +19,8 @@ interface DataTableProps<T> {
   className?: string;
   emptyMessage?: string;
   onRowClick?: (row: T) => void;
+  onDeleteRow?: (row: T) => void;
+  onEditRow?: (row: T) => void;
 }
 
 export function DataTable<T>({
@@ -28,6 +30,8 @@ export function DataTable<T>({
   className,
   emptyMessage = "Aucune donnée disponible.",
   onRowClick,
+  onDeleteRow,
+  onEditRow,
 }: DataTableProps<T>) {
   const alignment = {
     left: "text-left",
@@ -35,17 +39,72 @@ export function DataTable<T>({
     right: "text-right",
   };
 
+  // Ajout automatique des colonnes d'actions
+  const actionColumns: DataTableColumn<T>[] = [
+    ...(onDeleteRow
+      ? [
+          {
+            key: "delete",
+            header: "Supprimer",
+            align: "center" as const,
+            className: "whitespace-nowrap",
+            render: (row: T) => (
+              <button
+                type="button"
+                onClick={(event) => {
+                  event.stopPropagation();
+                  onDeleteRow(row);
+                }}
+                aria-label="Supprimer"
+                title="Supprimer"
+                className="inline-flex size-9 items-center justify-center rounded-lg text-red-500 transition-colors hover:bg-red-50 hover:text-red-700"
+              >
+                <Trash2 size={18} />
+              </button>
+            ),
+          },
+        ]
+      : []),
+
+    ...(onEditRow
+      ? [
+          {
+            key: "edit",
+            header: "Modifier",
+            align: "center" as const,
+            className: "whitespace-nowrap",
+            render: (row: T) => (
+              <button
+                type="button"
+                onClick={(event) => {
+                  event.stopPropagation();
+                  onEditRow(row);
+                }}
+                aria-label="Modifier"
+                title="Modifier"
+                className="inline-flex size-9 items-center justify-center rounded-lg text-[#596579] transition-colors hover:bg-[#EEF1F6] hover:text-[#303A75]"
+              >
+                <Pencil size={18} />
+              </button>
+            ),
+          },
+        ]
+      : []),
+  ];
+
+  const tableColumns = [...columns, ...actionColumns];
+
   return (
     <div
       className={cn(
-        "block w-full min-w-0 max-w-full overflow-x-auto",
+        "block w-full min-w-0 max-w-full overflow-x-auto overscroll-x-contain",
         className
       )}
     >
-      <table className="w-full table-auto border-collapse">
+      <table className="w-full min-w-max table-auto border-collapse">
         <thead>
           <tr className="bg-[#F7F8FC]">
-            {columns.map((column) => (
+            {tableColumns.map((column) => (
               <th
                 key={column.key}
                 className={cn(
@@ -88,7 +147,7 @@ export function DataTable<T>({
                   onRowClick && "cursor-pointer"
                 )}
               >
-                {columns.map((column) => (
+                {tableColumns.map((column) => (
                   <td
                     key={column.key}
                     className={cn(
@@ -98,7 +157,11 @@ export function DataTable<T>({
                       column.className
                     )}
                     onClick={(event) => {
-                      if (column.key === "selection") {
+                      if (
+                        column.key === "selection" ||
+                        column.key === "delete" ||
+                        column.key === "edit"
+                      ) {
                         event.stopPropagation();
                       }
                     }}
@@ -115,7 +178,7 @@ export function DataTable<T>({
           ) : (
             <tr>
               <td
-                colSpan={columns.length}
+                colSpan={tableColumns.length}
                 className="px-5 py-12 text-center text-base font-semibold text-gray-500"
               >
                 {emptyMessage}

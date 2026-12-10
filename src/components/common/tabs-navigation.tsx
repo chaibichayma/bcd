@@ -22,7 +22,7 @@ export function TabsNavigation({
   return (
     <div
       className={cn(
-        "flex flex-wrap items-center gap-2",
+        "grid w-full min-w-0 max-w-full grid-cols-2 gap-2 px-2 sm:px-3 xl:flex xl:flex-wrap xl:items-center xl:px-0",
         className
       )}
     >
@@ -35,7 +35,7 @@ export function TabsNavigation({
             type="button"
             onClick={() => onTabChange(tab.id)}
             className={cn(
-              "rounded-full px-5 py-3 text-lg font-semibold transition-all duration-200",
+              "w-full min-w-0 max-w-full whitespace-normal break-words rounded-full px-2 py-2 text-center text-xs font-semibold transition-all duration-200 sm:px-3 sm:py-2.5 sm:text-sm xl:w-auto xl:px-5 xl:py-3 xl:text-lg",
               isActive
                 ? "bg-[#303A75] text-white"
                 : "bg-[#E9ECF4] text-[#596579] hover:bg-[#DDE2ED]"

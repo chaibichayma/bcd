@@ -15,7 +15,7 @@ import {
   X,
 } from "lucide-react";
 
-import { SummaryHeader } from "@/components/common/summary-header";
+import { PageHeader } from "@/components/common/page-header";
 import { FilterTabs } from "@/components/common/filter-tabs";
 import {
   Filters,
@@ -51,32 +51,32 @@ const memberContentTabs: {
   icon: ReactNode;
 }[] = [
   {
-    label: `À valider  ${memberContentCounts.all}`,
+    label: `À valider ${memberContentCounts.all}`,
     value: "all",
     icon: <Hourglass size={18} />,
   },
   {
-    label: `Structures  ${memberContentCounts.structure}`,
+    label: `Structures ${memberContentCounts.structure}`,
     value: "structure",
     icon: <Building2 size={18} />,
   },
   {
-    label: `Experts  ${memberContentCounts.expert}`,
+    label: `Experts ${memberContentCounts.expert}`,
     value: "expert",
     icon: <Award size={18} />,
   },
   {
-    label: `Produits et services  ${memberContentCounts.productsServices}`,
+    label: `Produits et services ${memberContentCounts.productsServices}`,
     value: "products-services",
     icon: <Box size={18} />,
   },
   {
-    label: `Opportunités  ${memberContentCounts.opportunity}`,
+    label: `Opportunités ${memberContentCounts.opportunity}`,
     value: "opportunity",
     icon: <Target size={18} />,
   },
   {
-    label: `Événements Agenda  ${memberContentCounts.event}`,
+    label: `Événements Agenda ${memberContentCounts.event}`,
     value: "event",
     icon: <CalendarDays size={18} />,
   },
@@ -99,7 +99,7 @@ function RequestBadge({
     >
       {iconByType[content.requestType]}
 
-      <span>
+      <span className="min-w-0 whitespace-normal break-words">
         {content.requestLabel}
         {content.requestDescription &&
           ` · ${content.requestDescription}`}
@@ -123,6 +123,7 @@ export function MemberContentPage() {
   const [selectedIds, setSelectedIds] = useState<number[]>([]);
   const [currentPage, setCurrentPage] = useState<number>(1);
 
+  // FILTRAGE DES CONTENUS
   const filteredContents = useMemo(() => {
     return contents.filter((content: MemberContent) => {
       const searchText = search.toLowerCase();
@@ -153,6 +154,7 @@ export function MemberContentPage() {
     });
   }, [contents, search, activeTab, category, requestType]);
 
+  // PAGINATION
   const totalPages = Math.max(
     1,
     Math.ceil(filteredContents.length / pageSize)
@@ -163,6 +165,7 @@ export function MemberContentPage() {
     currentPage * pageSize
   );
 
+  // SÉLECTION
   const allCurrentSelected =
     currentContents.length > 0 &&
     currentContents.every((content: MemberContent) =>
@@ -189,6 +192,7 @@ export function MemberContentPage() {
     );
   };
 
+  // ACTIONS
   const handleValidate = (ids: number[]) => {
     setContents((previous) =>
       previous.filter((content) => !ids.includes(content.id))
@@ -207,6 +211,7 @@ export function MemberContentPage() {
     setCurrentPage(1);
   };
 
+  // FILTRES
   const filters: FilterConfig[] = [
     {
       id: "category",
@@ -217,7 +222,7 @@ export function MemberContentPage() {
         setCategory(value);
         resetPage();
       },
-      className: "min-w-[220px]",
+      className: "w-full min-w-0 sm:min-w-[220px]",
     },
     {
       id: "request",
@@ -228,10 +233,11 @@ export function MemberContentPage() {
         setRequestType(value);
         resetPage();
       },
-      className: "min-w-[220px]",
+      className: "w-full min-w-0 sm:min-w-[220px]",
     },
   ];
 
+  // COLONNES DU TABLEAU
   const columns: DataTableColumn<MemberContent>[] = [
     {
       key: "selection",
@@ -258,14 +264,14 @@ export function MemberContentPage() {
     {
       key: "content",
       header: "Contenu",
-      className: "min-w-[360px]",
+      className: "min-w-[280px] sm:min-w-[360px]",
       render: (content: MemberContent) => (
-        <div className="flex flex-col gap-1">
-          <span className="text-lg font-bold text-[#202A44]">
+        <div className="flex min-w-0 flex-col gap-1">
+          <span className="break-words text-base font-bold text-[#202A44] sm:text-lg">
             {content.title}
           </span>
 
-          <span className="text-base text-[#667085]">
+          <span className="break-words text-sm text-[#667085] sm:text-base">
             {content.categoryLabel} · {content.author}
           </span>
         </div>
@@ -274,7 +280,7 @@ export function MemberContentPage() {
     {
       key: "request",
       header: "Demande",
-      className: "min-w-[330px]",
+      className: "min-w-[260px] sm:min-w-[330px]",
       render: (content: MemberContent) => (
         <RequestBadge content={content} />
       ),
@@ -283,9 +289,9 @@ export function MemberContentPage() {
       key: "received",
       header: "Reçue",
       showSortIcon: true,
-      className: "min-w-[120px]",
+      className: "min-w-[110px] sm:min-w-[120px]",
       render: (content: MemberContent) => (
-        <span className="whitespace-nowrap text-lg text-[#596579]">
+        <span className="whitespace-nowrap text-base text-[#596579] sm:text-lg">
           {content.received}
         </span>
       ),
@@ -294,7 +300,7 @@ export function MemberContentPage() {
       key: "actions",
       header: "",
       align: "right",
-      className: "min-w-[270px]",
+      className: "min-w-[230px] sm:min-w-[270px]",
       render: (content: MemberContent) => (
         <div className="flex items-center justify-end gap-2">
           <AppButton
@@ -302,7 +308,7 @@ export function MemberContentPage() {
             label="Refuser"
             icon={<X size={19} />}
             onClick={() => handleReject(content.id)}
-            className="h-12 min-w-[125px] px-4"
+            className="h-10 min-w-[100px] px-2 sm:h-12 sm:min-w-[125px] sm:px-4"
           />
 
           <AppButton
@@ -310,7 +316,7 @@ export function MemberContentPage() {
             label="Valider"
             icon={<Check size={19} />}
             onClick={() => handleValidate([content.id])}
-            className="h-12 min-w-[125px] px-4"
+            className="h-10 min-w-[100px] px-2 sm:h-12 sm:min-w-[125px] sm:px-4"
           />
         </div>
       ),
@@ -318,67 +324,110 @@ export function MemberContentPage() {
   ];
 
   return (
-    <div className="w-full space-y-5">
-      <SummaryHeader
-        title="Contenus des membres"
-        description="Produits et services, opportunités et événements Agenda sont validés avant leur mise en ligne, et chaque modification repasse par vous. Les fiches de structures et d’experts sont en ligne dès l’inscription, contrôlées après coup. Vous pouvez modifier, masquer ou supprimer tout contenu, avec un motif communiqué à son auteur."
-        titleClassName="text-[34px]"
-        descriptionClassName="max-w-[900px] text-lg leading-8"
-      />
+    <div className="w-full min-w-0 space-y-5 p-3 sm:space-y-6 sm:p-4 md:p-6">
 
-      <FilterTabs
-        tabs={memberContentTabs}
-        value={activeTab}
-        onChange={(value: string) => {
-          setActiveTab(value as MemberContentTab);
-          resetPage();
-          setSelectedIds([]);
-        }}
-        size="large"
-        className="w-full justify-between rounded-none border-b border-[#DCE1EA] bg-transparent p-0"
-      />
-
-      <Filters
-        searchValue={search}
-        onSearchChange={(value: string) => {
-          setSearch(value);
-          resetPage();
-        }}
-        searchPlaceholder="Titre, auteur..."
-        filters={filters}
-      />
-
-      <div className="overflow-hidden rounded-2xl border border-[#DCE1EA] bg-white">
-        <SelectionToolbar
-          selectedCount={selectedIds.length}
-          itemLabel="contenu"
-          actions={[
-            {
-              label: "Valider la sélection",
-              icon: <Check size={19} />,
-              onClick: () => handleValidate(selectedIds),
-            },
-          ]}
-          onDeselect={() => setSelectedIds([])}
+      {/* EN-TÊTE */}
+      <div className="w-full min-w-0">
+        <PageHeader
+          title="Contenus des membres"
+          description="Produits et services, opportunités et événements Agenda sont validés avant leur mise en ligne, et chaque modification repasse par vous. Les fiches de structures et d’experts sont en ligne dès l’inscription, contrôlées après coup. Vous pouvez modifier, masquer ou supprimer tout contenu, avec un motif communiqué à son auteur."
         />
-
-        <DataTable<MemberContent>
-          columns={columns}
-          data={currentContents}
-          getRowKey={(content: MemberContent) => content.id}
-          emptyMessage="Aucun contenu ne correspond à votre recherche."
-        />
-
-        <div className="border-t border-[#E1E5EB] px-4 py-3">
-          <Pagination
-            currentPage={currentPage}
-            totalItems={filteredContents.length}
-            pageSize={pageSize}
-            totalPages={totalPages}
-            onPageChange={(page: number) => setCurrentPage(page)}
-          />
-        </div>
       </div>
+
+      {/* ONGLETS */}
+      <div className="w-full min-w-0 overflow-x-auto">
+        <FilterTabs
+          tabs={memberContentTabs}
+          value={activeTab}
+          onChange={(value: string) => {
+            setActiveTab(value as MemberContentTab);
+            resetPage();
+            setSelectedIds([]);
+          }}
+          size="large"
+          className="max-w-full"
+        />
+      </div>
+
+      {/* RECHERCHE ET FILTRES */}
+      <div className="w-full min-w-0">
+        <Filters
+          searchValue={search}
+          onSearchChange={(value: string) => {
+            setSearch(value);
+            resetPage();
+          }}
+          searchPlaceholder="Titre, auteur..."
+          filters={filters}
+        />
+      </div>
+
+      {/* RÉSULTATS */}
+      {filteredContents.length > 0 ? (
+        <div className="grid w-full min-w-0 grid-cols-1 gap-4">
+
+          {/* NOMBRE DE RÉSULTATS */}
+          <div className="flex min-w-0 flex-wrap items-center justify-between gap-3">
+            <p className="break-words text-sm text-gray-500">
+              <span className="font-bold text-gray-700">
+                {filteredContents.length} contenus
+              </span>{" "}
+              correspondent à vos critères.
+            </p>
+          </div>
+
+          {/* TABLEAU ET BARRE DE SÉLECTION */}
+          <section className="w-full min-w-0 overflow-hidden rounded-2xl border border-[#DDE2EA] bg-white shadow-sm">
+
+            {/* BARRE DE SÉLECTION */}
+            <div className="w-full min-w-0">
+              <SelectionToolbar
+                selectedCount={selectedIds.length}
+                itemLabel="contenu"
+                actions={[
+                  {
+                    label: "Valider la sélection",
+                    icon: <Check size={19} />,
+                    onClick: () => handleValidate(selectedIds),
+                  },
+                ]}
+                onDeselect={() => setSelectedIds([])}
+              />
+            </div>
+
+            {/* TABLEAU */}
+            <div className="w-full min-w-0 overflow-x-auto">
+              <DataTable<MemberContent>
+                columns={columns}
+                data={currentContents}
+                getRowKey={(content: MemberContent) => content.id}
+                emptyMessage="Aucun contenu ne correspond à votre recherche."
+              />
+            </div>
+
+            {/* PAGINATION */}
+            <div className="w-full min-w-0 border-t border-gray-200 p-3 sm:p-4">
+              <Pagination
+                currentPage={currentPage}
+                totalItems={filteredContents.length}
+                pageSize={pageSize}
+                totalPages={totalPages}
+                onPageChange={setCurrentPage}
+              />
+            </div>
+          </section>
+        </div>
+      ) : (
+        /* AUCUN RÉSULTAT */
+        <div className="w-full min-w-0 rounded-2xl border border-[#DDE2EA] bg-white p-6 text-center">
+          <p className="font-semibold text-[#202A44]">
+            Aucun contenu ne correspond à votre recherche.
+          </p>
+          <p className="mt-2 text-sm text-[#667085]">
+            Modifiez vos critères ou sélectionnez un autre onglet.
+          </p>
+        </div>
+      )}
     </div>
   );
 }

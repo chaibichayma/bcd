@@ -12,18 +12,18 @@ export function Sidebar() {
 
   return (
     <aside
-      className={cn(
-        'sidebar !bg-[#171D3D] !border-0 lg:fixed lg:top-0 lg:bottom-0 lg:z-20 lg:flex flex-col items-stretch shrink-0 text-white',
-        (settings.layouts.demo1.sidebarTheme === 'dark' ||
-          pathname.includes('dark-sidebar')) &&
-          'dark',
-      )}
-    >
+  className={cn(
+    'sidebar !bg-[#171D3D] !border-0 lg:static lg:z-20 lg:flex flex-col items-stretch shrink-0 self-start text-white',
+    (settings.layouts.demo1.sidebarTheme === 'dark' ||
+      pathname.includes('dark-sidebar')) &&
+      'dark',
+  )}
+>
       <SidebarHeader />
 
-      <div className="flex-1 min-h-0 overflow-hidden">
-        <SidebarMenu />
-      </div>
+      <div className="flex-1">
+  <SidebarMenu />
+</div>
 
       {/* Profil administrateur */}
       <div className="shrink-0 border-t border-white/10 px-5 py-4">

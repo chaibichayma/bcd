@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Eye, Plus, GripVertical } from "lucide-react";
 
-import { SummaryHeader } from "@/components/common/summary-header";
+import { PageHeader } from "@/components/common/page-header";
 import { AppButton } from "@/components/common/app-button";
 import { InfoNote } from "@/components/common/info-note";
 import {
@@ -23,7 +23,7 @@ export function CarouselPage() {
 
   const activeCount = slides.filter((slide) => slide.active).length;
 
-  // Activer ou désactiver une diapositive
+  // ACTIVER OU DÉSACTIVER UNE DIAPOSITIVE
   const handleToggle = (
     id: string | number,
     value: boolean
@@ -39,109 +39,114 @@ export function CarouselPage() {
     );
   };
 
-  // Ajouter une diapositive
+  // AJOUTER UNE DIAPOSITIVE
   const handleAddSlide = (): void => {
     navigate("/bcd/carousel/new");
   };
 
   return (
-    <div className="w-full space-y-6">
+    <div className="w-full min-w-0 space-y-5 p-3 sm:space-y-6 sm:p-4 md:p-6">
 
-      {/* En-tête */}
-      <SummaryHeader
-        title="Carrousel de l’accueil"
-        description="De 3 à 5 diapositives actives, dans l’ordre ci-dessous. C’est la première chose qu’un visiteur voit."
-        actions={
-          <>
-            <AppButton
-              variant="outline-blue"
-              label="Voir l’accueil"
-              icon={<Eye size={20} />}
-              onClick={() => navigate("/")}
-              className="h-[60px] px-6 text-lg"
-            />
+      {/* EN-TÊTE */}
+      <div className="flex w-full min-w-0 flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+        <div className="w-full min-w-0 flex-1">
+          <PageHeader
+            title="Carrousel de l’accueil"
+            description="De 3 à 5 diapositives actives, dans l’ordre ci-dessous. C’est la première chose qu’un visiteur voit."
+          />
+        </div>
 
-            <AppButton
-  variant="primary"
-  label="Ajouter une diapositive"
-  icon={<Plus size={20} />}
-  onClick={handleAddSlide}
-  className="h-[60px] px-6 text-lg"
-/>
-          </>
-        }
-      />
+        {/* ACTIONS PRINCIPALES */}
+        <div className="flex w-full min-w-0 flex-col gap-2 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
+          <AppButton
+            variant="outline-blue"
+            label="Voir l’accueil"
+            icon={<Eye size={20} />}
+            onClick={() => navigate("/")}
+            className="h-10 w-full px-4 text-sm sm:h-12 sm:w-auto sm:text-base lg:h-[60px] lg:px-6 lg:text-lg"
+          />
 
-      {/* Information */}
-      <InfoNote
-        variant="muted"
-        message={`${activeCount} diapositives actives sur 5 possibles. En dessous de 3, le carrousel laisse place à une image fixe. Glissez une ligne pour changer l’ordre, ou utilisez les flèches.`}
-      />
+          <AppButton
+            variant="primary"
+            label="Ajouter une diapositive"
+            icon={<Plus size={20} />}
+            onClick={handleAddSlide}
+            className="h-10 w-full px-4 text-sm sm:h-12 sm:w-auto sm:text-base lg:h-[60px] lg:px-6 lg:text-lg"
+          />
+        </div>
+      </div>
 
-      {/* Liste des diapositives */}
-      <HistorySection
-        history={slides}
-        showHeader={false}
-        renderItem={(item: HistoryItem, index: number) => {
-          const slide = item as CarouselSlide;
+      {/* INFORMATION */}
+      <div className="w-full min-w-0">
+        <InfoNote
+          variant="muted"
+          message={`${activeCount} diapositives actives sur 5 possibles. En dessous de 3, le carrousel laisse place à une image fixe. Glissez une ligne pour changer l’ordre, ou utilisez les flèches.`}
+        />
+      </div>
 
-          return (
-            <div className="flex items-center gap-4">
+      {/* LISTE DES DIAPOSITIVES */}
+      <div className="w-full min-w-0">
+        <HistorySection
+          history={slides}
+          showHeader={false}
+          renderItem={(item: HistoryItem, index: number) => {
+            const slide = item as CarouselSlide;
 
-              {/* Numéro et poignée */}
-              <div className="flex shrink-0 items-center gap-3">
-                <GripVertical
-                  size={19}
-                  className="cursor-grab text-[#667085]"
-                />
+            return (
+              <div className="flex w-full min-w-0 flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
 
-                <span className="flex size-9 items-center justify-center rounded-full bg-[#E9EDF5] text-base font-bold text-[#303A75]">
-                  {index + 1}
-                </span>
+                {/* NUMÉRO ET POIGNÉE */}
+                <div className="flex shrink-0 items-center gap-3">
+                  <GripVertical
+                    size={19}
+                    className="cursor-grab text-[#667085]"
+                  />
+
+                  <span className="flex size-9 items-center justify-center rounded-full bg-[#E9EDF5] text-base font-bold text-[#303A75]">
+                    {index + 1}
+                  </span>
+                </div>
+
+                {/* IMAGE ET INFORMATIONS */}
+                <div className="flex min-w-0 flex-1 items-center gap-3 sm:gap-4">
+                  <img
+                    src={slide.image}
+                    alt={slide.title}
+                    className="h-16 w-24 shrink-0 rounded-xl object-cover sm:h-[68px] sm:w-[165px]"
+                  />
+
+                  <div className="min-w-0 flex-1">
+                    <p className="break-words text-base font-bold text-[#202A44] sm:text-lg">
+                      {slide.title}
+                    </p>
+
+                    <p className="break-words text-sm text-[#667085] sm:text-base">
+                      {slide.description}
+                    </p>
+                  </div>
+                </div>
+
+                {/* STATUT ET ACTIVATION */}
+                <div className="flex w-full shrink-0 items-center justify-between gap-4 border-t border-[#E1E5EB] pt-3 sm:w-auto sm:justify-end sm:border-0 sm:pt-0">
+                  <StatusBadge
+                    status={slide.active ? "active" : "neutral"}
+                    label={slide.active ? "Active" : "Inactive"}
+                  />
+
+                  <ToggleField
+                    title=""
+                    value={slide.active}
+                    variant="minimal"
+                    onChange={(value: boolean) =>
+                      handleToggle(slide.id, value)
+                    }
+                  />
+                </div>
               </div>
-
-              {/* Image */}
-              <img
-                src={slide.image}
-                alt={slide.title}
-                className="h-[68px] w-[165px] shrink-0 rounded-xl object-cover"
-              />
-
-              {/* Informations */}
-              <div className="min-w-0 flex-1">
-                <p className="text-lg font-bold text-[#202A44]">
-                  {slide.title}
-                </p>
-
-                <p className="text-base text-[#667085]">
-                  {slide.description}
-                </p>
-              </div>
-
-              {/* Statut */}
-              <div className="shrink-0">
-                <StatusBadge
-                  status={slide.active ? "active" : "neutral"}
-                  label={slide.active ? "Active" : "Inactive"}
-                />
-              </div>
-
-              {/* Activation */}
-              <div className="shrink-0">
-                <ToggleField
-  title=""
-  value={slide.active}
-  variant="minimal"
-  onChange={(value: boolean) =>
-    handleToggle(slide.id, value)
-  }
-/>
-              </div>
-
-            </div>
-          );
-        }}
-      />
+            );
+          }}
+        />
+      </div>
     </div>
   );
 }

@@ -30,6 +30,7 @@ import type {
 interface RendezVousProps {
   appointments?: AppointmentData[];
   onManageAppointment?: (appointment: AppointmentData) => void;
+  className?: string;
 }
 
 type AppointmentBadgeConfig = {
@@ -57,20 +58,16 @@ const statusConfig: Record<AppointmentStatus, AppointmentBadgeConfig> = {
 };
 
 export function RendezVous({
+  className,
   appointments = defaultAppointments,
   onManageAppointment,
 }: RendezVousProps) {
-  const [activeTab, setActiveTab] =
-    useState<AppointmentTab>("all");
+  const [activeTab, setActiveTab] = useState<AppointmentTab>("all");
 
   const [searchValue, setSearchValue] = useState("");
-
   const [sessionFilter, setSessionFilter] = useState("all");
-
   const [statusFilter, setStatusFilter] = useState("all");
-
   const [presenceFilter, setPresenceFilter] = useState("all");
-
   const [currentPage, setCurrentPage] = useState(1);
 
   const pageSize = 6;
@@ -138,7 +135,7 @@ export function RendezVous({
         setSessionFilter(value);
         setCurrentPage(1);
       },
-      className: "min-w-[190px]",
+      className: "w-full min-w-0",
     },
     {
       id: "status",
@@ -155,7 +152,7 @@ export function RendezVous({
         setStatusFilter(value);
         setCurrentPage(1);
       },
-      className: "min-w-[175px]",
+      className: "w-full min-w-0",
     },
     {
       id: "presence",
@@ -170,7 +167,7 @@ export function RendezVous({
         setPresenceFilter(value);
         setCurrentPage(1);
       },
-      className: "min-w-[210px]",
+      className: "w-full min-w-0",
     },
   ];
 
@@ -233,15 +230,24 @@ export function RendezVous({
     setCurrentPage(1);
   };
 
-  // Colonnes du tableau
+  // Gestion d'un rendez-vous
+  const handleManageAppointment = (
+    event: MouseEvent<HTMLButtonElement>,
+    appointment: AppointmentData
+  ) => {
+    event.stopPropagation();
+    onManageAppointment?.(appointment);
+  };
+
+  // Colonnes du tableau desktop
   const columns: DataTableColumn<AppointmentData>[] = [
     {
       key: "date",
       header: "Créneau",
       showSortIcon: true,
-      className: "min-w-[205px]",
+      className: "whitespace-normal",
       render: (row: AppointmentData) => (
-        <span className="whitespace-nowrap text-base font-medium text-[#596579]">
+        <span className="break-words text-sm font-medium text-[#596579]">
           {row.date}, {row.time}
         </span>
       ),
@@ -249,9 +255,9 @@ export function RendezVous({
     {
       key: "table",
       header: "Lieu",
-      className: "min-w-[115px]",
+      className: "whitespace-normal",
       render: (row: AppointmentData) => (
-        <span className="whitespace-nowrap text-base font-medium text-[#596579]">
+        <span className="break-words text-sm font-medium text-[#596579]">
           {row.table}
         </span>
       ),
@@ -259,80 +265,77 @@ export function RendezVous({
     {
       key: "participants",
       header: "Participants",
-      className: "min-w-[570px]",
+      className: "whitespace-normal",
       render: (row: AppointmentData) => (
-        <div className="flex items-center gap-3">
-
+        <div className="grid w-full min-w-0 grid-cols-1 gap-3 xl:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] xl:items-center">
           {/* Demandeur */}
-          <div className="flex min-w-0 items-center gap-2">
+          <div className="flex w-full min-w-0 items-center gap-2">
             <div
-              className="flex size-11 shrink-0 items-center justify-center rounded-full"
+              className="flex size-9 shrink-0 items-center justify-center rounded-full"
               style={{
                 backgroundColor: row.requester.avatarColor,
               }}
             >
-              <UserRound size={25} className="text-white/80" />
+              <UserRound size={22} className="text-white/80" />
             </div>
 
             <div className="min-w-0">
-              <p className="whitespace-nowrap text-base font-bold text-[#202A44]">
+              <p className="break-words text-sm font-bold text-[#202A44]">
                 {row.requester.name}
               </p>
-
-              <p className="whitespace-nowrap text-sm text-[#667085]">
+              <p className="text-xs text-[#667085]">
                 demandeur
               </p>
             </div>
           </div>
 
-          <ArrowRight
-            size={18}
-            className="shrink-0 text-[#667085]"
-          />
+          <div className="hidden xl:flex xl:justify-center">
+            <ArrowRight
+              size={18}
+              className="shrink-0 text-[#667085]"
+            />
+          </div>
 
           {/* Participant */}
-          <div className="flex min-w-0 items-center gap-2">
+          <div className="flex w-full min-w-0 items-center gap-2">
             <div
-              className="flex size-11 shrink-0 items-center justify-center rounded-full"
+              className="flex size-9 shrink-0 items-center justify-center rounded-full"
               style={{
                 backgroundColor: row.participant.avatarColor,
               }}
             >
-              <UserRound size={25} className="text-white/80" />
+              <UserRound size={22} className="text-white/80" />
             </div>
 
             <div className="min-w-0">
-              <p className="whitespace-nowrap text-base font-bold text-[#202A44]">
+              <p className="break-words text-sm font-bold text-[#202A44]">
                 {row.participant.name}
               </p>
-
-              <p className="max-w-[220px] truncate text-sm text-[#667085]">
+              <p className="break-words text-xs text-[#667085]">
                 {row.participant.organization}
               </p>
             </div>
           </div>
-
         </div>
       ),
     },
     {
       key: "status",
       header: "État",
-      className: "min-w-[310px]",
+      className: "whitespace-normal",
       render: (row: AppointmentData) => {
-        const config: AppointmentBadgeConfig =
-          statusConfig[row.status];
+        const config = statusConfig[row.status];
 
         return (
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex w-full min-w-0 flex-wrap items-center gap-2">
             <StatusBadge
               status={config.status}
               label={row.statusLabel ?? config.label}
             />
 
             {row.createdByBcd && (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF5DF] px-2.5 py-1 text-sm font-semibold text-[#866316]">
-                <ShieldCheck size={15} />
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF5DF] px-2.5 py-1 text-xs font-semibold text-[#866316]">
+                <ShieldCheck size={15} className="shrink-0" />
                 Créé par BCD
               </span>
             )}
@@ -343,17 +346,14 @@ export function RendezVous({
     {
       key: "actions",
       header: "",
-      align: "right",
-      className: "w-[55px]",
+      align: "center",
+      className: "whitespace-nowrap",
       render: (row: AppointmentData) => (
         <button
           type="button"
-          onClick={(event: MouseEvent<HTMLButtonElement>) => {
-            event.stopPropagation();
-            onManageAppointment?.(row);
-          }}
+          onClick={(event) => handleManageAppointment(event, row)}
           aria-label={`Gérer le rendez-vous de ${row.requester.name}`}
-          className="flex size-9 items-center justify-center rounded-lg text-[#667085] transition-colors hover:bg-[#EEF1F6] hover:text-[#303A75]"
+          className="flex size-9 shrink-0 items-center justify-center rounded-lg text-[#667085] transition-colors hover:bg-[#EEF1F6] hover:text-[#303A75]"
         >
           <List size={21} />
         </button>
@@ -362,63 +362,210 @@ export function RendezVous({
   ];
 
   return (
-    <div className="space-y-4">
-
+    <div
+      className={`w-full min-w-0 max-w-full space-y-5 sm:space-y-6 ${className ?? ""}`}
+    >
       {/* Statistiques */}
-      <StatsOverview
-        stats={stats}
-        className="xl:grid-cols-4"
-      />
-
-      {/* Onglets et information */}
-      <div className="space-y-3">
-        <FilterTabs
-          tabs={tabs}
-          value={activeTab}
-          onChange={handleTabChange}
-          size="compact"
-        />
-
-        <InfoNote
-          message="Vous pouvez accepter, refuser, déplacer, annuler un rendez-vous ou réassigner une table à la place des participants : les deux sont prévenus, l’action est tracée."
-          className="flex items-start gap-2 text-lg"
+      <div className="w-full min-w-0">
+        <StatsOverview
+          stats={stats}
+          className="w-full min-w-0 grid-cols-1 xl:grid-cols-4"
         />
       </div>
 
-      {/* Recherche et filtres */}
-      <Filters
-        searchValue={searchValue}
-        onSearchChange={(value: string) => {
-          setSearchValue(value);
-          setCurrentPage(1);
-        }}
-        searchPlaceholder="Participant, structure, table..."
-        filters={filters}
-        className="w-full"
-      />
-
-      {/* Tableau */}
-      <div className="overflow-hidden rounded-2xl border border-[#DDE3ED] bg-white">
-
-        <DataTable<AppointmentData>
-          columns={columns}
-          data={currentAppointments}
-          getRowKey={(row: AppointmentData) => row.id}
-          emptyMessage="Aucun rendez-vous ne correspond à vos critères."
-          className="w-full"
-        />
-
-        {/* Pagination */}
-        <div className="border-t border-[#E1E5EB] px-5 py-3">
-          <Pagination
-            currentPage={currentPage}
-            totalItems={totalItems}
-            pageSize={pageSize}
-            totalPages={totalPages}
-            onPageChange={(page: number) => setCurrentPage(page)}
+      {/* Onglets et information */}
+      <div className="w-full min-w-0 space-y-3">
+        <div className="w-full min-w-0">
+          <FilterTabs
+            tabs={tabs}
+            value={activeTab}
+            onChange={handleTabChange}
+            size="compact"
           />
         </div>
 
+        <div className="w-full min-w-0">
+          <InfoNote
+            message="Vous pouvez accepter, refuser, déplacer, annuler un rendez-vous ou réassigner une table à la place des participants : les deux sont prévenus, l’action est tracée."
+            className="flex items-start gap-2 text-sm leading-6 sm:text-base"
+          />
+        </div>
+      </div>
+
+      {/* Recherche et filtres */}
+      <div className="w-full min-w-0">
+        <Filters
+          searchValue={searchValue}
+          onSearchChange={(value: string) => {
+            setSearchValue(value);
+            setCurrentPage(1);
+          }}
+          searchPlaceholder="Participant, structure, table..."
+          filters={filters}
+          className="w-full min-w-0"
+        />
+      </div>
+
+      {/* Cartes mobile et tablette */}
+      <div className="grid w-full min-w-0 grid-cols-1 gap-3 lg:hidden sm:grid-cols-2">
+        {currentAppointments.map((appointment) => {
+          const config = statusConfig[appointment.status];
+
+          return (
+            <div
+              key={appointment.id}
+              className="w-full min-w-0 rounded-xl border border-[#DDE3ED] bg-white p-4"
+            >
+              {/* En-tête de la carte */}
+              <div className="mb-3 flex min-w-0 items-start justify-between gap-2">
+                <div className="min-w-0">
+                  <p className="break-words font-semibold text-[#202A44]">
+                    {appointment.date}
+                  </p>
+                  <p className="text-sm text-[#667085]">
+                    {appointment.time}
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={(event) =>
+                    handleManageAppointment(event, appointment)
+                  }
+                  aria-label={`Gérer le rendez-vous de ${appointment.requester.name}`}
+                  className="flex size-9 shrink-0 items-center justify-center rounded-lg text-[#667085] transition hover:bg-[#F0F3FA]"
+                >
+                  <List size={20} />
+                </button>
+              </div>
+
+              <div className="space-y-3 border-t border-[#E1E5EB] pt-3">
+                {/* Participants */}
+                <div className="min-w-0 space-y-3">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-[#667085]">
+                    Participants
+                  </p>
+
+                  {/* Demandeur */}
+                  <div className="flex min-w-0 items-center gap-2">
+                    <div
+                      className="flex size-9 shrink-0 items-center justify-center rounded-full"
+                      style={{
+                        backgroundColor: appointment.requester.avatarColor,
+                      }}
+                    >
+                      <UserRound size={20} className="text-white/80" />
+                    </div>
+
+                    <div className="min-w-0">
+                      <p className="break-words text-sm font-bold text-[#202A44]">
+                        {appointment.requester.name}
+                      </p>
+                      <p className="text-xs text-[#667085]">
+                        Demandeur
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-2 pl-3">
+                    <ArrowRight
+                      size={16}
+                      className="text-[#98A2B3]"
+                    />
+                    <span className="text-xs text-[#667085]">
+                      Rendez-vous avec
+                    </span>
+                  </div>
+
+                  {/* Participant */}
+                  <div className="flex min-w-0 items-center gap-2">
+                    <div
+                      className="flex size-9 shrink-0 items-center justify-center rounded-full"
+                      style={{
+                        backgroundColor: appointment.participant.avatarColor,
+                      }}
+                    >
+                      <UserRound size={20} className="text-white/80" />
+                    </div>
+
+                    <div className="min-w-0">
+                      <p className="break-words text-sm font-bold text-[#202A44]">
+                        {appointment.participant.name}
+                      </p>
+                      <p className="break-words text-xs text-[#667085]">
+                        {appointment.participant.organization}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Informations complémentaires */}
+                <div className="grid min-w-0 grid-cols-2 gap-x-3 gap-y-4 border-t border-[#E1E5EB] pt-3">
+                  <div className="min-w-0">
+                    <p className="text-xs text-[#667085]">Lieu</p>
+                    <p className="break-words text-sm font-medium text-[#596579]">
+                      {appointment.table}
+                    </p>
+                  </div>
+
+                  <div className="min-w-0">
+                    <p className="text-xs text-[#667085]">Session</p>
+                    <p className="break-words text-sm font-medium text-[#596579]">
+                      {appointment.session}
+                    </p>
+                  </div>
+
+                  <div className="col-span-2 min-w-0">
+                    <p className="mb-1 text-xs text-[#667085]">État</p>
+                    <div className="flex min-w-0 flex-wrap items-center gap-2">
+                      <StatusBadge
+                        status={config.status}
+                        label={appointment.statusLabel ?? config.label}
+                      />
+
+                      {appointment.createdByBcd && (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-[#FFF5DF] px-2.5 py-1 text-xs font-semibold text-[#866316]">
+                          <ShieldCheck size={14} className="shrink-0" />
+                          Créé par BCD
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+
+        {currentAppointments.length === 0 && (
+          <div className="col-span-full rounded-xl border border-[#DDE3ED] bg-white px-4 py-8 text-center text-sm text-[#667085]">
+            Aucun rendez-vous ne correspond à vos critères.
+          </div>
+        )}
+      </div>
+
+      {/* Tableau desktop */}
+      <div className="hidden w-full min-w-0 overflow-hidden rounded-xl border border-[#DDE3ED] bg-white lg:block lg:rounded-2xl">
+        <div className="w-full min-w-0">
+          <DataTable<AppointmentData>
+            columns={columns}
+            data={currentAppointments}
+            getRowKey={(row: AppointmentData) => row.id}
+            emptyMessage="Aucun rendez-vous ne correspond à vos critères."
+            className="w-full"
+          />
+        </div>
+      </div>
+
+      {/* Pagination */}
+      <div className="w-full min-w-0 rounded-xl border border-[#DDE3ED] bg-white px-3 py-3 sm:px-5">
+        <Pagination
+          currentPage={currentPage}
+          totalItems={totalItems}
+          pageSize={pageSize}
+          totalPages={totalPages}
+          onPageChange={(page: number) => setCurrentPage(page)}
+        />
       </div>
     </div>
   );

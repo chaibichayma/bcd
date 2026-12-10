@@ -58,67 +58,80 @@ export function EventSeoSection({
   };
 
   return (
-    <WhiteCard className="space-y-6">
-      {/* En-tête */}
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <SummaryHeader
-          title="Référencement"
-          icon={<Globe size={23} />}
-        />
+    <div className="w-full min-w-0 max-w-full">
+      <WhiteCard className="w-full min-w-0 max-w-full space-y-5 p-4 sm:space-y-6 sm:p-5 md:p-7">
 
-        <LanguageSwitcher
-          value={language}
-          onChange={setLanguage}
-        />
-      </div>
+        {/* En-tête */}
+        <div className="flex w-full min-w-0 flex-col items-start justify-between gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+          <div className="min-w-0">
+            <SummaryHeader
+              title="Référencement"
+              icon={<Globe size={23} />}
+            />
+          </div>
 
-      {/* Titre SEO */}
-      <InputField
-        label="Titre affiché par les moteurs"
-        name={`seo-title-${language}`}
-        value={currentSeo.title}
-        onChange={(e: ChangeEvent<HTMLInputElement>) =>
-          handleTitleChange(e.target.value)
-        }
-        maxLength={SEO_LIMITS.title}
-        placeholder="Saisir le titre SEO..."
-        description={`${currentSeo.title.length} caractères sur ${SEO_LIMITS.title}`}
-      />
+          <div className="w-full min-w-0 sm:w-auto">
+            <LanguageSwitcher
+              value={language}
+              onChange={setLanguage}
+            />
+          </div>
+        </div>
 
-      {/* Adresse URL */}
-      <InputField
-        label="Adresse de la page"
-        name="seo-slug"
-        value={`/${slug}`}
-        onChange={(e: ChangeEvent<HTMLInputElement>) =>
-          handleSlugChange(e.target.value)
-        }
-        placeholder="/mon-evenement"
-        description="Modifier l’adresse d’un événement publié crée une redirection automatique."
-      />
+        {/* Titre SEO */}
+        <div className="w-full min-w-0">
+          <InputField
+            label="Titre affiché par les moteurs"
+            name={`seo-title-${language}`}
+            value={currentSeo.title}
+            onChange={(e: ChangeEvent<HTMLInputElement>) =>
+              handleTitleChange(e.target.value)
+            }
+            maxLength={SEO_LIMITS.title}
+            placeholder="Saisir le titre SEO..."
+            description={`${currentSeo.title.length} caractères sur ${SEO_LIMITS.title}`}
+          />
+        </div>
 
-      {/* Description SEO */}
-      <div className="space-y-2">
-        <InternalNote
-          label="Description"
-          value={currentSeo.description}
-          onChange={handleDescriptionChange}
-          placeholder="Saisir une description pour les moteurs de recherche..."
-          rows={4}
-        />
+        {/* Adresse URL */}
+        <div className="w-full min-w-0">
+          <InputField
+            label="Adresse de la page"
+            name="seo-slug"
+            value={`/${slug}`}
+            onChange={(e: ChangeEvent<HTMLInputElement>) =>
+              handleSlugChange(e.target.value)
+            }
+            placeholder="/mon-evenement"
+            description="Modifier l’adresse d’un événement publié crée une redirection automatique."
+          />
+        </div>
 
-        <InfoNote
-          message={`${currentSeo.description.length} caractères sur ${SEO_LIMITS.description}`}
-          variant="muted"
-        />
-      </div>
+        {/* Description SEO */}
+        <div className="w-full min-w-0 space-y-2">
+          <InternalNote
+            label="Description"
+            value={currentSeo.description}
+            onChange={handleDescriptionChange}
+            placeholder="Saisir une description pour les moteurs de recherche..."
+            rows={4}
+          />
 
-      {/* Aperçu moteur de recherche */}
-      <SearchEnginePreview
-        breadcrumb={`${breadcrumb} › ${slug || "adresse-evenement"}...`}
-        title={currentSeo.title}
-        description={currentSeo.description}
-      />
-    </WhiteCard>
+          <InfoNote
+            message={`${currentSeo.description.length} caractères sur ${SEO_LIMITS.description}`}
+            variant="muted"
+          />
+        </div>
+
+        {/* Aperçu moteur de recherche */}
+        <div className="w-full min-w-0 max-w-full">
+          <SearchEnginePreview
+            breadcrumb={`${breadcrumb} › ${slug || "adresse-evenement"}...`}
+            title={currentSeo.title}
+            description={currentSeo.description}
+          />
+        </div>
+      </WhiteCard>
+    </div>
   );
 }

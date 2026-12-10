@@ -26,25 +26,35 @@ export function AppointmentRemindersSection() {
   };
 
   return (
-    <WhiteCard className="space-y-5">
-      <SummaryHeader
-        title="Rappels"
-        icon={<Bell size={24} />}
-      />
-
-      <div className="space-y-3">
-        {appointmentReminderFields.map((field) => (
-          <ToggleField
-            key={field.name}
-            title={field.title}
-            description={field.description}
-            value={values[field.name]}
-            onChange={(value: boolean) =>
-              handleChange(field.name, value)
-            }
+    <div className="w-full min-w-0 max-w-full">
+      <WhiteCard className="w-full min-w-0 max-w-full space-y-4 p-4 sm:space-y-5 sm:p-5 md:p-7">
+        {/* Titre */}
+        <div className="w-full min-w-0">
+          <SummaryHeader
+            title="Rappels"
+            icon={<Bell size={24} />}
           />
-        ))}
-      </div>
-    </WhiteCard>
+        </div>
+
+        {/* Liste des rappels */}
+        <div className="flex w-full min-w-0 max-w-full flex-col gap-3">
+          {appointmentReminderFields.map((field) => (
+            <div
+              key={field.name}
+              className="w-full min-w-0 max-w-full"
+            >
+              <ToggleField
+                title={field.title}
+                description={field.description}
+                value={values[field.name]}
+                onChange={(value: boolean) =>
+                  handleChange(field.name, value)
+                }
+              />
+            </div>
+          ))}
+        </div>
+      </WhiteCard>
+    </div>
   );
 }

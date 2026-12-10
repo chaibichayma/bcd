@@ -23,26 +23,29 @@ export function EventRegistrationQuestionsSection({
     description: question.description,
     icon:
       question.icon === "target" ? (
-        <Target size={19} />
+        <Target size={19} className="shrink-0" />
       ) : (
-        <Users size={19} />
+        <Users size={19} className="shrink-0" />
       ),
   }));
 
   return (
-    <HistorySection
-      title="Questions posées à l’inscription"
-      icon={<List size={23} />}
-      history={questions}
-      onEditItem={(item: HistoryItem) => {
-        const question = eventRegistrationQuestions.find(
-          (question) => question.id === item.id
-        );
+    <div className="w-full min-w-0 max-w-full">
+      <HistorySection
+        title="Questions posées à l’inscription"
+        icon={<List size={23} />}
+        history={questions}
+        onEditItem={(item: HistoryItem) => {
+          const question = eventRegistrationQuestions.find(
+            (question) => question.id === item.id
+          );
 
-        if (question) {
-          onEditQuestion?.(question);
-        }
-      }}
-    />
+          if (question) {
+            onEditQuestion?.(question);
+          }
+        }}
+        className="w-full min-w-0 max-w-full"
+      />
+    </div>
   );
 }

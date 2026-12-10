@@ -17,18 +17,20 @@ export function EventSaveBar({
   isSaving = false,
 }: EventSaveBarProps) {
   return (
-    <div className="sticky bottom-0 z-50 -ml-6 mt-6  px-6 pb-2 pt-2">
-      <div className="mx-auto w-full max-w-[1800px]">
-        <WhiteCardFixe className="flex min-h-[92px] items-center justify-between gap-5 px-5 py-4 shadow-md">
+    <div className="sticky bottom-0 z-50 mt-6 w-full min-w-0 max-w-full px-2 pb-2 pt-2 sm:px-4 md:px-0">
+      <div className="mx-auto w-full min-w-0 max-w-[1800px]">
+        <WhiteCardFixe className="flex min-h-[92px] w-full min-w-0 flex-col items-stretch justify-between gap-3 px-3 py-3 shadow-md sm:gap-4 sm:px-5 sm:py-4 md:flex-row md:items-center">
 
           {/* Message */}
-          <InfoNote
-            message="Toutes les modifications sont enregistrées"
-            variant="muted"
-          />
+          <div className="w-full min-w-0">
+            <InfoNote
+              message="Toutes les modifications sont enregistrées"
+              variant="muted"
+            />
+          </div>
 
           {/* Actions */}
-          <div className="flex shrink-0 items-center gap-4">
+          <div className="flex w-full min-w-0 flex-col gap-2 sm:flex-row sm:justify-end sm:gap-3 md:w-auto md:shrink-0">
             <AppButton
               variant="tertiary"
               label="Annuler les modifications"

@@ -140,4 +140,24 @@
     transition: inset-inline-start var(--sidebar-transition-duration)
       var(--sidebar-transition-timing);
   }
+
+  /* Sidebar non fixe : elle défile avec la page */
+.demo1:not(.sidebar-fixed) .sidebar {
+  position: relative !important;
+  top: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  height: auto !important;
+  min-height: 100vh;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+/* Désactiver le scroll indépendant */
+.demo1:not(.sidebar-fixed) .sidebar .kt-scrollable-y,
+.demo1:not(.sidebar-fixed) .sidebar .kt-scrollable-y-hover {
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
 }

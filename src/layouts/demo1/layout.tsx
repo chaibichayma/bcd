@@ -36,8 +36,6 @@ export function Demo1Layout() {
 
     // Add a class to the body element
     bodyClass.add('demo1');
-    bodyClass.add('sidebar-fixed');
-    bodyClass.add('header-fixed');
 
     const timer = setTimeout(() => {
       bodyClass.add('layout-initialized');
@@ -46,7 +44,7 @@ export function Demo1Layout() {
     // Remove the class when the component is unmounted
     return () => {
       bodyClass.remove('demo1');
-      bodyClass.remove('sidebar-fixed');
+     
       bodyClass.remove('sidebar-collapse');
       bodyClass.remove('header-fixed');
       bodyClass.remove('layout-initialized');
@@ -55,14 +53,15 @@ export function Demo1Layout() {
   }, []); // Runs only once on mount
 
   return (
-    <>
-      <Helmet>
-        <title>{item?.title}</title>
-      </Helmet>
+  <>
+    <Helmet>
+      <title>{item?.title}</title>
+    </Helmet>
 
+    <div className="flex min-h-screen w-full items-stretch">
       {!isMobile && <Sidebar />}
 
-      <div className="wrapper flex grow flex-col">
+      <div className="wrapper flex min-w-0 grow flex-col">
         <Header />
 
         <main className="grow pt-5" role="content">
@@ -71,6 +70,7 @@ export function Demo1Layout() {
 
         <Footer />
       </div>
-    </>
-  );
+    </div>
+  </>
+);
 }

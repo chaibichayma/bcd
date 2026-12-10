@@ -82,73 +82,83 @@ export function ContentsSection({
   onSave,
 }: ContentsSectionProps) {
   return (
-  <div className="space-y-6">
-    {/* Contenu principal : colonne gauche + checklist à droite */}
-    <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_375px]">
+    <div className="flex w-full min-w-0 max-w-full flex-col gap-5 sm:gap-6">
 
-      {/* Colonne gauche */}
-      <div className="min-w-0 space-y-6">
-        {/* Organisateurs */}
-        <OrganizersSection
-          organizers={organizers}
-          onRemove={onRemoveOrganizer}
-          onAdd={onAddOrganizer}
-        />
+      {/* Contenu principal */}
+      <div className="grid w-full min-w-0 max-w-full grid-cols-1 items-start gap-5 sm:gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(280px,375px)]">
 
-        {/* Sponsors et partenaires */}
-        <SponsorsPartnersSection
-          sponsorsPartners={sponsorsPartners}
-          onRemove={onRemoveSponsorPartner}
-          onAddRegistered={onAddRegisteredPartner}
-          onAddExternal={onAddExternalPartner}
-        />
+        {/* Colonne gauche */}
+        <div className="flex w-full min-w-0 max-w-full flex-col gap-5 sm:gap-6">
 
-        {/* Documents */}
-        <DocumentsSection
-          documents={documents}
-          onEdit={onEditDocument}
-          onAdd={onAddDocument}
-        />
+          {/* Organisateurs */}
+          <OrganizersSection
+            organizers={organizers}
+            onRemove={onRemoveOrganizer}
+            onAdd={onAddOrganizer}
+          />
 
-        {/* Programme */}
-        <EventProgramSection
-          days={programDays}
-          onAddLine={onAddProgramLine}
-          onEditLine={onEditProgramLine}
-        />
-        <AccessControlSection
-      defaultEnabled={accessControlEnabled}
-      onChange={onAccessControlChange}
-    />
+          {/* Sponsors et partenaires */}
+          <SponsorsPartnersSection
+            sponsorsPartners={sponsorsPartners}
+            onRemove={onRemoveSponsorPartner}
+            onAddRegistered={onAddRegisteredPartner}
+            onAddExternal={onAddExternalPartner}
+          />
+
+          {/* Documents */}
+          <DocumentsSection
+            documents={documents}
+            onEdit={onEditDocument}
+            onAdd={onAddDocument}
+          />
+
+          {/* Programme */}
+          <EventProgramSection
+            days={programDays}
+            onAddLine={onAddProgramLine}
+            onEditLine={onEditProgramLine}
+          />
+        </div>
+
+        {/* Checklist */}
+        <aside className="w-full min-w-0 max-w-full xl:sticky xl:top-6">
+          <ChecklistCard
+            title="Prêt à publier"
+            items={publicationChecklist}
+            footer={
+              <div className="w-full min-w-0 break-words">
+                <InfoNote
+                  message={
+                    event.status === "published"
+                      ? `Publié le 1er octobre 2026${
+                          event.organizer
+                            ? ` par ${event.organizer}`
+                            : ""
+                        }. Chaque modification est en ligne dès l’enregistrement.`
+                      : "Cet événement n'est pas encore publié."
+                  }
+                />
+              </div>
+            }
+          />
+        </aside>
       </div>
 
-      {/* Colonne droite : checklist de publication */}
-      <aside className="min-w-0 xl:sticky xl:top-6">
-        <ChecklistCard
-          title="Prêt à publier"
-          items={publicationChecklist}
-          footer={
-            <InfoNote
-              message={
-                event.status === "published"
-                  ? `Publié le 1er octobre 2026${
-                      event.organizer ? ` par ${event.organizer}` : ""
-                    }. Chaque modification est en ligne dès l’enregistrement.`
-                  : "Cet événement n'est pas encore publié."
-              }
-            />
-          }
+      {/* Contrôle d'accès : pleine largeur */}
+      <div className="w-full min-w-0 max-w-full">
+        <AccessControlSection
+          defaultEnabled={accessControlEnabled}
+          onChange={onAccessControlChange}
         />
-      </aside>
+      </div>
+
+      {/* Barre d'enregistrement */}
+      <div className="w-full min-w-0 max-w-full">
+        <EventSaveBar
+          onCancel={onCancel}
+          onSave={onSave}
+        />
+      </div>
     </div>
-
-    {/* Contrôle d'accès : pleine largeur */}
-
-    {/* Barre d'enregistrement : pleine largeur */}
-    <EventSaveBar
-      onCancel={onCancel}
-      onSave={onSave}
-    />
-  </div>
-);
+  );
 }

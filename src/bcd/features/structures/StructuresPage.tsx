@@ -18,27 +18,45 @@ export default function StructuresPage() {
   } = useStructures();
 
   return (
-    <div className="flex flex-col gap-6">
-      <PageHeader
-        title="Structures à surveiller"
-        description="Structures sans administrateur, structures en cours de suppression et structures qui n’ont qu’un administrateur. Une structure sans administrateur est rattachée au compte de service BCD ; sa fiche reste en ligne."
-      />
+    <div className="flex w-full min-w-0 flex-col gap-5 sm:gap-6">
 
-      <StructuresTable
-        structures={orphanStructures}
-        onDesignateAdmin={handleDesignateAdmin}
-      />
+      {/* EN-TÊTE */}
+      <div className="w-full min-w-0">
+        <PageHeader
+          title="Structures à surveiller"
+          description="Structures sans administrateur, structures en cours de suppression et structures qui n’ont qu’un administrateur. Une structure sans administrateur est rattachée au compte de service BCD ; sa fiche reste en ligne."
+        />
+      </div>
 
-      <DeletionCard
-        structures={deletingStructures}
-        onRestore={handleRestore}
-      />
+      {/* CONTENU */}
+      <div className="grid w-full min-w-0 grid-cols-1 items-start gap-5 sm:gap-6 lg:grid-cols-2">
 
-      <VigilanceSection
-        structures={vigilanceStructures}
-        onView={handleViewStructure}
-        onContactAll={handleContactAll}
-      />
+        {/* STRUCTURES SANS ADMINISTRATEUR */}
+        <section className="w-full min-w-0 lg:row-span-2">
+          <StructuresTable
+            structures={orphanStructures}
+            onDesignateAdmin={handleDesignateAdmin}
+          />
+        </section>
+
+        {/* STRUCTURES EN COURS DE SUPPRESSION */}
+        <section className="w-full min-w-0">
+          <DeletionCard
+            structures={deletingStructures}
+            onRestore={handleRestore}
+          />
+        </section>
+
+        {/* STRUCTURES SOUS VIGILANCE */}
+        <section className="w-full min-w-0">
+          <VigilanceSection
+            structures={vigilanceStructures}
+            onView={handleViewStructure}
+            onContactAll={handleContactAll}
+          />
+        </section>
+
+      </div>
     </div>
   );
 }

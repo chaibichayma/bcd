@@ -1,6 +1,6 @@
 
 import { useEffect, useMemo, useState } from "react";
-import { Building2, List, UserRound } from "lucide-react";
+import { Building2, List, Plus, UserRound } from "lucide-react";
 import { useNavigate } from "react-router";
 
 import { PageHeader } from "@/components/common/page-header";
@@ -17,6 +17,7 @@ import { ErrorState } from "@/components/common/error-state";
 
 import { useRequests } from "./hooks/use-requests";
 import type { Request } from "./types/requests.types";
+import { createTableActionColumns } from "../../../components/common/table-action-columns";
 
 export default function RequestsPage() {
   const requestsState = useRequests();
@@ -25,10 +26,7 @@ export default function RequestsPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [hasError, setHasError] = useState(false);
 
-  // ==========================================
   // CHARGEMENT INITIAL
-  // ==========================================
-
   useEffect(() => {
     const timer = setTimeout(() => {
       setIsLoading(false);
@@ -37,41 +35,39 @@ export default function RequestsPage() {
     return () => clearTimeout(timer);
   }, []);
 
-  // ==========================================
-  // RÉESSAYER
-  // ==========================================
-
-  const handleRetry = () => {
-    setIsLoading(true);
-    setHasError(false);
-
-    setTimeout(() => {
-      setIsLoading(false);
-    }, 1500);
+  // INSTRUIRE UNE DEMANDE
+  const handleReview = (request: Request) => {
+    navigate(`/bcd/requests/${request.id}`);
   };
 
-  // ==========================================
-  // INSTRUIRE UNE DEMANDE
-  // ==========================================
+  // SUPPRIMER UNE DEMANDE
+  const handleDeleteRequest = (request: Request) => {
+    console.log("Supprimer la demande :", request);
+  };
 
-  const handleReview = (request: Request) => {
-  navigate(`/bcd/requests/${request.id}`);
+  // MODIFIER UNE DEMANDE
+  // MODIFIER UNE DEMANDE
+const handleEditRequest = (request: Request) => {
+  navigate(`/bcd/requests/${request.id}/edit`, {
+    state: { request },
+  });
 };
 
-  // ==========================================
-  // COLONNES DU TABLEAU
-  // ==========================================
+// CRÉER UNE DEMANDE
+const handleCreateDemande = () => {
+  navigate("/bcd/requests/create");
+};
 
+  // COLONNES PRINCIPALES DU TABLEAU
   const columns = useMemo<DataTableColumn<Request>[]>(
     () => [
       {
         key: "name",
         header: "Demande",
-        className: "min-w-[360px]",
         render: (request) => (
-          <div className="flex items-center gap-3">
+          <div className="flex min-w-0 items-center gap-3">
             <div
-              className={`flex size-11 shrink-0 items-center justify-center rounded-xl ${
+              className={`flex size-9 shrink-0 items-center justify-center rounded-xl sm:size-11 ${
                 request.iconType === "structure"
                   ? "bg-[#326B99] text-white"
                   : "bg-[#E8EDF5] text-[#52658A]"
@@ -89,11 +85,10 @@ export default function RequestsPage() {
             </div>
 
             <div className="min-w-0">
-              <p className="font-semibold text-[#202943]">
+              <p className="break-words font-semibold text-[#202943]">
                 {request.name}
               </p>
-
-              <p className="text-sm font-normal text-[#788397]">
+              <p className="break-words text-sm font-normal text-[#788397]">
                 {request.description}
               </p>
             </div>
@@ -104,17 +99,14 @@ export default function RequestsPage() {
         key: "receivedAt",
         header: "Reçue",
         showSortIcon: true,
-        className: "min-w-[150px]",
       },
       {
         key: "waiting",
         header: "Attente",
-        className: "min-w-[120px]",
       },
       {
         key: "status",
         header: "Statut",
-        className: "min-w-[260px]",
         render: (request) => (
           <StatusBadge status={request.status} />
         ),
@@ -123,63 +115,95 @@ export default function RequestsPage() {
         key: "action",
         header: "",
         align: "right",
-        className: "min-w-[125px]",
         render: (request) => (
           <AppButton
-  variant="outline-blue"
-  label={
-    request.status === "no_response"
-      ? "Traiter"
-      : "Instruire"
-  }
-  onClick={() => handleReview(request)}
-  className="h-12 min-w-0 rounded-lg px-5 text-base"
-/>
+            variant="outline-blue"
+            label={
+              request.status === "no_response"
+                ? "Traiter"
+                : "Instruire"
+            }
+            onClick={() => handleReview(request)}
+            className="h-10 whitespace-nowrap rounded-lg px-3 text-sm sm:h-12 sm:px-5 sm:text-base"
+          />
         ),
       },
     ],
+    [navigate]
+  );
+
+  // COLONNES SUPPRIMER ET MODIFIER
+  const actionColumns = useMemo(
+    () =>
+      createTableActionColumns<Request>({
+        onDelete: handleDeleteRequest,
+        onEdit: handleEditRequest,
+      }),
     []
   );
 
-  // ==========================================
-  // RÉINITIALISER LA RECHERCHE ET LES FILTRES
-  // ==========================================
+  // COLONNES FINALES
+  const finalColumns = [...columns, ...actionColumns];
 
+  // RÉESSAYER
+  const handleRetry = () => {
+    setIsLoading(true);
+    setHasError(false);
+
+    setTimeout(() => {
+      setIsLoading(false);
+    }, 1500);
+  };
+
+  // RÉINITIALISER LA RECHERCHE ET LES FILTRES
   const handleReset = () => {
     requestsState.setSearch("");
     requestsState.setStatus("");
     requestsState.setActiveTab("all");
   };
 
-  // ==========================================
-  // AFFICHAGE
-  // ==========================================
-
   return (
-    <div className="w-full min-w-0 space-y-6 overflow-x-hidden p-6">
-      {/* En-tête */}
+    <div className="w-full min-w-0 space-y-5 p-3 sm:space-y-6 sm:p-4 md:p-6">
+
+      {/* EN-TÊTE */}
       <PageHeader
         title="Demandes à instruire"
         description="Vérifications et affiliations restées sans réponse. Le demandeur est prévenu automatiquement de chaque décision."
+
+        actions={
+          <AppButton
+            variant="primary"
+            label="Créer une demande"
+            icon={<Plus size={21} />}
+            onClick={handleCreateDemande}
+            className="h-[50px] whitespace-nowrap px-7 text-xl"
+          />
+        }
       />
 
-      {/* Onglets */}
-      <FilterTabs
-        tabs={requestsState.tabs}
-        value={requestsState.activeTab}
-        onChange={requestsState.setActiveTab}
-        size="large"
-      />
+      {/* ONGLETS */}
+      <div className="w-full min-w-0">
+        <FilterTabs
+          tabs={requestsState.tabs}
+          value={requestsState.activeTab}
+          onChange={requestsState.setActiveTab}
+          size="large"
+          className="max-w-full"
+        />
+      </div>
 
-      {/* Recherche et filtres */}
-      <Filters
-        searchValue={requestsState.search}
-        onSearchChange={requestsState.setSearch}
-        searchPlaceholder="Demandeur, structure..."
-        filters={requestsState.filters}
-      />
+      {/* RECHERCHE ET FILTRES */}
+      <div className="w-full min-w-0">
+        <Filters
+          searchValue={requestsState.search}
+          onSearchChange={requestsState.setSearch}
+          searchPlaceholder="Demandeur, structure..."
+          filters={requestsState.filters}
+          className="w-full min-w-0"
+        />
+      </div>
 
-      {/* Chargement, erreur ou résultats */}
+      {/* CHARGEMENT, ERREUR OU RÉSULTATS */}
       {isLoading ? (
         <PageSkeleton variant="table" rows={6} />
       ) : hasError ? (
@@ -190,10 +214,11 @@ export default function RequestsPage() {
           onRetry={handleRetry}
         />
       ) : requestsState.filteredRequests.length > 0 ? (
-        <>
-          {/* Nombre de résultats */}
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="text-sm text-gray-500">
+        <div className="grid w-full min-w-0 grid-cols-1 gap-4">
+
+          {/* NOMBRE DE RÉSULTATS */}
+          <div className="flex min-w-0 flex-wrap items-center justify-between gap-3">
+            <p className="break-words text-sm text-gray-500">
               <span className="font-bold text-gray-700">
                 {requestsState.filteredRequests.length} demandes
               </span>{" "}
@@ -201,17 +226,22 @@ export default function RequestsPage() {
             </p>
           </div>
 
-          {/* Tableau et pagination */}
-          <div className="w-full min-w-0 overflow-hidden rounded-2xl border border-[#DDE2EA] bg-white shadow-sm">
-            <DataTable
-              columns={columns}
-              data={requestsState.paginatedRequests}
-              getRowKey={(request) => request.id}
-              emptyMessage="Aucune demande à afficher."
-            />
+          {/* TABLEAU ET PAGINATION */}
+          <section className="w-full min-w-0 overflow-hidden rounded-2xl border border-[#DDE2EA] bg-white shadow-sm">
 
-            {/* Pagination */}
-            <div className="border-t border-gray-200 p-4">
+            {/* TABLEAU */}
+            <div className="w-full min-w-0 overflow-x-auto">
+              <DataTable
+                columns={finalColumns}
+                data={requestsState.paginatedRequests}
+                getRowKey={(request) => request.id}
+                emptyMessage="Aucune demande à afficher."
+                className="w-full"
+              />
+            </div>
+
+            {/* PAGINATION */}
+            <div className="w-full min-w-0 border-t border-gray-200 p-3 sm:p-4">
               <Pagination
                 currentPage={requestsState.currentPage}
                 totalItems={requestsState.filteredRequests.length}
@@ -220,10 +250,11 @@ export default function RequestsPage() {
                 onPageChange={requestsState.setCurrentPage}
               />
             </div>
-          </div>
-        </>
+
+          </section>
+        </div>
       ) : (
-        /* Aucun résultat */
+        /* AUCUN RÉSULTAT */
         <EmptyState
           title="Aucune demande en attente"
           description="Tout est instruit. Les nouvelles demandes apparaîtront ici et dans le compteur du menu."
@@ -235,5 +266,3 @@ export default function RequestsPage() {
     </div>
   );
 }
-
-

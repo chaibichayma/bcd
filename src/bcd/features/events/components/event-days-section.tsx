@@ -38,35 +38,41 @@ export function EventDaysSection({
   const [days] = useState<EventDay[]>(initialDays);
 
   return (
-    <div className="w-full min-w-0">
-      <WhiteCard className="space-y-6">
+    <div className="w-full min-w-0 max-w-full">
+      <WhiteCard className="w-full min-w-0 max-w-full space-y-5 p-4 sm:space-y-6 sm:p-5 md:p-6">
         {/* En-tête */}
-        <SummaryHeader
-  title="Journées"
-  description="Chaque journée porte sa propre plage horaire."
-  icon={<CalendarDays size={24} />}
-  titleClassName="text-2xl font-bold text-[#202A44]"
-/>
+        <div className="w-full min-w-0">
+          <SummaryHeader
+            title="Journées"
+            description="Chaque journée porte sa propre plage horaire."
+            icon={<CalendarDays size={24} />}
+            titleClassName="text-xl font-bold text-[#202A44] sm:text-2xl"
+          />
+        </div>
 
         {/* Liste des journées */}
-        <div className="space-y-3">
+        <div className="w-full min-w-0 space-y-3">
           {days.map((day) => (
-            <EventScheduleItem
-              key={day.id}
-              date={day.date}
-              hours={day.hours}
-              onEdit={() => onEditDay?.(day)}
-            />
+            <div key={day.id} className="w-full min-w-0">
+              <EventScheduleItem
+                date={day.date}
+                hours={day.hours}
+                onEdit={() => onEditDay?.(day)}
+              />
+            </div>
           ))}
         </div>
 
         {/* Bouton ajouter une journée */}
-        <AppButton
-          variant="outline-blue"
-          label="Ajouter une journée"
-          icon={<Plus size={20} />}
-          onClick={onAddDay}
-        />
+        <div className="w-full min-w-0">
+          <AppButton
+            variant="outline-blue"
+            label="Ajouter une journée"
+            icon={<Plus size={20} />}
+            onClick={onAddDay}
+            className="max-w-full whitespace-normal"
+          />
+        </div>
       </WhiteCard>
     </div>
   );

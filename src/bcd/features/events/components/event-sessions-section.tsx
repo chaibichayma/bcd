@@ -15,8 +15,6 @@ import {
   sessionsWarning,
   type EventSession,
 } from "../data/event-sessions.data";
-import { EventSessionEditor } from "./event-session-editor";
-import { EventDaysSummary } from "./event-days-summary";
 
 interface EventSessionsSectionProps {
   onAddSession?: () => void;
@@ -35,13 +33,13 @@ export function EventSessionsSection({
     {
       key: "day",
       header: "Session",
-      className: "min-w-[170px]",
+      className: "whitespace-normal",
       render: (session: EventSession) => (
-        <div className="space-y-1">
-          <p className="font-semibold text-[#596579]">
+        <div className="min-w-0 space-y-1">
+          <p className="break-words font-semibold text-[#596579]">
             {session.day}
           </p>
-          <p className="font-normal text-[#667085]">
+          <p className="break-words font-normal text-[#667085]">
             {session.hours}
           </p>
         </div>
@@ -50,19 +48,19 @@ export function EventSessionsSection({
     {
       key: "format",
       header: "Format",
-      className: "min-w-[100px]",
+      className: "whitespace-normal",
     },
     {
       key: "duration",
       header: "Rendez-vous + pause",
-      className: "min-w-[190px]",
+      className: "whitespace-normal",
     },
     {
       key: "roomsTables",
       header: "Salles × tables",
-      className: "min-w-[170px] whitespace-pre-line",
+      className: "whitespace-pre-line",
       render: (session: EventSession) => (
-        <span className="whitespace-pre-line leading-7">
+        <span className="whitespace-pre-line break-words leading-6">
           {session.roomsTables}
         </span>
       ),
@@ -70,7 +68,7 @@ export function EventSessionsSection({
     {
       key: "rooms",
       header: "Rooms",
-      className: "min-w-[120px]",
+      className: "whitespace-normal",
       render: (session: EventSession) =>
         session.hasRoomWarning ? (
           <StatusBadge
@@ -86,13 +84,13 @@ export function EventSessionsSection({
       key: "slots",
       header: "Créneaux",
       align: "center",
-      className: "min-w-[110px]",
+      className: "whitespace-normal",
     },
     {
       key: "appointments",
       header: "Rendez-vous possibles",
       align: "right",
-      className: "min-w-[190px]",
+      className: "whitespace-normal",
       render: (session: EventSession) => (
         <span className="font-bold text-[#596579]">
           {session.appointments}
@@ -103,7 +101,7 @@ export function EventSessionsSection({
       key: "actions",
       header: "",
       align: "center",
-      className: "w-[55px]",
+      className: "whitespace-nowrap",
       render: (session: EventSession) => (
         <button
           type="button"
@@ -118,46 +116,142 @@ export function EventSessionsSection({
   ];
 
   return (
-    <div className="w-full space-y-5">
+    <div className="w-full min-w-0 max-w-full space-y-5">
 
       {/* Alerte rooms insuffisantes */}
-      <InfoAlert
-        type="warning"
-        icon={<AlertTriangle size={21} />}
-        className="items-start"
-        description={
-          <div className="flex w-full flex-wrap items-center justify-between gap-4">
-            <p className="flex-1 leading-7">
-              <strong>{sessionsWarning.title}</strong>{" "}
-              {sessionsWarning.description}
-            </p>
+      <div className="w-full min-w-0">
+        <InfoAlert
+          type="warning"
+          icon={<AlertTriangle size={21} />}
+          className="items-start"
+          description={
+            <div className="flex w-full min-w-0 flex-col items-start justify-between gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+              <p className="min-w-0 flex-1 break-words leading-7">
+                <strong>{sessionsWarning.title}</strong>{" "}
+                {sessionsWarning.description}
+              </p>
 
-            <AppButton
-              variant="tertiary"
-              label="Corriger"
-              icon={<AlertTriangle size={18} />}
-              onClick={onCorrectRooms}
-              className="shrink-0 text-[#765719]"
-            />
-          </div>
-        }
-      />
-
-      {/* Tableau des sessions */}
-      <div className="overflow-hidden rounded-2xl border border-[#DDE3ED] bg-white">
-        <DataTable
-          columns={columns}
-          data={sessions}
-          getRowKey={(session: EventSession) => session.id}
+              <AppButton
+                variant="tertiary"
+                label="Corriger"
+                icon={<AlertTriangle size={18} />}
+                onClick={onCorrectRooms}
+                className="max-w-full shrink-0 text-[#765719]"
+              />
+            </div>
+          }
         />
+      </div>
 
-        {/* Pied du tableau */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#E1E5EB] px-5 py-4">
+      {/* Sessions - cartes sur mobile et tablette */}
+      <div className="grid w-full min-w-0 grid-cols-1 gap-3 lg:hidden sm:grid-cols-2">
+        {sessions.map((session) => (
+          <div
+            key={session.id}
+            className="w-full min-w-0 rounded-xl border border-[#DDE3ED] bg-white p-4"
+          >
+            <div className="mb-3 flex min-w-0 items-start justify-between gap-2">
+              <div className="min-w-0">
+                <p className="break-words font-semibold text-[#202A44]">
+                  {session.day}
+                </p>
+                <p className="break-words text-sm text-[#667085]">
+                  {session.hours}
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => onEditSession?.(session)}
+                aria-label={`Modifier la session du ${session.day}`}
+                className="flex size-9 shrink-0 items-center justify-center rounded-lg text-[#667085] transition hover:bg-[#F0F3FA]"
+              >
+                <List size={20} />
+              </button>
+            </div>
+
+            <div className="grid min-w-0 grid-cols-2 gap-x-3 gap-y-4 border-t border-[#E1E5EB] pt-3">
+              <div className="min-w-0">
+                <p className="text-xs text-[#667085]">Format</p>
+                <p className="break-words text-sm font-medium text-[#596579]">
+                  {session.format}
+                </p>
+              </div>
+
+              <div className="min-w-0">
+                <p className="text-xs text-[#667085]">
+                  Rendez-vous + pause
+                </p>
+                <p className="break-words text-sm font-medium text-[#596579]">
+                  {session.duration}
+                </p>
+              </div>
+
+              <div className="min-w-0">
+                <p className="text-xs text-[#667085]">Salles × tables</p>
+                <p className="whitespace-pre-line break-words text-sm font-medium leading-6 text-[#596579]">
+                  {session.roomsTables}
+                </p>
+              </div>
+
+              <div className="min-w-0">
+                <p className="text-xs text-[#667085]">Rooms</p>
+                <div className="mt-1">
+                  {session.hasRoomWarning ? (
+                    <StatusBadge
+                      status="warning"
+                      label={`${session.rooms} rooms`}
+                      className="bg-[#FFF5E5] text-[#946200]"
+                    />
+                  ) : (
+                    <span className="text-sm font-medium text-[#596579]">
+                      {session.rooms ?? "—"}
+                    </span>
+                  )}
+                </div>
+              </div>
+
+              <div className="min-w-0">
+                <p className="text-xs text-[#667085]">Créneaux</p>
+                <p className="text-sm font-medium text-[#596579]">
+                  {session.slots}
+                </p>
+              </div>
+
+              <div className="min-w-0">
+                <p className="text-xs text-[#667085]">
+                  Rendez-vous possibles
+                </p>
+                <p className="break-words text-sm font-bold text-[#596579]">
+                  {session.appointments}
+                </p>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Sessions - tableau sur desktop */}
+      <div className="hidden w-full min-w-0 overflow-hidden rounded-xl border border-[#DDE3ED] bg-white lg:block lg:rounded-2xl">
+        <div className="w-full min-w-0">
+          <DataTable
+            columns={columns}
+            data={sessions}
+            getRowKey={(session: EventSession) => session.id}
+          />
+        </div>
+      </div>
+
+      {/* Pied de section */}
+      <div className="flex w-full min-w-0 flex-col items-start justify-between gap-3 rounded-xl border border-[#DDE3ED] bg-white px-3 py-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4 sm:px-5">
+        <div className="w-full min-w-0 sm:flex-1">
           <InfoNote
             message={`Total de l'événement : ${sessionsSummary.totalAppointments} rendez-vous possibles · ${sessionsSummary.slotsPerParticipant} créneaux par participant`}
             variant="default"
           />
+        </div>
 
+        <div className="w-full min-w-0 sm:w-auto">
           <AppButton
             variant="outline-blue"
             label="Ajouter une session"
@@ -166,8 +260,6 @@ export function EventSessionsSection({
           />
         </div>
       </div>
-      {/* Récapitulatif par jour */}
-
     </div>
   );
 }

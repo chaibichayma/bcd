@@ -20,13 +20,15 @@ export function AppRouting() {
   const path = location.pathname.trim();
 
   useEffect(() => {
-    if (firstLoad) {
-      verify().finally(() => {
-        setLoading(false);
-        setFirstLoad(false);
-      });
-    }
-  });
+  verify()
+    .catch(() => {
+      console.error('User verification failed');
+    })
+    .finally(() => {
+      setLoading(false);
+      setFirstLoad(false);
+    });
+}, []);
 
   useEffect(() => {
     if (!firstLoad) {

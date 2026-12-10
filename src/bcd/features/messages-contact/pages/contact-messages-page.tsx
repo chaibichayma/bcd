@@ -1,7 +1,7 @@
 
 import { useMemo, useState } from "react";
 
-import { SummaryHeader } from "@/components/common/summary-header";
+import { PageHeader } from "@/components/common/page-header";
 import { FilterTabs } from "@/components/common/filter-tabs";
 import { Filters } from "@/components/common/filters";
 import type { FilterConfig } from "@/components/common/filters";
@@ -24,14 +24,14 @@ import type {
   ContactMessageHistory,
 } from "../types/contact-messages.types";
 
-// Onglets
+// ONGLETS
 const tabs: { label: string; value: ContactMessageTab }[] = [
   { label: "À traiter  4", value: "pending" },
   { label: "Répondus  218", value: "answered" },
   { label: "Archivés  1042", value: "archived" },
 ];
 
-// Filtres par objet
+// FILTRES PAR OBJET
 const objectOptions = [
   { label: "Tous les objets", value: "all" },
   { label: "Partenariat", value: "Partenariat" },
@@ -43,7 +43,7 @@ const objectOptions = [
   { label: "Renseignements", value: "Renseignements" },
 ];
 
-// Filtres par personne
+// FILTRES PAR PERSONNE
 const assignedOptions = [
   { label: "Tout le monde", value: "all" },
   { label: "Personne", value: "Personne" },
@@ -53,7 +53,7 @@ const assignedOptions = [
   { label: "Tina Turnor", value: "Tina Turnor" },
 ];
 
-// Correspondance des statuts
+// CORRESPONDANCE DES STATUTS
 const statusConfig: Record<
   ContactMessageStatus,
   { status: StatusType; label: string }
@@ -96,12 +96,12 @@ export function ContactMessagesPage() {
 
   const pageSize = 5;
 
-  // Message actuellement sélectionné
+  // MESSAGE ACTUELLEMENT SÉLECTIONNÉ
   const selectedMessage: ContactMessage | undefined = messages.find(
     (message: ContactMessage) => message.id === selectedMessageId
   );
 
-  // Filtrage et tri
+  // FILTRAGE ET TRI
   const filteredMessages = useMemo<ContactMessage[]>(() => {
     let result = messages.filter((message: ContactMessage) => {
       if (
@@ -163,7 +163,7 @@ export function ContactMessagesPage() {
     sortDescending,
   ]);
 
-  // Pagination
+  // PAGINATION
   const totalPages = Math.max(
     1,
     Math.ceil(filteredMessages.length / pageSize)
@@ -174,23 +174,23 @@ export function ContactMessagesPage() {
     currentPage * pageSize
   );
 
-  // Changement d'onglet
+  // CHANGEMENT D'ONGLET
   const handleTabChange = (value: ContactMessageTab): void => {
     setActiveTab(value);
     setCurrentPage(1);
   };
 
-  // Ouvrir un message
+  // OUVRIR UN MESSAGE
   const handleOpenMessage = (message: ContactMessage): void => {
     setSelectedMessageId(message.id);
   };
 
-  // Retour à la liste
+  // RETOUR À LA LISTE
   const handleBackToMessages = (): void => {
     setSelectedMessageId(null);
   };
 
-  // Modifier l'attribution
+  // MODIFIER L'ATTRIBUTION
   const handleAssigneeChange = (value: string): void => {
     if (!selectedMessage || selectedMessage.assignedTo === value) return;
 
@@ -215,7 +215,7 @@ export function ContactMessagesPage() {
     );
   };
 
-  // Envoyer une réponse
+  // ENVOYER UNE RÉPONSE
   const handleSendReply = (reply: string): void => {
     if (!selectedMessage || !reply.trim()) return;
 
@@ -239,7 +239,7 @@ export function ContactMessagesPage() {
     );
   };
 
-  // Archiver un message
+  // ARCHIVER UN MESSAGE
   const handleArchiveMessage = (): void => {
     if (!selectedMessage) return;
 
@@ -266,7 +266,7 @@ export function ContactMessagesPage() {
     setCurrentPage(1);
   };
 
-  // Filtres
+  // FILTRES
   const filters: FilterConfig[] = [
     {
       id: "object",
@@ -277,7 +277,7 @@ export function ContactMessagesPage() {
         setSelectedObject(value);
         setCurrentPage(1);
       },
-      className: "min-w-[220px]",
+      className: "w-full min-w-0 sm:min-w-[220px]",
     },
     {
       id: "assignee",
@@ -288,28 +288,28 @@ export function ContactMessagesPage() {
         setSelectedAssignee(value);
         setCurrentPage(1);
       },
-      className: "min-w-[180px]",
+      className: "w-full min-w-0 sm:min-w-[180px]",
     },
   ];
 
-  // Colonnes du tableau
+  // COLONNES DU TABLEAU
   const columns: DataTableColumn<ContactMessage>[] = [
     {
       key: "message",
       header: "Message",
-      className: "min-w-[280px]",
+      className: "min-w-[280px] sm:min-w-[320px]",
       render: (message: ContactMessage) => (
-        <div className="flex items-center gap-3">
-          <div className="flex size-11 shrink-0 items-center justify-center rounded-full bg-[#E9EDF5] text-sm font-bold text-[#303A75]">
+        <div className="flex min-w-0 items-center gap-3">
+          <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#E9EDF5] text-sm font-bold text-[#303A75] sm:size-11">
             {message.initials}
           </div>
 
           <div className="min-w-0">
-            <p className="text-base font-bold text-[#202A44]">
+            <p className="break-words text-sm font-bold text-[#202A44] sm:text-base">
               {message.subject}
             </p>
 
-            <p className="mt-1 text-sm text-[#667085]">
+            <p className="mt-1 break-words text-xs text-[#667085] sm:text-sm">
               {message.sender} · {message.email}
             </p>
           </div>
@@ -319,9 +319,9 @@ export function ContactMessagesPage() {
     {
       key: "excerpt",
       header: "Extrait",
-      className: "min-w-[300px] max-w-[420px]",
+      className: "min-w-[260px] max-w-[420px] sm:min-w-[300px]",
       render: (message: ContactMessage) => (
-        <p className="line-clamp-2 text-base leading-7 text-[#596579]">
+        <p className="line-clamp-2 text-sm leading-6 text-[#596579] sm:text-base sm:leading-7">
           {message.excerpt}
         </p>
       ),
@@ -331,7 +331,7 @@ export function ContactMessagesPage() {
       header: "Attribué à",
       className: "min-w-[130px]",
       render: (message: ContactMessage) => (
-        <span className="text-base text-[#596579]">
+        <span className="text-sm text-[#596579] sm:text-base">
           {message.assignedTo}
         </span>
       ),
@@ -358,7 +358,7 @@ export function ContactMessagesPage() {
       showSortIcon: true,
       className: "min-w-[105px]",
       render: (message: ContactMessage) => (
-        <span className="text-base text-[#596579]">
+        <span className="whitespace-nowrap text-sm text-[#596579] sm:text-base">
           {message.receivedLabel}
         </span>
       ),
@@ -374,74 +374,110 @@ export function ContactMessagesPage() {
           variant="outline-blue"
           label="Ouvrir"
           onClick={() => handleOpenMessage(message)}
-          className="h-[48px] px-5 text-base"
+          className="h-10 px-4 text-sm sm:h-12 sm:px-5 sm:text-base"
         />
       ),
     },
   ];
 
   return (
-    <div className="w-full space-y-6">
-      <SummaryHeader
-        title="Messages de contact"
-        description="Les messages envoyés depuis le formulaire de contact du site, et ceux adressés aux organisateurs d’événements relayés par BCD."
-        titleClassName="text-[32px] font-bold text-[#202A44]"
-        descriptionClassName="max-w-[850px] text-xl leading-8 text-[#596579]"
-        actions={
-          selectedMessage ? (
+    <div className="w-full min-w-0 space-y-5 p-3 sm:space-y-6 sm:p-4 md:p-6">
+
+      {/* EN-TÊTE */}
+      <div className="flex w-full min-w-0 flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+        <div className="w-full min-w-0 flex-1">
+          <PageHeader
+            title="Messages de contact"
+            description="Les messages envoyés depuis le formulaire de contact du site, et ceux adressés aux organisateurs d’événements relayés par BCD."
+          />
+        </div>
+
+        {/* ACTION RETOUR */}
+        {selectedMessage && (
+          <div className="w-full min-w-0 sm:w-auto">
             <AppButton
               type="button"
               variant="primary"
               label="Retour aux messages"
               onClick={handleBackToMessages}
-              className="h-[52px] px-5 text-base"
+              className="h-10 w-full px-4 text-sm sm:h-12 sm:w-auto sm:px-5 sm:text-base"
             />
-          ) : undefined
-        }
-      />
+          </div>
+        )}
+      </div>
 
+      {/* LISTE DES MESSAGES */}
       {!selectedMessage ? (
         <>
-          <FilterTabs
-            tabs={tabs}
-            value={activeTab}
-            onChange={handleTabChange}
-            size="large"
-          />
-
-          <Filters
-            searchValue={search}
-            onSearchChange={(value: string) => {
-              setSearch(value);
-              setCurrentPage(1);
-            }}
-            searchPlaceholder="Nom, email, objet..."
-            filters={filters}
-          />
-
-          <div className="overflow-hidden rounded-2xl border border-[#DDE3ED] bg-white">
-            <DataTable<ContactMessage>
-              columns={columns}
-              data={paginatedMessages}
-              getRowKey={(message: ContactMessage) => message.id}
-              emptyMessage="Aucun message ne correspond à votre recherche."
+          {/* ONGLETS */}
+          <div className="w-full min-w-0 overflow-x-auto">
+            <FilterTabs
+              tabs={tabs}
+              value={activeTab}
+              onChange={(value: string) =>
+                handleTabChange(value as ContactMessageTab)
+              }
+              size="large"
+              className="max-w-full"
             />
+          </div>
 
-            <div className="border-t border-[#E1E5EB] px-4 py-3">
-              <Pagination
-                currentPage={currentPage}
-                totalItems={filteredMessages.length}
-                pageSize={pageSize}
-                totalPages={totalPages}
-                onPageChange={setCurrentPage}
-              />
+          {/* RECHERCHE ET FILTRES */}
+          <div className="w-full min-w-0">
+            <Filters
+              searchValue={search}
+              onSearchChange={(value: string) => {
+                setSearch(value);
+                setCurrentPage(1);
+              }}
+              searchPlaceholder="Nom, email, objet..."
+              filters={filters}
+            />
+          </div>
+
+          {/* RÉSULTATS */}
+          <div className="grid w-full min-w-0 grid-cols-1 gap-4">
+
+            {/* NOMBRE DE MESSAGES */}
+            <div className="flex min-w-0 flex-wrap items-center justify-between gap-3">
+              <p className="text-sm text-gray-500">
+                <span className="font-bold text-gray-700">
+                  {filteredMessages.length} messages
+                </span>{" "}
+                correspondent à vos critères.
+              </p>
             </div>
+
+            {/* TABLEAU */}
+            <section className="w-full min-w-0 overflow-hidden rounded-2xl border border-[#DDE2EA] bg-white shadow-sm">
+              <div className="w-full min-w-0 overflow-x-auto">
+                <DataTable<ContactMessage>
+                  columns={columns}
+                  data={paginatedMessages}
+                  getRowKey={(message: ContactMessage) => message.id}
+                  emptyMessage="Aucun message ne correspond à votre recherche."
+                />
+              </div>
+
+              {/* PAGINATION */}
+              <div className="w-full min-w-0 border-t border-[#E1E5EB] p-3 sm:p-4">
+                <Pagination
+                  currentPage={currentPage}
+                  totalItems={filteredMessages.length}
+                  pageSize={pageSize}
+                  totalPages={totalPages}
+                  onPageChange={setCurrentPage}
+                />
+              </div>
+            </section>
           </div>
         </>
       ) : (
-        <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-3">
-          {/* Détail du message */}
-          <div className="min-w-0 xl:col-span-2">
+        /* DÉTAIL ET SUIVI DU MESSAGE */
+        <div className="grid w-full min-w-0 grid-cols-1 items-start gap-4 sm:gap-6 xl:grid-cols-3">
+
+          {/* DÉTAIL DU MESSAGE */}
+          <div className="w-full min-w-0 xl:col-span-2">
             <ContactMessageDetail
               key={selectedMessage.id}
               subject={selectedMessage.subject}
@@ -456,8 +492,8 @@ export function ContactMessagesPage() {
             />
           </div>
 
-          {/* Suivi du message */}
-          <div className="min-w-0 xl:col-span-1">
+          {/* SUIVI DU MESSAGE */}
+          <div className="w-full min-w-0 xl:col-span-1">
             <ContactMessageTracking
               assignee={selectedMessage.assignedTo}
               assigneeOptions={assignedOptions.filter(

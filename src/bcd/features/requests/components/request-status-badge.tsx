@@ -1,5 +1,11 @@
 
-import { Clock3, Info, Pencil, CheckCircle2 } from "lucide-react";
+import {
+  Clock3,
+  Info,
+  Pencil,
+  CheckCircle2,
+} from "lucide-react";
+
 import type { RequestStatus } from "../types/requests.types";
 
 interface RequestStatusBadgeProps {
@@ -42,10 +48,10 @@ export function RequestStatusBadge({
 
   return (
     <span
-      className={`inline-flex max-w-full items-center gap-2 rounded-full px-3 py-1.5 text-sm font-semibold ${config.className}`}
+      className={`inline-flex max-w-full flex-wrap items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold sm:text-sm ${config.className}`}
     >
       <Icon size={15} className="shrink-0" />
-      <span>{config.label}</span>
+      <span className="break-words">{config.label}</span>
     </span>
   );
 }

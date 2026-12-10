@@ -27,24 +27,33 @@ export function EventValidationSection() {
   };
 
   return (
-    <WhiteCard className="space-y-5">
-      <SummaryHeader
-        title="Validation des demandes"
-        icon={<CheckCircle2 size={23} />}
-        titleClassName="text-2xl font-bold text-[#202A44]"
-      />
+    <div className="w-full min-w-0 max-w-full">
+      <WhiteCard className="w-full min-w-0 max-w-full space-y-4 p-4 sm:space-y-5 sm:p-5 md:p-7">
+        {/* En-tête */}
+        <div className="w-full min-w-0">
+          <SummaryHeader
+            title="Validation des demandes"
+            icon={<CheckCircle2 size={23} />}
+            titleClassName="text-xl font-bold text-[#202A44] sm:text-2xl"
+          />
+        </div>
 
-      <div className="space-y-3">
-        {eventValidationOptions.map((option) => (
-          <ToggleField
-  key={option.name}
-  title={option.title}
-  description={option.description}
-  value={options[option.name] ?? false}
-  onChange={(value: boolean) => handleToggle(option.name, value)}
-/>
-        ))}
-      </div>
-    </WhiteCard>
+        {/* Options de validation */}
+        <div className="w-full min-w-0 space-y-3">
+          {eventValidationOptions.map((option) => (
+            <div key={option.name} className="w-full min-w-0">
+              <ToggleField
+                title={option.title}
+                description={option.description}
+                value={options[option.name] ?? false}
+                onChange={(value: boolean) =>
+                  handleToggle(option.name, value)
+                }
+              />
+            </div>
+          ))}
+        </div>
+      </WhiteCard>
+    </div>
   );
 }

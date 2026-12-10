@@ -47,37 +47,43 @@ export function ReferencingSection({
   onSave,
 }: ReferencingSectionProps) {
   return (
-    <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,2.2fr)_minmax(320px,0.8fr)]">
+    <div className="grid w-full min-w-0 max-w-full grid-cols-1 items-start gap-4 sm:gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(260px,340px)] xl:gap-6">
 
       {/* Colonne principale */}
-      <div className="min-w-0 space-y-6">
+      <div className="w-full min-w-0 space-y-5 sm:space-y-6">
 
         {/* Référencement SEO */}
-        <EventSeoSection
-          seo={seo}
-          slug={slug}
-          onSeoChange={onSeoChange}
-          onSlugChange={onSlugChange}
-        />
+        <div className="w-full min-w-0">
+          <EventSeoSection
+            seo={seo}
+            slug={slug}
+            onSeoChange={onSeoChange}
+            onSlugChange={onSlugChange}
+          />
+        </div>
 
         {/* Partage et indexation */}
-        <SharingIndexingSection
-          image={sharingImage}
-          indexingEnabled={indexingEnabled}
-          onChooseImage={onChooseImage}
-          onIndexingChange={onIndexingChange}
-        />
+        <div className="w-full min-w-0">
+          <SharingIndexingSection
+            image={sharingImage}
+            indexingEnabled={indexingEnabled}
+            onChooseImage={onChooseImage}
+            onIndexingChange={onIndexingChange}
+          />
+        </div>
 
         {/* Barre d'enregistrement */}
-        <EventSaveBar
-          onCancel={onCancel}
-          onSave={onSave}
-        />
+        <div className="w-full min-w-0">
+          <EventSaveBar
+            onCancel={onCancel}
+            onSave={onSave}
+          />
+        </div>
 
       </div>
 
       {/* Colonne latérale */}
-      <aside className="min-w-0">
+      <aside className="w-full min-w-0">
         <ChecklistCard
           title="Prêt à publier"
           items={publicationChecklist}

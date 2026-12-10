@@ -53,7 +53,7 @@ export function InputField({
           "h-[60px] w-full rounded-lg border border-[#D0D5DD]",
           "bg-white px-4 text-lg text-[#202A44]",
           "outline-none transition-all",
-          "placeholder:text-[#98A2B3]",
+          "placeholder:text-lg placeholder:font-semibold placeholder:text-[#98A2B3]",
           "focus:border-[#303A75] focus:ring-2 focus:ring-[#303A75]/10",
           "disabled:cursor-not-allowed disabled:bg-[#F2F4F7] disabled:text-[#98A2B3]",
           error && "border-red-500 focus:border-red-500 focus:ring-red-500/10",

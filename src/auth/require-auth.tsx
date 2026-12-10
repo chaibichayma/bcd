@@ -1,50 +1,22 @@
-import { useEffect, useRef, useState } from 'react';
-import { Navigate, Outlet, useLocation } from 'react-router-dom';
-import { ScreenLoader } from '@/components/common/screen-loader';
+
+import { Navigate, Outlet } from 'react-router';
+
 import { useAuth } from './context/auth-context';
+import { ScreenLoader } from '@/components/common/screen-loader';
 
-/**
- * Component to protect routes that require authentication.
- * If user is not authenticated, redirects to the login page.
- */
 export const RequireAuth = () => {
-  const { auth, verify, loading: globalLoading } = useAuth();
-  const location = useLocation();
-  const [loading, setLoading] = useState(true);
-  const verificationStarted = useRef(false);
+  const { loading } = useAuth();
 
-  useEffect(() => {
-    const checkAuth = async () => {
-      if (!auth?.access_token || !verificationStarted.current) {
-        verificationStarted.current = true;
-        try {
-          await verify();
-        } finally {
-          setLoading(false);
-        }
-      } else {
-        setLoading(false);
-      }
-    };
+  const isAuthenticated =
+    localStorage.getItem('demo_authenticated') === 'true';
 
-    checkAuth();
-  }, [auth, verify]);
-
-  // Show screen loader while checking authentication
-  if (loading || globalLoading) {
+  if (loading) {
     return <ScreenLoader />;
   }
 
-  // If not authenticated, redirect to login
-  if (!auth?.access_token) {
-    return (
-      <Navigate
-        to={`/auth/signin?next=${encodeURIComponent(location.pathname)}`}
-        replace
-      />
-    );
+  if (!isAuthenticated) {
+    return <Navigate to="/auth/sign-in" replace />;
   }
 
-  // If authenticated, render child routes
   return <Outlet />;
 };

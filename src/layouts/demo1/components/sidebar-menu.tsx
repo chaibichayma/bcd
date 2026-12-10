@@ -138,7 +138,7 @@ export function SidebarMenu() {
   };
 
   return (
-    <div className="flex h-full min-h-0 flex-col px-3 pb-4 pt-4">
+    <div className="flex flex-col px-3 pb-4 pt-4">
       {/* Recherche */}
       <div className="relative mb-6 shrink-0">
         <Search
@@ -155,7 +155,7 @@ export function SidebarMenu() {
       </div>
 
       {/* Navigation Metronic */}
-      <div className="kt-scrollable-y-hover min-h-0 flex-1 overflow-y-auto">
+      <div className="min-h-0 flex-1">
         <AccordionMenu
           selectedValue={pathname}
           matchPath={matchPath}

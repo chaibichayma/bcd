@@ -7,6 +7,7 @@ import {
   Download,
   Lock,
 } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 import { PageHeader } from "@/components/common/page-header";
 import { FilterTabs } from "@/components/common/filter-tabs";
@@ -14,31 +15,32 @@ import { Pagination } from "@/components/common/pagination";
 import { EmptyState } from "@/components/common/empty-state";
 import { ErrorState } from "@/components/common/error-state";
 import { PageSkeleton } from "@/components/common/page-skeleton";
-import { useNavigate } from "react-router-dom";
 
 import {
   SelectionToolbar,
   type SelectionAction,
 } from "@/components/common/selection-toolbar";
+
 import { useAccounts } from "../hooks/use-accounts";
 import { getAccountsColumns } from "../utils/accounts-columns";
 import { exportAccounts } from "../utils/accounts-export";
+
 import { AccountsActions } from "../components/accounts-actions";
 import { AccountsFilters } from "../components/accounts-filters";
 import { AccountsActiveFilters } from "../components/accounts-active-filters";
 import { AccountsTable } from "../components/accounts-table";
 import { CreateAccountDialog } from "../components/create-account-dialog";
-
-
+import { Account } from "../types/accounts.types";
 
 export default function AccountsPage() {
   const accountsState = useAccounts();
 
   const [isLoading, setIsLoading] = useState(true);
   const [hasError, setHasError] = useState(false);
+
   const navigate = useNavigate();
 
-  // Simulation du chargement initial
+  // SIMULATION DU CHARGEMENT INITIAL
   useEffect(() => {
     const timer = setTimeout(() => {
       setIsLoading(false);
@@ -47,7 +49,7 @@ export default function AccountsPage() {
     return () => clearTimeout(timer);
   }, []);
 
-  // Réessayer le chargement
+  // RÉESSAYER LE CHARGEMENT
   const handleRetry = () => {
     setIsLoading(true);
     setHasError(false);
@@ -56,8 +58,18 @@ export default function AccountsPage() {
       setIsLoading(false);
     }, 1500);
   };
+  
+  const handleCreateAccount = () => {
+  navigate("/bcd/accounts/create");
+};
 
-  // Colonnes du tableau
+const handleEditAccount = (account: Account) => {
+  navigate(`/bcd/accounts/${account.id}/edit`, {
+    state: { account },
+  });
+};
+
+  // COLONNES DU TABLEAU
   const columns = useMemo(
     () =>
       getAccountsColumns({
@@ -70,7 +82,7 @@ export default function AccountsPage() {
     ]
   );
 
-  // Récupérer les comptes sélectionnés
+  // RÉCUPÉRER LES COMPTES SÉLECTIONNÉS
   const selectedAccountsData = useMemo(
     () =>
       accountsState.accounts.filter((account) =>
@@ -82,7 +94,7 @@ export default function AccountsPage() {
     ]
   );
 
-  // Actions de la barre de sélection
+  // ACTIONS DE LA BARRE DE SÉLECTION
   const selectionActions = useMemo<SelectionAction[]>(
     () => [
       {
@@ -131,49 +143,58 @@ export default function AccountsPage() {
   );
 
   return (
-    <div className="w-full min-w-0 max-w-full space-y-6 overflow-x-hidden p-6">
+    <div className="w-full min-w-0 space-y-5 p-3 sm:space-y-6 sm:p-4 md:p-6">
 
-      {/* En-tête */}
+      {/* EN-TÊTE */}
       <PageHeader
         title="Comptes"
         description="9 310 comptes de personnes et 1 284 structures. Les critères ci-dessous n’existent pas côté public."
       />
 
-      {/* Actions principales */}
-      <AccountsActions
-        fileInputRef={accountsState.fileInputRef}
-        onFileChange={accountsState.handleFileChange}
-        onExport={accountsState.handleExport}
-        onCreate={accountsState.openCreateDialog}
-        exportDisabled={
-          isLoading ||
-          hasError ||
-          accountsState.filteredAccounts.length === 0
-        }
-      />
+      {/* ACTIONS PRINCIPALES */}
+      <div className="w-full min-w-0">
+        <AccountsActions
+          fileInputRef={accountsState.fileInputRef}
+          onFileChange={accountsState.handleFileChange}
+          onExport={accountsState.handleExport}
+          onCreate={handleCreateAccount}
+          exportDisabled={
+            isLoading ||
+            hasError ||
+            accountsState.filteredAccounts.length === 0
+          }
+        />
+      </div>
 
-      {/* Onglets */}
-      <FilterTabs
-        tabs={accountsState.tabs}
-        value={accountsState.activeTab}
-        onChange={accountsState.setActiveTab}
-        size="large"
-      />
+      {/* ONGLETS */}
+      <div className="w-full min-w-0">
+        <FilterTabs
+          tabs={accountsState.tabs}
+          value={accountsState.activeTab}
+          onChange={accountsState.setActiveTab}
+          size="large"
+          className="max-w-full"
+        />
+      </div>
 
-      {/* Filtres */}
-      <AccountsFilters
-        search={accountsState.search}
-        onSearchChange={accountsState.setSearch}
-        filters={accountsState.filters}
-      />
+      {/* RECHERCHE ET FILTRES */}
+      <div className="w-full min-w-0">
+        <AccountsFilters
+          search={accountsState.search}
+          onSearchChange={accountsState.setSearch}
+          filters={accountsState.filters}
+        />
+      </div>
 
-      {/* Filtres actifs */}
-      <AccountsActiveFilters
-        filters={accountsState.activeFilters}
-        onReset={accountsState.resetFilters}
-      />
+      {/* FILTRES ACTIFS */}
+      <div className="w-full min-w-0">
+        <AccountsActiveFilters
+          filters={accountsState.activeFilters}
+          onReset={accountsState.resetFilters}
+        />
+      </div>
 
-      {/* Résultats */}
+      {/* CHARGEMENT, ERREUR OU RÉSULTATS */}
       {isLoading ? (
         <PageSkeleton variant="table" rows={6} />
       ) : hasError ? (
@@ -184,10 +205,11 @@ export default function AccountsPage() {
           onRetry={handleRetry}
         />
       ) : accountsState.filteredAccounts.length > 0 ? (
-        <>
-          {/* Nombre de résultats */}
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="text-sm text-gray-500">
+        <div className="grid w-full min-w-0 grid-cols-1 gap-4">
+
+          {/* NOMBRE DE RÉSULTATS */}
+          <div className="flex min-w-0 flex-wrap items-center justify-between gap-3">
+            <p className="break-words text-sm text-gray-500">
               <span className="font-bold text-gray-700">
                 {accountsState.filteredAccounts.length} comptes
               </span>{" "}
@@ -195,19 +217,22 @@ export default function AccountsPage() {
             </p>
           </div>
 
-          {/* Tableau et barre de sélection */}
-          <div className="w-full min-w-0 max-w-full overflow-hidden rounded-2xl border border-[#DDE2EA] bg-white shadow-sm">
+          {/* TABLEAU ET BARRE DE SÉLECTION */}
+          <section className="w-full min-w-0 overflow-hidden rounded-2xl border border-[#DDE2EA] bg-white shadow-sm">
 
-            {/* Barre de sélection */}
-            <SelectionToolbar
-              selectedCount={accountsState.selectedAccounts.length}
-              itemLabel="compte"
-              actions={selectionActions}
-              onDeselect={accountsState.clearSelection}
-            />
+            {/* BARRE DE SÉLECTION */}
+            <div className="w-full min-w-0">
+              <SelectionToolbar
+                selectedCount={accountsState.selectedAccounts.length}
+                itemLabel="compte"
+                actions={selectionActions}
+                onDeselect={accountsState.clearSelection}
+              />
+            </div>
 
-            {/* Tableau */}
-            <AccountsTable
+            {/* TABLEAU */}
+            <div className="w-full min-w-0 overflow-x-auto">
+              <AccountsTable
   columns={columns}
   accounts={accountsState.paginatedAccounts}
   selectedAccounts={accountsState.selectedAccounts}
@@ -215,10 +240,15 @@ export default function AccountsPage() {
   onAccountClick={(account) =>
     navigate(`/bcd/accounts/${account.id}`)
   }
+  onEditAccount={handleEditAccount}
+  onDeleteAccount={(account) => {
+    console.log("Supprimer le compte :", account);
+  }}
 />
+            </div>
 
-            {/* Pagination */}
-            <div className="border-t border-gray-200 p-4">
+            {/* PAGINATION */}
+            <div className="w-full min-w-0 border-t border-gray-200 p-3 sm:p-4">
               <Pagination
                 currentPage={accountsState.currentPage}
                 totalItems={accountsState.filteredAccounts.length}
@@ -228,10 +258,10 @@ export default function AccountsPage() {
               />
             </div>
 
-          </div>
-        </>
+          </section>
+        </div>
       ) : (
-        /* Aucun résultat */
+        /* AUCUN RÉSULTAT */
         <EmptyState
           title={
             accountsState.search.trim()
@@ -245,7 +275,7 @@ export default function AccountsPage() {
         />
       )}
 
-      {/* Création d'un compte */}
+      {/* CRÉATION D'UN COMPTE */}
       <CreateAccountDialog
         open={accountsState.isCreateDialogOpen}
         onClose={accountsState.closeCreateDialog}

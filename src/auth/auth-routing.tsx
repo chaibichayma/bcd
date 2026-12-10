@@ -1,4 +1,5 @@
-import { Navigate, Route, Routes } from 'react-router-dom';
+
+import { Navigate, Route, Routes } from 'react-router';
 import { authRoutes } from './auth-routes';
 
 /**
@@ -8,15 +9,19 @@ import { authRoutes } from './auth-routes';
 export function AuthRouting() {
   return (
     <Routes>
-      {/* Index route to redirect to sign-in */}
-      <Route index element={<Navigate to="signin" replace />} />
+      {/* Default authentication page */}
+      <Route index element={<Navigate to="sign-in" replace />} />
 
       {authRoutes.map((route) => {
-        // Extract auth/ from the path to avoid double prefixing
-        const basePath = route.path?.replace('auth/', '') || '';
+        // Remove the "auth/" prefix from the route path
+        const basePath = route.path?.replace(/^auth\//, '') || '';
 
         return (
-          <Route key={route.path} path={basePath} element={route.element}>
+          <Route
+            key={route.path}
+            path={basePath}
+            element={route.element}
+          >
             {route.children?.map((childRoute) => (
               <Route
                 key={childRoute.path}

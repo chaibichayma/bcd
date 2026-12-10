@@ -1,117 +1,127 @@
 
-import { useEffect, useState } from "react";
-import { Bell, Languages, Menu } from "lucide-react";
-import { useLocation } from "react-router";
-import { Link } from "react-router-dom";
-
-import { toAbsoluteUrl } from "@/lib/helpers";
-import { cn } from "@/lib/utils";
-import { useIsMobile } from "@/hooks/use-mobile";
-
-import { Button } from "@/components/ui/button";
 import {
-  Sheet,
-  SheetBody,
-  SheetContent,
-  SheetHeader,
-  SheetTrigger,
-} from "@/components/ui/sheet";
+  Bell,
+  History,
+  Search,
+  Star,
+  Sun,
+} from "lucide-react";
+
+import { useLocation } from "react-router-dom";
+
+import { UserDropdownMenu } from "@/partials/topbar/user-dropdown-menu";
+import { cn } from "@/lib/utils";
 
 import { Container } from "@/components/common/container";
 import { NotificationsSheet } from "@/partials/topbar/notifications-sheet";
 import { Breadcrumb } from "./breadcrumb";
-import { SidebarMenu } from "./sidebar-menu";
 
 export function Header() {
-  const [isSidebarSheetOpen, setIsSidebarSheetOpen] = useState(false);
-
   const { pathname } = useLocation();
-  const mobileMode = useIsMobile();
-
-  useEffect(() => {
-    setIsSidebarSheetOpen(false);
-  }, [pathname]);
 
   return (
     <header
       className={cn(
-        "relative z-10 flex h-16 w-full shrink-0 items-stretch",
-        "border-b border-[#E1E5EB] bg-[#F0F3FA]"
+        "relative z-10 flex h-14 w-full min-w-0 shrink-0 items-center sm:h-[58px]",
+        "border-b border-[#DDE3ED] bg-[#F2F5FA] text-[#202A44]"
       )}
     >
-      <Container className="flex w-full items-center justify-between">
+      <Container className="flex w-full min-w-0 items-center justify-between gap-2 px-3 sm:gap-3 sm:px-4 lg:gap-4">
 
-        {/* Mobile Menu */}
-        <div className="flex items-center gap-2 lg:hidden">
-          <Link to="/" className="shrink-0">
-            <img
-              src={toAbsoluteUrl("/media/app/mini-logo.svg")}
-              className="h-[25px]"
-              alt="Logo"
-            />
-          </Link>
+        {/* LEFT SECTION */}
+        <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-4 lg:gap-5">
 
-          {mobileMode && (
-            <Sheet
-              open={isSidebarSheetOpen}
-              onOpenChange={setIsSidebarSheetOpen}
-            >
-              <SheetTrigger asChild>
-                <Button variant="ghost" size="sm" mode="icon">
-                  <Menu />
-                </Button>
-              </SheetTrigger>
+          {/* FAVORITES */}
+          <button
+            type="button"
+            aria-label="Favoris"
+            className="hidden shrink-0 items-center text-[#48566A] transition hover:text-[#202A44] lg:flex"
+          >
+            <Star size={19} />
+          </button>
 
-              <SheetContent
-                className="w-[275px] gap-0 p-0"
-                side="left"
-                close={false}
-              >
-                <SheetHeader className="space-y-0 p-0" />
-
-                <SheetBody className="overflow-y-auto p-0">
-                  <SidebarMenu />
-                </SheetBody>
-              </SheetContent>
-            </Sheet>
+          {/* BREADCRUMB */}
+          {pathname.startsWith("/bcd") && (
+            <div className="min-w-0 truncate text-xs text-[#48566A] sm:text-sm [&_*]:!text-[#48566A]">
+              <Breadcrumb />
+            </div>
           )}
+
         </div>
 
-        {/* Breadcrumb */}
-        <div>
-          {pathname.startsWith("/bcd") && <Breadcrumb />}
-        </div>
+        {/* RIGHT SECTION */}
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3 lg:gap-5">
 
-        {/* Right Header Actions */}
-        <div className="flex items-center gap-8">
+          {/* SEARCH */}
+          <div className="hidden h-9 min-w-0 items-center gap-2 rounded-xl border border-[#D5DCE8] bg-white px-3 transition focus-within:border-[#8795B5] md:flex md:w-36 lg:w-48">
+            <Search
+              size={16}
+              className="shrink-0 text-[#7B879C]"
+            />
 
-          {/* Notifications */}
+            <input
+              type="search"
+              placeholder="Rechercher"
+              className="w-full min-w-0 bg-transparent text-sm text-[#202A44] outline-none placeholder:text-[#98A2B3]"
+            />
+          </div>
+
+          {/* DISPLAY MODE */}
+          <button
+            type="button"
+            aria-label="Mode d'affichage"
+            className="flex shrink-0 items-center justify-center text-[#48566A] transition hover:text-[#202A44]"
+          >
+            <Sun size={18} className="sm:size-[19px]" />
+          </button>
+
+          {/* HISTORY */}
+          <button
+            type="button"
+            aria-label="Historique"
+            className="flex shrink-0 items-center justify-center text-[#48566A] transition hover:text-[#202A44]"
+          >
+            <History size={18} className="sm:size-[19px]" />
+          </button>
+
+          {/* NOTIFICATIONS */}
           <NotificationsSheet
             trigger={
               <button
                 type="button"
-                className="flex items-center gap-2 text-[#48566A] transition-colors hover:text-primary"
+                aria-label="Notifications"
+                className="relative flex shrink-0 items-center justify-center text-[#48566A] transition hover:text-[#202A44]"
               >
-                <Bell className="size-[17px]" />
+                <Bell size={18} className="sm:size-[19px]" />
 
-                <span className="text-[17px] font-semibold">
-                  7 non lues
-                </span>
+                <span className="absolute -right-1 -top-1 size-2 rounded-full bg-[#E56B6F]" />
               </button>
             }
           />
 
-          {/* Language */}
-          <button
-            type="button"
-            className="flex items-center gap-2 text-[#48566A] transition-colors hover:text-primary"
-          >
-            <Languages className="size-[17px]" />
+          {/* USER DROPDOWN */}
+          <UserDropdownMenu
+            trigger={
+              <button
+                type="button"
+                className="hidden shrink-0 items-center gap-2.5 rounded-lg px-2 py-1.5 text-left transition hover:bg-[#E8ECF4] sm:flex"
+              >
+                <div className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#E1E6F0] text-xs font-bold text-[#202A44]">
+                  MB
+                </div>
 
-            <span className="text-[16px] font-semibold">
-              FR
-            </span>
-          </button>
+                <div className="hidden min-w-0 flex-col leading-tight md:flex">
+                  <span className="truncate text-[13px] font-semibold text-[#202A44]">
+                    Meriem Ben Amor
+                  </span>
+
+                  <span className="truncate text-[11px] text-[#7B879C]">
+                    Administrateur régional · Sfax
+                  </span>
+                </div>
+              </button>
+            }
+          />
 
         </div>
       </Container>

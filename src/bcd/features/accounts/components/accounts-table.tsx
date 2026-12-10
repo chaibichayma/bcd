@@ -2,6 +2,8 @@
 import { DataTable } from "@/components/common/data-table";
 import type { DataTableColumn } from "@/components/common/data-table";
 import type { Account } from "../types/accounts.types";
+import { createTableActionColumns } from "../../../../components/common/table-action-columns";
+
 
 interface AccountsTableProps {
   columns: DataTableColumn<Account>[];
@@ -9,6 +11,8 @@ interface AccountsTableProps {
   selectedAccounts: number[];
   onToggleAll: () => void;
   onAccountClick?: (account: Account) => void;
+  onDeleteAccount?: (account: Account) => void;
+  onEditAccount?: (account: Account) => void;
   emptyMessage?: string;
 }
 
@@ -18,6 +22,8 @@ export function AccountsTable({
   selectedAccounts,
   onToggleAll,
   onAccountClick,
+  onDeleteAccount,
+  onEditAccount,
   emptyMessage = "Aucun compte trouvé.",
 }: AccountsTableProps) {
   const allSelected =
@@ -26,6 +32,7 @@ export function AccountsTable({
       selectedAccounts.includes(account.id)
     );
 
+  // COLONNE DE SÉLECTION
   const tableColumns = columns.map((column) =>
     column.key === "selection"
       ? {
@@ -44,10 +51,25 @@ export function AccountsTable({
       : column
   );
 
+  // COLONNES D'ACTIONS PERSONNALISÉES
+  const generatedActionColumns = createTableActionColumns<Account>({
+    onDelete: onDeleteAccount ?? (() => {}),
+    onEdit: onEditAccount ?? (() => {}),
+  });
+
+  // AFFICHER UNIQUEMENT LES ACTIONS DISPONIBLES
+  const actionColumns = generatedActionColumns.filter((column) => {
+    if (column.key === "delete") return Boolean(onDeleteAccount);
+    if (column.key === "edit") return Boolean(onEditAccount);
+    return false;
+  });
+
+  const finalColumns = [...tableColumns, ...actionColumns];
+
   return (
     <div className="w-full min-w-0 max-w-full">
       <DataTable
-        columns={tableColumns}
+        columns={finalColumns}
         data={accounts}
         getRowKey={(account) => account.id}
         onRowClick={onAccountClick}

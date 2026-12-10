@@ -26,12 +26,13 @@ export function AppointmentSettingsForm({
   onSave,
 }: AppointmentSettingsFormProps) {
   return (
-    <div className="space-y-6">
+    <div className="flex w-full min-w-0 max-w-full flex-col gap-5 sm:gap-6">
+
       {/* Contenu principal */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
+      <div className="grid w-full min-w-0 max-w-full grid-cols-1 items-start gap-5 sm:gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(280px,360px)]">
 
         {/* Colonne gauche : Paramètres */}
-        <div className="min-w-0 space-y-6">
+        <div className="flex w-full min-w-0 max-w-full flex-col gap-5 sm:gap-6">
           <AppointmentDeadlinesSection />
 
           <AppointmentRemindersSection />
@@ -40,33 +41,37 @@ export function AppointmentSettingsForm({
         </div>
 
         {/* Colonne droite : Checklist */}
-        <div className="min-w-0">
+        <div className="w-full min-w-0 max-w-full">
           <ChecklistCard
             title="Prêt à publier"
             items={publicationChecklist}
             footer={
-              <InfoNote
-                message={
-                  event.status === "published"
-                    ? `Publié le 1er octobre 2026${
-                        event.organizer
-                          ? ` par ${event.organizer}`
-                          : ""
-                      }. Chaque modification est en ligne dès l’enregistrement.`
-                    : "Cet événement n'est pas encore publié."
-                }
-                variant="default"
-              />
+              <div className="w-full min-w-0 break-words">
+                <InfoNote
+                  message={
+                    event.status === "published"
+                      ? `Publié le 1er octobre 2026${
+                          event.organizer
+                            ? ` par ${event.organizer}`
+                            : ""
+                        }. Chaque modification est en ligne dès l’enregistrement.`
+                      : "Cet événement n'est pas encore publié."
+                  }
+                  variant="default"
+                />
+              </div>
             }
           />
         </div>
       </div>
 
       {/* Barre de sauvegarde */}
-      <EventSaveBar
-        onCancel={onCancel ?? (() => {})}
-        onSave={onSave ?? (() => {})}
-      />
+      <div className="w-full min-w-0 max-w-full">
+        <EventSaveBar
+          onCancel={onCancel ?? (() => {})}
+          onSave={onSave ?? (() => {})}
+        />
+      </div>
     </div>
   );
 }
