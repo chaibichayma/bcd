@@ -296,15 +296,36 @@
 
 /* Desktop */
 
+/* Desktop */
 @media (min-width: 1025px) {
   .bcd-sidebar {
-    position: sticky;
-    top: 0;
+    position: relative;
+    top: auto;
+    left: auto;
+
     width: 290px;
     min-width: 290px;
-    height: 100vh;
+
+    height: auto;
     min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    align-self: stretch;
+
+    background: var(--bcd-sidebar-bg);
+    color: var(--bcd-sidebar-text);
+
     transform: none;
+    overflow: visible;
+  }
+
+  .bcd-sidebar-scroll {
+    flex: 0 0 auto;
+    min-height: auto;
+    overflow: visible;
+    background: var(--bcd-sidebar-bg);
   }
 }
 

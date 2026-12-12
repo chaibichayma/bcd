@@ -387,13 +387,13 @@ export default function AjouterModifierEvent() {
         {/* ACTIONS */}
         <div className="flex flex-col-reverse justify-end gap-3 sm:flex-row">
 
-          <button
-            type="button"
-            onClick={handleCancel}
-            className="min-h-[48px] rounded-lg border border-gray-300 bg-white px-6 py-3 text-sm font-semibold text-gray-700 transition hover:bg-gray-50"
-          >
-            Annuler
-          </button>
+          <AppButton
+  type="button"
+  variant="outline-blue"
+  label="Annuler"
+  onClick={handleCancel}
+  className="min-h-[48px] rounded-lg px-6 py-3 text-sm font-semibold"
+/>
 
           <AppButton
             type="submit"

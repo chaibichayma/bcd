@@ -3,7 +3,6 @@ import { useMemo, useState } from "react";
 import { Plus } from "lucide-react";
 
 import { PageHeader } from "@/components/common/page-header";
-import { WhiteCard } from "@/components/common/white-card";
 import { AppButton } from "@/components/common/app-button";
 import { FilterTabs } from "@/components/common/filter-tabs";
 import { Pagination } from "@/components/common/pagination";
@@ -19,6 +18,7 @@ import type {
   ReferentialItem,
   ReferentialTabValue,
 } from "../types/referentials.types";
+import { ReferentialForm } from "./ReferentialForm";
 
 export function ReferentialsPage() {
   const [activeTab, setActiveTab] =
@@ -29,9 +29,72 @@ export function ReferentialsPage() {
 
   const [currentPage, setCurrentPage] = useState(1);
 
+  // MODE DU FORMULAIRE
+  const [formMode, setFormMode] =
+    useState<"create" | "edit" | null>(null);
+
+  const [editingItem, setEditingItem] =
+    useState<ReferentialItem | null>(null);
+
   const pageSize = 6;
 
-  // FILTRAGE DES RÉFÉRENTIELS
+  // NOM DU RÉFÉRENTIEL ACTUEL
+  const currentTabLabel =
+    referentialTabs.find((tab) => tab.value === activeTab)?.label ??
+    "Référentiels";
+
+  // AJOUTER
+  const handleAddSection = () => {
+    setEditingItem(null);
+    setFormMode("create");
+  };
+
+  // MODIFIER
+  const handleEdit = (item: ReferentialItem) => {
+    setEditingItem(item);
+    setFormMode("edit");
+  };
+
+  // SUPPRIMER
+  const handleDelete = (item: ReferentialItem) => {
+    setItems((previous) =>
+      previous.filter((current) => current.id !== item.id)
+    );
+  };
+
+  // ACTIVER OU DÉSACTIVER
+  const handleToggle = (id: number, active: boolean) => {
+    setItems((previous) =>
+      previous.map((item) =>
+        item.id === id ? { ...item, active } : item
+      )
+    );
+  };
+
+  // ENREGISTRER
+  const handleSave = (savedItem: ReferentialItem) => {
+    if (formMode === "edit") {
+      setItems((previous) =>
+        previous.map((item) =>
+          item.id === savedItem.id ? savedItem : item
+        )
+      );
+    } else {
+      setItems((previous) => [savedItem, ...previous]);
+    }
+
+    setFormMode(null);
+    setEditingItem(null);
+    setCurrentPage(1);
+  };
+
+  // ANNULER
+  const handleCancel = () => {
+    setFormMode(null);
+    setEditingItem(null);
+  };
+
+  // FILTRAGE
   const filteredItems = useMemo(() => {
     if (activeTab === "structure-types") {
       return items;
@@ -63,26 +126,20 @@ export function ReferentialsPage() {
     setCurrentPage(1);
   };
 
-  // ACTIVER OU DÉSACTIVER UN RÉFÉRENTIEL
-  const handleToggle = (id: number, active: boolean) => {
-    setItems((previousItems) =>
-      previousItems.map((item) =>
-        item.id === id ? { ...item, active } : item
-      )
+  // AFFICHER LE FORMULAIRE
+  if (formMode !== null) {
+    return (
+      <ReferentialForm
+        item={formMode === "edit" ? editingItem : null}
+        tabLabel={currentTabLabel}
+        onSave={handleSave}
+        onCancel={handleCancel}
+      />
     );
-  };
-
-  // AJOUTER UNE SECTION
-  const handleAddSection = () => {
-    console.log(
-      "Ajouter une nouvelle valeur au référentiel :",
-      activeTab
-    );
-  };
+  }
 
   return (
     <div className="w-full min-w-0 space-y-5 p-3 sm:space-y-6 sm:p-4 md:p-6">
-
       {/* EN-TÊTE */}
       <div className="flex w-full min-w-0 flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div className="w-full min-w-0 flex-1">
@@ -96,7 +153,7 @@ export function ReferentialsPage() {
         <div className="w-full min-w-0 sm:w-auto">
           <AppButton
             variant="primary"
-            label="Ajouter un secteur"
+            label={`Ajouter ${activeTab === "structure-types" ? "un secteur" : "une valeur"}`}
             icon={<Plus size={20} />}
             onClick={handleAddSection}
             className="h-10 w-full px-4 text-sm sm:h-12 sm:w-auto sm:px-5 sm:text-base lg:h-[60px] lg:px-6 lg:text-lg"
@@ -115,15 +172,15 @@ export function ReferentialsPage() {
         />
       </div>
 
-      {/* RÉSULTATS */}
+      {/* TABLEAU */}
       <div className="grid w-full min-w-0 grid-cols-1 gap-4">
-
-        {/* TABLEAU */}
         <section className="w-full min-w-0 overflow-hidden rounded-2xl border border-[#DDE3ED] bg-white shadow-sm">
           <div className="w-full min-w-0 overflow-x-auto">
             <ReferentialsTable
               data={paginatedItems}
               onToggle={handleToggle}
+              onDelete={handleDelete}
+              onEdit={handleEdit}
             />
           </div>
 

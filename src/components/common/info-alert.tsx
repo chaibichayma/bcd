@@ -14,7 +14,8 @@ export type AlertType = "info" | "success" | "warning" | "danger";
 interface InfoAlertProps {
   type?: AlertType;
   icon?: ReactNode;
-  description: ReactNode;
+  description?: ReactNode;
+  children?: ReactNode;
   className?: string;
 }
 
@@ -36,13 +37,14 @@ export function InfoAlert({
   type = "info",
   icon,
   description,
+  children,
   className,
 }: InfoAlertProps) {
   return (
     <div
       role="alert"
       className={cn(
-        "flex items-center gap-3 rounded-xl px-5 py-4",
+        "flex w-full min-w-0 items-center gap-3 rounded-xl px-5 py-4",
         alertStyles[type],
         className
       )}
@@ -51,10 +53,9 @@ export function InfoAlert({
         {icon ?? defaultIcons[type]}
       </span>
 
-      <p className="text-base leading-relaxed">
-        {description}
-      </p>
+      <div className="min-w-0 flex-1 text-base leading-relaxed">
+        {children ?? description}
+      </div>
     </div>
   );
 }
-

@@ -189,7 +189,7 @@ export default function AjouterModifierDemande() {
                 { label: "Structure", value: "structure" },
               ]}
             />
-
+           <div className="md:col-span-2">
             {formData.iconType === "person" && (
               <InputField
                 label="Initiales"
@@ -199,21 +199,20 @@ export default function AjouterModifierDemande() {
                 onChange={(e) => updateField("initials", e.target.value)}
               />
             )}
-
+             </div>
           </div>
         </section>
 
         {/* ACTIONS */}
         <div className="flex flex-col-reverse justify-end gap-3 sm:flex-row">
 
-          <button
-            type="button"
-            onClick={() => navigate("/bcd/requests")}
-            className="min-h-[48px] rounded-lg border border-gray-300 bg-white px-6 py-3 text-sm font-semibold text-gray-700 transition hover:bg-gray-50"
-          >
-            Annuler
-          </button>
-
+          <AppButton
+  type="button"
+  variant="outline-blue"
+  label="Annuler"
+  onClick={() => navigate("/bcd/requests")}
+  className="min-h-[48px] rounded-lg px-6 py-3 text-sm font-semibold"
+/>
           <AppButton
             type="submit"
             variant="primary"

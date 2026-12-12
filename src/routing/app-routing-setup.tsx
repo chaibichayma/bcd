@@ -66,6 +66,14 @@ import { AdministratorsPage } from '../bcd/features/administrateurs/pages/admini
 import AjouterModifierCompte from '../bcd/features/accounts/pages/ajouter-modifier-compte';
 import AjouterModifierDemande from '../bcd/features/requests/types/AjouterModifierDemande';
 import AjouterModifierEvent from '../bcd/features/events/pages/AjouterModifierEvent';
+import NotificationsPage from '../bcd/features/notifications/pages/NotificationsPage';
+import ActivityPage from '../bcd/features/journal_activite/pages/ActivityPage';
+import FixedPagesPage from '../bcd/features/pages_fixes/pages/FixedPagesPage';
+import SettingsPage from '../bcd/features/settings/pages/SettingsPage';
+import AccountFormPage from '../bcd/features/accounts/pages/AccountFormPage';
+import NewsFormPage from '../bcd/features/news/pages/NewsFormPage';
+import NewFixedPagePage from '../bcd/features/pages_fixes/pages/NewFixedPagePage';
+import { NewContactMessagePage } from '../bcd/features/member-content/pages/NewContactMessagePage';
 
 export function AppRoutingSetup() {
   return (
@@ -182,6 +190,68 @@ export function AppRoutingSetup() {
 <Route
   path="/bcd/events/networking/:id/edit"
   element={<AjouterModifierEvent />}
+/>
+
+<Route
+  path="/bcd/notifications"
+  element={<NotificationsPage />}
+/>
+
+<Route
+  path="/bcd/activity"
+  element={<ActivityPage />}
+/>
+
+<Route
+  path="/bcd/pages"
+  element={<FixedPagesPage />}
+/>
+
+<Route
+  path="/bcd/settings/general"
+  element={<SettingsPage />}
+/>
+
+<Route
+  path="/bcd/accounts/create"
+  element={<AccountFormPage />}
+/>
+
+<Route
+  path="/bcd/accounts/:id/edit"
+  element={<AccountFormPage />}
+/>
+
+{/* ACTUALITÉS */}
+<Route
+  path="/bcd/news/create"
+  element={<NewsFormPage />}
+/>
+
+<Route
+  path="/bcd/news/:id/edit"
+  element={<NewsFormPage />}
+/>
+
+{/* RESSOURCES */}
+<Route
+  path="/bcd/resources/create"
+  element={<NewsFormPage />}
+/>
+
+<Route
+  path="/bcd/resources/:id/edit"
+  element={<NewsFormPage />}
+/>
+
+<Route
+  path="/bcd/pages/new"
+  element={<NewFixedPagePage />}
+/>
+
+<Route
+  path="/bcd/messages/new"
+  element={<NewContactMessagePage />}
 />
 
         </Route>

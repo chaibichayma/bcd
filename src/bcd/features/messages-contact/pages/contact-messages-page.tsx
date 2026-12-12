@@ -1,6 +1,6 @@
-
+import { useNavigate } from "react-router-dom";
 import { useMemo, useState } from "react";
-
+import { createTableActionColumns } from "@/components/common/table-action-columns";
 import { PageHeader } from "@/components/common/page-header";
 import { FilterTabs } from "@/components/common/filter-tabs";
 import { Filters } from "@/components/common/filters";
@@ -11,7 +11,7 @@ import { StatusBadge } from "@/components/common/status-badge";
 import type { StatusType } from "@/components/common/status-badge";
 import { Pagination } from "@/components/common/pagination";
 import { AppButton } from "@/components/common/app-button";
-
+import { ConfirmationDialog } from "@/components/common/confirmation-dialog";
 import { ContactMessageDetail } from "../components/contact-message-detail";
 import { ContactMessageTracking } from "../components/contact-message-tracking";
 
@@ -23,6 +23,7 @@ import type {
   ContactMessageStatus,
   ContactMessageHistory,
 } from "../types/contact-messages.types";
+import { Plus } from "lucide-react";
 
 // ONGLETS
 const tabs: { label: string; value: ContactMessageTab }[] = [
@@ -84,6 +85,7 @@ export function ContactMessagesPage() {
     useState<ContactMessageTab>("pending");
 
   const [search, setSearch] = useState<string>("");
+  const navigate = useNavigate();
   const [selectedObject, setSelectedObject] = useState<string>("all");
   const [selectedAssignee, setSelectedAssignee] =
     useState<string>("all");
@@ -93,6 +95,12 @@ export function ContactMessagesPage() {
 
   const [selectedMessageId, setSelectedMessageId] =
     useState<number | null>(null);
+
+  const [selectedMessageToDelete, setSelectedMessageToDelete] =
+  useState<ContactMessage | null>(null);
+
+const [isDeleteDialogOpen, setIsDeleteDialogOpen] =
+  useState(false);
 
   const pageSize = 5;
 
@@ -292,6 +300,47 @@ export function ContactMessagesPage() {
     },
   ];
 
+  const handleDeleteMessage = (message: ContactMessage): void => {
+  setSelectedMessageToDelete(message);
+  setIsDeleteDialogOpen(true);
+};
+
+const handleConfirmDelete = (): void => {
+  if (!selectedMessageToDelete) return;
+
+  setMessages((previous) =>
+    previous.filter(
+      (message) => message.id !== selectedMessageToDelete.id
+    )
+  );
+
+  if (selectedMessageId === selectedMessageToDelete.id) {
+    setSelectedMessageId(null);
+  }
+
+  setSelectedMessageToDelete(null);
+  setIsDeleteDialogOpen(false);
+};
+
+const handleCloseDeleteDialog = (): void => {
+  setSelectedMessageToDelete(null);
+  setIsDeleteDialogOpen(false);
+};
+
+const handleEditMessage = (message: ContactMessage): void => {
+  navigate("/bcd/messages/new", {
+    state: {
+      mode: "edit",
+      message,
+    },
+  });
+};
+
+const actionColumns = createTableActionColumns<ContactMessage>({
+  onDelete: handleDeleteMessage,
+  onEdit: handleEditMessage,
+});
+
   // COLONNES DU TABLEAU
   const columns: DataTableColumn<ContactMessage>[] = [
     {
@@ -378,6 +427,8 @@ export function ContactMessagesPage() {
         />
       ),
     },
+
+    ...actionColumns,
   ];
 
   return (
@@ -389,6 +440,19 @@ export function ContactMessagesPage() {
           <PageHeader
             title="Messages de contact"
             description="Les messages envoyés depuis le formulaire de contact du site, et ceux adressés aux organisateurs d’événements relayés par BCD."
+            actions={
+          <AppButton
+            variant="primary"
+            label="Créer un message"
+            icon={<Plus size={21} />}
+            onClick={() =>
+  navigate("/bcd/messages/new", {
+    state: { mode: "create" },
+  })
+}
+            className="h-[50px] whitespace-nowrap px-7 text-xl"
+          />
+        }
           />
         </div>
 
@@ -505,6 +569,24 @@ export function ContactMessagesPage() {
           </div>
         </div>
       )}
+
+      <ConfirmationDialog
+  open={isDeleteDialogOpen}
+  onClose={handleCloseDeleteDialog}
+  onConfirm={handleConfirmDelete}
+  title="Confirmer la suppression"
+  description={
+    <>
+      Êtes-vous sûre de vouloir supprimer le message de{" "}
+      <strong>{selectedMessageToDelete?.sender}</strong> ayant pour objet{" "}
+      <strong>{selectedMessageToDelete?.subject}</strong> ?
+      Cette action est irréversible.
+    </>
+  }
+  confirmLabel="Confirmer la suppression"
+  cancelLabel="Annuler"
+  variant="danger"
+/>
     </div>
   );
 }

@@ -1,5 +1,7 @@
 
 import { useMemo, useState } from "react";
+import { createTableActionColumns } from "@/components/common/table-action-columns";
+import { ConfirmationDialog } from "@/components/common/confirmation-dialog";
 import {
   Plus,
   List,
@@ -90,6 +92,10 @@ export function NewsPage({
   const [language, setLanguage] = useState("all");
   const [currentPage, setCurrentPage] = useState(1);
 
+  const [selectedNews, setSelectedNews] = useState<NewsItem | null>(null);
+
+  const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
+
   const navigate = useNavigate();
 
   // FILTRAGE DES ACTUALITÉS
@@ -178,6 +184,44 @@ export function NewsPage({
     }
   };
 
+  // MODIFIER UNE ACTUALITÉ OU UNE RESSOURCE
+const handleEditItem = (item: NewsItem) => {
+  const isResource = item.category !== "news";
+
+  navigate(
+    isResource
+      ? `/bcd/resources/${item.id}/edit`
+      : `/bcd/news/${item.id}/edit`,
+    {
+      state: { item },
+    }
+  );
+};
+
+// OUVRIR LA CONFIRMATION DE SUPPRESSION
+const handleDeleteItem = (item: NewsItem) => {
+  setSelectedNews(item);
+  setIsDeleteDialogOpen(true);
+};
+
+// CONFIRMER LA SUPPRESSION
+const handleConfirmDelete = () => {
+  if (!selectedNews) return;
+
+  console.log("Élément à supprimer :", selectedNews);
+
+  // À connecter au backend.
+
+  setSelectedNews(null);
+  setIsDeleteDialogOpen(false);
+};
+
+// ANNULER LA SUPPRESSION
+const handleCloseDeleteDialog = () => {
+  setSelectedNews(null);
+  setIsDeleteDialogOpen(false);
+};
+
   // COLONNES DU TABLEAU
   const columns: DataTableColumn<NewsItem>[] = [
     {
@@ -237,22 +281,10 @@ export function NewsPage({
         </span>
       ),
     },
-    {
-      key: "actions",
-      header: "",
-      align: "center",
-      className: "w-[70px]",
-      render: (item: NewsItem) => (
-        <button
-          type="button"
-          onClick={() => handleOpenNews(item)}
-          aria-label={`Ouvrir les actions pour ${item.title}`}
-          className="rounded-lg p-2 text-[#667085] transition-colors hover:bg-[#EEF1F6] hover:text-[#303A75]"
-        >
-          <List size={21} />
-        </button>
-      ),
-    },
+    ...createTableActionColumns<NewsItem>({
+  onDelete: handleDeleteItem,
+  onEdit: handleEditItem,
+}),
   ];
 
   return (
@@ -358,6 +390,23 @@ export function NewsPage({
           </p>
         </div>
       )}
+
+      <ConfirmationDialog
+  open={isDeleteDialogOpen}
+  onClose={handleCloseDeleteDialog}
+  onConfirm={handleConfirmDelete}
+  title="Confirmer la suppression"
+  description={
+    <>
+      Êtes-vous sûre de vouloir supprimer{" "}
+      <strong>{selectedNews?.title}</strong> ?
+      Cette action est irréversible.
+    </>
+  }
+  confirmLabel="Confirmer la suppression"
+  cancelLabel="Annuler"
+  variant="danger"
+/>
     </div>
   );
 }

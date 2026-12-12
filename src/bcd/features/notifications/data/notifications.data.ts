@@ -1,0 +1,68 @@
+
+import type { Notification } from "../types/notifications.types";
+
+export const initialNotifications: Notification[] = [
+  {
+    id: 1,
+    title: "Nouvelle demande de vérification : Ella Fitzgerald",
+    category: "accounts",
+    date: "Il y a 12 min",
+    icon: "account",
+    isRead: false,
+    target: "/bcd/requests",
+  },
+  {
+    id: 2,
+    title: "Forum Agroalimentaire Méditerranée : 6 nouvelles inscriptions à valider",
+    category: "events",
+    date: "Il y a 40 min",
+    icon: "event",
+    isRead: false,
+    target: "/bcd/events/networking",
+  },
+  {
+    id: 3,
+    title: "Tassili Matériaux n'a plus d'administrateur",
+    category: "accounts",
+    date: "Il y a 3 h",
+    icon: "structure",
+    isRead: false,
+    target: "/bcd/accounts",
+  },
+  {
+    id: 4,
+    title: "Demande d'organisation d'événement : Office méditerranéen des PME",
+    category: "events",
+    date: "Hier, 17 h 20",
+    icon: "announcement",
+    isRead: false,
+    target: "/bcd/events/requests",
+  },
+  {
+    id: 5,
+    title: "Atlas Logistique a publié une opportunité",
+    category: "contents",
+    date: "Hier, 11 h 02",
+    icon: "content",
+    isRead: false,
+    target: "/bcd/content",
+  },
+  {
+    id: 6,
+    title: "Complément reçu pour la vérification d’Helios Énergie",
+    category: "accounts",
+    date: "Hier, 9 h 15",
+    icon: "reminder",
+    isRead: false,
+    target: "/bcd/requests",
+  },
+  {
+    id: 7,
+    title: "Les inscriptions aux Rencontres des PME exportatrices sont ouvertes",
+    category: "events",
+    date: "Hier, 8 h 30",
+    icon: "event",
+    isRead: false,
+    target: "/bcd/events/networking",
+  },
+];

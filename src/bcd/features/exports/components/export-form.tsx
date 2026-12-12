@@ -67,16 +67,16 @@ export function ExportForm({
 
         {/* Informations sur les filtres */}
         <InfoAlert
-          variant="info"
-          icon={<Filter className="h-5 w-5" />}
-        >
-          Filtres repris de l’écran Comptes :{" "}
-          <strong>
-            inscription dans les 30 derniers jours
-          </strong>
-          {" · "}
-          {filteredCount.toLocaleString("fr-FR")} lignes
-        </InfoAlert>
+  variant="info"
+  icon={<Filter className="h-5 w-5 shrink-0" />}
+>
+  <div className="min-w-0 text-base leading-6">
+    Filtres repris de l’écran Comptes :{" "}
+    <strong>inscription dans les 30 derniers jours</strong>
+    {" · "}
+    {filteredCount.toLocaleString("fr-FR")} lignes
+  </div>
+</InfoAlert>
 
         {/* Inclusion des champs privés */}
         <ToggleField

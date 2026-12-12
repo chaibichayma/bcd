@@ -1,11 +1,16 @@
+
 import type { NavigationGroup } from "@/bcd/config/navigation.types";
 import { SidebarItem } from "./SidebarItem";
 
 interface SidebarGroupProps {
   group: NavigationGroup;
+  onNavigate?: () => void;
 }
 
-export function SidebarGroup({ group }: SidebarGroupProps) {
+export function SidebarGroup({
+  group,
+  onNavigate,
+}: SidebarGroupProps) {
   return (
     <section className="bcd-sidebar-group">
       <h3 className="bcd-sidebar-group-title">
@@ -14,7 +19,11 @@ export function SidebarGroup({ group }: SidebarGroupProps) {
 
       <div className="bcd-sidebar-group-items">
         {group.items.map((item) => (
-          <SidebarItem key={item.path} item={item} />
+          <SidebarItem
+            key={item.path}
+            item={item}
+            onNavigate={onNavigate}
+          />
         ))}
       </div>
     </section>

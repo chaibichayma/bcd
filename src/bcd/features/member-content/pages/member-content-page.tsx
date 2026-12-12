@@ -1,7 +1,8 @@
 
 import { useMemo, useState } from "react";
 import type { ReactNode } from "react";
-
+import { createTableActionColumns } from "@/components/common/table-action-columns";
+import { ConfirmationDialog } from "@/components/common/confirmation-dialog";
 import {
   Hourglass,
   Building2,
@@ -13,6 +14,7 @@ import {
   Pencil,
   Check,
   X,
+  Plus,
 } from "lucide-react";
 
 import { PageHeader } from "@/components/common/page-header";
@@ -42,6 +44,7 @@ import type {
   MemberContentTab,
   RequestType,
 } from "../types/member-content.types";
+import { MemberContentForm } from "../components/member-content-form";
 
 const pageSize = 6;
 
@@ -119,6 +122,18 @@ export function MemberContentPage() {
   const [search, setSearch] = useState<string>("");
   const [category, setCategory] = useState<string>("all");
   const [requestType, setRequestType] = useState<string>("all");
+
+  const [formMode, setFormMode] = useState<"create" | "edit" | null>(null);
+
+const [editingContent, setEditingContent] =
+  useState<MemberContent | null>(null);
+
+
+  const [selectedContent, setSelectedContent] =
+  useState<MemberContent | null>(null);
+
+  const [isDeleteDialogOpen, setIsDeleteDialogOpen] =
+  useState(false);
 
   const [selectedIds, setSelectedIds] = useState<number[]>([]);
   const [currentPage, setCurrentPage] = useState<number>(1);
@@ -206,6 +221,57 @@ export function MemberContentPage() {
   const handleReject = (id: number) => {
     console.log("Refuser le contenu :", id);
   };
+
+  // CLIC SUR AJOUTER
+const handleCreate = () => {
+  setEditingContent(null);
+  setFormMode("create");
+};
+
+// CLIC SUR MODIFIER
+const handleEdit = (content: MemberContent) => {
+  setEditingContent(content);
+  setFormMode("edit");
+};
+
+  const handleDelete = (content: MemberContent) => {
+  setSelectedContent(content);
+  setIsDeleteDialogOpen(true);
+};
+
+const handleConfirmDelete = () => {
+  if (!selectedContent) return;
+
+  setContents((previous) =>
+    previous.filter((content) => content.id !== selectedContent.id)
+  );
+
+  setSelectedIds((previous) =>
+    previous.filter((id) => id !== selectedContent.id)
+  );
+
+  setSelectedContent(null);
+  setIsDeleteDialogOpen(false);
+};
+
+const handleSaveContent = (savedContent: MemberContent) => {
+  if (formMode === "edit") {
+    setContents((previous) =>
+      previous.map((content) =>
+        content.id === savedContent.id ? savedContent : content
+      )
+    );
+  } else {
+    setContents((previous) => [savedContent, ...previous]);
+  }
+
+  setFormMode(null);
+  setEditingContent(null);
+  setCurrentPage(1);
+};
+
+
+
 
   const resetPage = () => {
     setCurrentPage(1);
@@ -321,8 +387,24 @@ export function MemberContentPage() {
         </div>
       ),
     },
-  ];
 
+     ...createTableActionColumns<MemberContent>({
+    onDelete: handleDelete,
+    onEdit: handleEdit,
+  }),
+  ];
+if (formMode !== null) {
+  return (
+    <MemberContentForm
+      content={formMode === "edit" ? editingContent : null}
+      onSave={handleSaveContent}
+      onCancel={() => {
+        setFormMode(null);
+        setEditingContent(null);
+      }}
+    />
+  );
+}
   return (
     <div className="w-full min-w-0 space-y-5 p-3 sm:space-y-6 sm:p-4 md:p-6">
 
@@ -331,6 +413,15 @@ export function MemberContentPage() {
         <PageHeader
           title="Contenus des membres"
           description="Produits et services, opportunités et événements Agenda sont validés avant leur mise en ligne, et chaque modification repasse par vous. Les fiches de structures et d’experts sont en ligne dès l’inscription, contrôlées après coup. Vous pouvez modifier, masquer ou supprimer tout contenu, avec un motif communiqué à son auteur."
+          actions={
+          <AppButton
+  variant="primary"
+  label="Créer un contenu"
+  icon={<Plus size={21} />}
+  onClick={handleCreate}
+  className="h-[50px] whitespace-nowrap px-7 text-xl"
+/>
+        }
         />
       </div>
 
@@ -428,6 +519,26 @@ export function MemberContentPage() {
           </p>
         </div>
       )}
+
+      <ConfirmationDialog
+  open={isDeleteDialogOpen}
+  onClose={() => {
+    setIsDeleteDialogOpen(false);
+    setSelectedContent(null);
+  }}
+  onConfirm={handleConfirmDelete}
+  title="Confirmer la suppression"
+  description={
+    <>
+      Êtes-vous sûre de vouloir supprimer le contenu{" "}
+      <strong>{selectedContent?.title}</strong> ?
+      Cette action est irréversible.
+    </>
+  }
+  confirmLabel="Confirmer la suppression"
+  cancelLabel="Annuler"
+  variant="danger"
+/>
     </div>
   );
 }

@@ -232,11 +232,6 @@ export function StructuresTable({
           title={`Désigner un administrateur pour ${selectedStructure.name}`}
           description={
             <div className="flex flex-col gap-3">
-              <p>
-                Choisissez parmi les membres encore rattachés.
-                La personne est prévenue par email ; la structure
-                quitte le compte de service.
-              </p>
 
               <div
                 role="radiogroup"

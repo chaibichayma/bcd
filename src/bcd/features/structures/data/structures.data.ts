@@ -38,18 +38,6 @@ export const orphanStructures: OrphanStructure[] = [
         role: "Responsable export",
         attachedSince: "févr. 2026",
       },
-      {
-        id: 3,
-        name: "Bob Marli",
-        role: "Technicien",
-        attachedSince: "août 2026",
-      },
-      {
-        id: 4,
-        name: "Gloria Gaynor",
-        role: "Assistante",
-        attachedSince: "oct. 2026",
-      },
     ],
   },
   {

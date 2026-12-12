@@ -11,6 +11,7 @@ import {
 
 interface ConfirmationDialogProps {
   open: boolean;
+  children?: ReactNode;
   onClose: () => void;
   onConfirm: (data: {
     reason: string;
@@ -47,6 +48,7 @@ export function ConfirmationDialog({
   open,
   onClose,
   onConfirm,
+  children,
   title,
   description,
   icon,
@@ -115,117 +117,71 @@ export function ConfirmationDialog({
       }}
     >
       <form
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="confirmation-dialog-title"
-        onSubmit={handleSubmit}
-        className="w-full max-w-[650px] rounded-[24px] bg-white p-6 shadow-2xl sm:p-9"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="confirmation-dialog-title"
+  onSubmit={handleSubmit}
+  className="flex max-h-[98vh] w-full max-w-[620px] flex-col overflow-hidden rounded-[24px] bg-white shadow-2xl"
+>
+  {/* HEADER FIXE */}
+  <div className="shrink-0 px-5 pt-5 sm:px-7 sm:pt-7">
+    <div className="flex items-center gap-4">
+      {icon && (
+        <div className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-[#FFF5DF] text-[#946200]">
+          {icon}
+        </div>
+      )}
+
+      <h2
+        id="confirmation-dialog-title"
+        className="text-2xl font-bold leading-tight text-[#202A44]"
       >
-        {/* Header */}
-        <div className="mb-3 flex items-center gap-4">
-          {icon && (
-            <div className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-[#FFF5DF] text-[#946200]">
-              {icon}
-            </div>
-          )}
+        {title}
+      </h2>
+    </div>
 
-          <h2
-            id="confirmation-dialog-title"
-            className="text-2xl font-bold leading-tight text-[#202A44]"
-          >
-            {title}
-          </h2>
-        </div>
+    {description && (
+      <div className="mt-4 text-lg leading-8 text-[#596579]">
+        {description}
+      </div>
+    )}
+  </div>
 
-        {/* Description */}
-        {description && (
-          <div className="mb-5 text-lg leading-8 text-[#596579]">
-            {description}
-          </div>
-        )}
+  {/* CONTENU AVEC SCROLL INTÉRIEUR */}
+  <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-5 sm:px-7">
+    {children}
 
-        {/* Nom de confirmation */}
-        {requireName && (
-          <div className="mb-5">
-            <label className="mb-2 block text-lg font-semibold text-[#202A44]">
-              {nameLabel}
-            </label>
+    {!children && requireName && (
+      <div className="mb-5">
+        {/* Garde ici ton champ Nom de confirmation */}
+      </div>
+    )}
 
-            <input
-              type="text"
-              value={confirmationName}
-              onChange={(event) =>
-                setConfirmationName(event.target.value)
-              }
-              placeholder={namePlaceholder}
-              className="h-[60px] w-full rounded-lg border border-[#D0D5DD] px-4 text-lg outline-none focus:border-[#303A75]"
-            />
-          </div>
-        )}
+    {/* Garde ici ton bloc Motif type */}
 
-        {/* Motif type */}
-        {reasonTypeOptions.length > 0 && (
-          <div className="mb-5">
-            <SelectField
-              label={reasonTypeLabel}
-              value={reasonType}
-              options={reasonTypeOptions}
-              onChange={setReasonType}
-              placeholder="Sélectionner un motif"
-            />
-          </div>
-        )}
+    {/* Garde ici ton bloc Message / Motif */}
+  </div>
 
-        {/* Message / Motif */}
-        {requireReason && (
-          <div className="mb-6">
-            {useInternalNote || reasonTypeOptions.length > 0 ? (
-              <InternalNote
-                label={messageLabel}
-                value={reason}
-                onChange={setReason}
-                placeholder={reasonPlaceholder}
-                rows={5}
-              />
-            ) : (
-              <>
-                <label className="mb-2 block text-lg font-semibold text-[#202A44]">
-                  {reasonLabel}
-                  <span className="ml-1 text-red-600">*</span>
-                </label>
+  {/* FOOTER FIXE */}
+  <div className="flex shrink-0 flex-wrap justify-end gap-3 border-t border-[#DDE3ED] bg-white px-5 py-4 sm:px-7">
+    <AppButton
+      type="button"
+      variant="outline-blue"
+      label={cancelLabel}
+      onClick={handleClose}
+      className="h-12 min-w-[115px] text-base"
+    />
 
-                <textarea
-                  value={reason}
-                  onChange={(event) => setReason(event.target.value)}
-                  placeholder={reasonPlaceholder}
-                  rows={5}
-                  className="w-full resize-y rounded-lg border border-[#D0D5DD] p-4 text-lg outline-none focus:border-[#303A75]"
-                />
-              </>
-            )}
-          </div>
-        )}
-
-        {/* Actions */}
-        <div className="flex flex-wrap justify-end gap-3 pt-2">
-          <AppButton
-            type="button"
-            variant="outline-blue"
-            label={cancelLabel}
-            onClick={handleClose}
-            className="h-[61px] min-w-[125px] text-base"
-          />
-
-          <AppButton
-            type="submit"
-            variant={variant === "danger" ? "danger" : "primary"}
-            label={confirmLabel}
-            icon={icon}
-            disabled={!canConfirm}
-            className="h-[61px] min-w-[220px] text-base"
-          />
-        </div>
-      </form>
+    <AppButton
+      type="submit"
+      variant={variant === "danger" ? "danger" : "primary"}
+      label={confirmLabel}
+      icon={icon}
+      disabled={!canConfirm}
+      className="h-12 min-w-[200px] text-base"
+    />
+  </div>
+</form>
     </div>
   );
 }

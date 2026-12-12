@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Building2, List, Plus, UserRound } from "lucide-react";
 import { useNavigate } from "react-router";
-
+import { ConfirmationDialog } from "@/components/common/confirmation-dialog";
 import { PageHeader } from "@/components/common/page-header";
 import { FilterTabs } from "@/components/common/filter-tabs";
 import { Filters } from "@/components/common/filters";
@@ -25,6 +25,8 @@ export default function RequestsPage() {
 
   const [isLoading, setIsLoading] = useState(true);
   const [hasError, setHasError] = useState(false);
+  const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
+  const [selectedRequest, setSelectedRequest] = useState<Request | null>(null);
 
   // CHARGEMENT INITIAL
   useEffect(() => {
@@ -41,9 +43,29 @@ export default function RequestsPage() {
   };
 
   // SUPPRIMER UNE DEMANDE
-  const handleDeleteRequest = (request: Request) => {
-    console.log("Supprimer la demande :", request);
-  };
+  // OUVRIR LA CONFIRMATION DE SUPPRESSION
+const handleDeleteRequest = (request: Request) => {
+  setSelectedRequest(request);
+  setIsDeleteDialogOpen(true);
+};
+
+// CONFIRMER LA SUPPRESSION
+const handleConfirmDelete = () => {
+  if (!selectedRequest) return;
+
+  console.log("Supprimer la demande :", selectedRequest);
+
+  // À connecter au backend
+
+  setSelectedRequest(null);
+  setIsDeleteDialogOpen(false);
+};
+
+// FERMER LA CONFIRMATION
+const handleCloseDeleteDialog = () => {
+  setSelectedRequest(null);
+  setIsDeleteDialogOpen(false);
+};
 
   // MODIFIER UNE DEMANDE
   // MODIFIER UNE DEMANDE
@@ -263,6 +285,26 @@ const handleCreateDemande = () => {
           onAction={handleReset}
         />
       )}
+
+      {/* CONFIRMATION DE SUPPRESSION */}
+<ConfirmationDialog
+  open={isDeleteDialogOpen}
+  onClose={handleCloseDeleteDialog}
+  onConfirm={handleConfirmDelete}
+  title="Confirmer la suppression"
+  description={
+    <>
+      Êtes-vous sûre de vouloir supprimer la demande de{" "}
+      <strong className="font-semibold text-[#202943]">
+        {selectedRequest?.name}
+      </strong>
+      ? Cette action est irréversible.
+    </>
+  }
+  confirmLabel="Supprimer la demande"
+  cancelLabel="Annuler"
+  variant="danger"
+/>
     </div>
   );
 }

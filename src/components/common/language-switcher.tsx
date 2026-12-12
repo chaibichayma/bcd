@@ -24,7 +24,9 @@ export function LanguageSwitcher({
       role="group"
       aria-label="Choisir la langue"
       className={cn(
-        "inline-flex items-center rounded-xl bg-[#E9ECF4] p-1",
+        "flex w-full flex-col items-stretch gap-1 rounded-xl bg-[#E9ECF4] p-1",
+        "sm:w-full",
+        "lg:inline-flex lg:w-auto lg:flex-row lg:items-center",
         className
       )}
     >
@@ -38,8 +40,9 @@ export function LanguageSwitcher({
             onClick={() => onChange(language.value)}
             aria-pressed={isActive}
             className={cn(
-              "min-w-[122px] rounded-lg px-5 py-3",
-              "text-lg font-semibold transition-all duration-200",
+              "w-full rounded-lg px-5 py-3",
+              "text-base font-semibold transition-all duration-200",
+              "lg:min-w-[122px] lg:text-lg",
               isActive
                 ? "bg-white text-[#303A75] shadow-sm"
                 : "text-[#596579] hover:text-[#303A75]"

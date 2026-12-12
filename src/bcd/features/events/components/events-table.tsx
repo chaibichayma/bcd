@@ -113,20 +113,6 @@ export function EventsTable({
         </span>
       ),
     },
-    {
-      key: "actions",
-      header: "",
-      align: "right",
-      className: "min-w-[110px]",
-      render: (event) => (
-        <AppButton
-          variant="outline-blue"
-          label="Ouvrir"
-          onClick={() => onOpen(event)}
-          className="h-[46px] min-w-[104px] px-4 text-base sm:h-[54px] sm:px-5 sm:text-lg"
-        />
-      ),
-    },
   ];
 
   // COLONNES SUPPRIMER ET MODIFIER

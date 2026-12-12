@@ -1,6 +1,5 @@
 
 import { useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
 import { Eye, Pencil, Upload } from "lucide-react";
 import type { ChangeEvent } from "react";
 import { Breadcrumb } from "@/components/common/breadcrumb";
@@ -9,13 +8,14 @@ import { SummaryHeader } from "@/components/common/summary-header";
 import { LanguageSwitcher } from "@/components/common/language-switcher";
 import { InputField } from "@/components/common/input-field";
 import { ImageInfoAction } from "@/components/common/image-info-action";
-
+import { useNavigate, useLocation } from "react-router-dom";
 import {
   initialCarouselSlideFormData,
   newCarouselSlidePageData,
 } from "../data/new-carousel-slide.data";
 
 import type {
+  CarouselSlide,
   CarouselSlideFormData,
 } from "../types/carousel.types";
 
@@ -24,18 +24,38 @@ import { EventSaveBar } from "../../events/components/event-save-bar";
 
 export function NewCarouselSlidePage() {
   const navigate = useNavigate();
+  const location = useLocation();
+
+  const { mode, slide } = (location.state ?? {}) as {
+    mode?: "create" | "edit";
+    slide?: CarouselSlide;
+  };
+
+  const isEditMode = mode === "edit" && !!slide;
+
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [language, setLanguage] = useState<Language>("fr");
 
   const [formData, setFormData] =
-    useState<CarouselSlideFormData>(
-      initialCarouselSlideFormData
+    useState<CarouselSlideFormData>(() =>
+      isEditMode && slide
+        ? {
+            ...initialCarouselSlideFormData,
+            ...slide,
+          }
+        : initialCarouselSlideFormData
     );
 
   const [isSaving, setIsSaving] = useState(false);
 
-  const [imageName, setImageName] = useState("Aucune image sélectionnée");
+  const [imageName, setImageName] = useState(
+    isEditMode ? "Image actuelle" : "Aucune image sélectionnée"
+  );
+
+
+
+  
 
   const updateField = (
     field: keyof CarouselSlideFormData,
@@ -71,17 +91,22 @@ export function NewCarouselSlidePage() {
   };
 
   const handleSave = () => {
-    setIsSaving(true);
+  setIsSaving(true);
 
-    const slideData = {
-      ...formData,
-      language,
-    };
-
-    console.log("Nouvelle diapositive :", slideData);
-
-    setIsSaving(false);
+  const slideData = {
+    ...formData,
+    language,
   };
+
+  if (isEditMode) {
+    console.log("Diapositive modifiée :", slideData);
+  } else {
+    console.log("Nouvelle diapositive :", slideData);
+  }
+
+  setIsSaving(false);
+  navigate("/bcd/carousel");
+};
 
   return (
     <div className="w-full space-y-6 pb-28">
@@ -93,9 +118,9 @@ export function NewCarouselSlidePage() {
 
       {/* Titre de la page */}
       <SummaryHeader
-        title={newCarouselSlidePageData.title}
-        titleClassName="text-3xl"
-      />
+  title={isEditMode ? "Modifier la diapositive" : "Ajouter une diapositive"}
+  titleClassName="text-3xl"
+/>
 
       {/* Contenu principal */}
       <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-5">
